@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this repository or the survey it accompanies, please cite it as below."
+type: software
+title: "Intervention Decisions in Recursive Self-Improvement: A Critical Survey of Evidence and Evaluation Designs"
+abstract: "When should a self-improving system generate, investigate, or redirect? A critical survey of evidence and evaluation designs for intervention decisions in recursive self-improvement."
+authors:
+  - name: "Anonymous Author(s)"
+version: 0.1.0
+date-released: "2026-12-16"
+license: MIT
+repository-code: "https://github.com/KTommy-star/Intervention_Decisions_in_Recursive_Self-Improvement"
+url: "https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/"
+keywords:
+  - recursive self-improvement
+  - metareasoning
+  - value of information
+  - evaluation design
+  - intervention timing
+preferred-citation:
+  type: article
+  title: "Intervention Decisions in Recursive Self-Improvement: A Critical Survey of Evidence and Evaluation Designs"
+  authors:
+    - name: "Anonymous Author(s)"
+  year: 2026
+  # journal: "ACM Computing Surveys"   # uncomment after acceptance
+  # doi: "10.xxxx/xxxxx"

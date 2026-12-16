@@ -1,0 +1,414 @@
+{
+ "schema_version": 1,
+ "generated_from": "authority-matrix.json",
+ "reports": [
+  {
+   "id": "rsi010",
+   "name": "Red Queen GM",
+   "cells": 6,
+   "columns": [
+    "round",
+    "branch",
+    "buy",
+    "content",
+    "adopt"
+   ],
+   "codes": {
+    "C": 1,
+    "S": 4,
+    "T": 1
+   },
+   "url": "https://arxiv.org/abs/2606.26294v3",
+   "all_urls": [
+    "https://arxiv.org/abs/2606.26294v3"
+   ]
+  },
+  {
+   "id": "rsi013",
+   "name": "SEAL",
+   "cells": 5,
+   "columns": [
+    "round",
+    "branch",
+    "buy",
+    "adopt"
+   ],
+   "codes": {
+    "A": 1,
+    "C": 2,
+    "S": 1,
+    "T": 1
+   },
+   "url": "https://arxiv.org/abs/2506.10943v2",
+   "all_urls": [
+    "https://arxiv.org/abs/2506.10943v2"
+   ]
+  },
+  {
+   "id": "rsi015",
+   "name": "Self-Rewarding LM",
+   "cells": 5,
+   "columns": [
+    "round",
+    "branch",
+    "buy",
+    "adopt"
+   ],
+   "codes": {
+    "C": 2,
+    "S": 2,
+    "T": 1
+   },
+   "url": "https://arxiv.org/abs/2401.10020v1",
+   "all_urls": [
+    "https://arxiv.org/abs/2401.10020v1"
+   ]
+  },
+  {
+   "id": "rsi045",
+   "name": "Promptbreeder",
+   "cells": 6,
+   "columns": [
+    "round",
+    "branch",
+    "operation",
+    "buy",
+    "adopt"
+   ],
+   "codes": {
+    "C": 2,
+    "H": 1,
+    "S": 2,
+    "T": 1
+   },
+   "url": "https://arxiv.org/abs/2309.16797",
+   "all_urls": [
+    "https://arxiv.org/abs/2309.16797"
+   ]
+  },
+  {
+   "id": "rsi063",
+   "name": "Darwin GM",
+   "cells": 9,
+   "columns": [
+    "round",
+    "branch",
+    "buy",
+    "content",
+    "adopt"
+   ],
+   "codes": {
+    "A": 2,
+    "C": 3,
+    "S": 3,
+    "T": 1
+   },
+   "url": "https://arxiv.org/abs/2505.22954v3",
+   "all_urls": [
+    "https://arxiv.org/abs/2505.22954v3"
+   ]
+  },
+  {
+   "id": "rsi064",
+   "name": "Huxley GM",
+   "cells": 5,
+   "columns": [
+    "round",
+    "branch",
+    "buy",
+    "content",
+    "adopt"
+   ],
+   "codes": {
+    "C": 1,
+    "S": 4
+   },
+   "url": "https://arxiv.org/abs/2510.21614v1",
+   "all_urls": [
+    "https://arxiv.org/abs/2510.21614v1"
+   ]
+  },
+  {
+   "id": "rsi067",
+   "name": "Hyperagents",
+   "cells": 9,
+   "columns": [
+    "round",
+    "branch",
+    "buy",
+    "content",
+    "adopt",
+    "rule"
+   ],
+   "codes": {
+    "A": 2,
+    "C": 2,
+    "E": 1,
+    "S": 2,
+    "T": 1,
+    "V": 1
+   },
+   "url": "https://arxiv.org/abs/2603.19461v2",
+   "all_urls": [
+    "https://arxiv.org/abs/2603.19461v2"
+   ]
+  },
+  {
+   "id": "rsi068",
+   "name": "Mendel GM",
+   "cells": 6,
+   "columns": [
+    "round",
+    "branch",
+    "operation",
+    "buy",
+    "content",
+    "adopt"
+   ],
+   "codes": {
+    "C": 1,
+    "S": 5
+   },
+   "url": "https://arxiv.org/abs/2608.07645",
+   "all_urls": [
+    "https://arxiv.org/abs/2608.07645"
+   ]
+  },
+  {
+   "id": "rsi073",
+   "name": "STOP",
+   "cells": 8,
+   "columns": [
+    "round",
+    "branch",
+    "operation",
+    "buy",
+    "adopt",
+    "rule"
+   ],
+   "codes": {
+    "E": 5,
+    "S": 1,
+    "T": 1,
+    "V": 1
+   },
+   "url": "https://arxiv.org/abs/2310.02304",
+   "all_urls": [
+    "https://arxiv.org/abs/2310.02304"
+   ]
+  },
+  {
+   "id": "rsi086",
+   "name": "SICA",
+   "cells": 7,
+   "columns": [
+    "round",
+    "branch",
+    "operation",
+    "buy",
+    "content",
+    "adopt"
+   ],
+   "codes": {
+    "A": 4,
+    "C": 1,
+    "S": 1,
+    "T": 1
+   },
+   "url": "https://arxiv.org/abs/2504.15228v2",
+   "all_urls": [
+    "https://arxiv.org/abs/2504.15228v2"
+   ]
+  },
+  {
+   "id": "rsi092",
+   "name": "Gödel Agent",
+   "cells": 5,
+   "columns": [
+    "round",
+    "operation",
+    "buy",
+    "content",
+    "adopt"
+   ],
+   "codes": {
+    "A": 5
+   },
+   "url": "https://arxiv.org/abs/2410.04444v4",
+   "all_urls": [
+    "https://arxiv.org/abs/2410.04444v4"
+   ]
+  },
+  {
+   "id": "rsi094",
+   "name": "Skill∞",
+   "cells": 9,
+   "columns": [
+    "round",
+    "branch",
+    "buy",
+    "content",
+    "adopt",
+    "rule"
+   ],
+   "codes": {
+    "A": 4,
+    "C": 2,
+    "E": 1,
+    "S": 1,
+    "V": 1
+   },
+   "url": "https://arxiv.org/abs/2610.35434v1",
+   "all_urls": [
+    "https://arxiv.org/abs/2610.35434v1"
+   ]
+  },
+  {
+   "id": "rsi144",
+   "name": "EvoAlloc",
+   "cells": 7,
+   "columns": [
+    "round",
+    "branch",
+    "buy",
+    "adopt",
+    "rule"
+   ],
+   "codes": {
+    "A": 1,
+    "E": 1,
+    "S": 3,
+    "T": 1,
+    "V": 1
+   },
+   "url": "https://arxiv.org/abs/2610.12086v1",
+   "all_urls": [
+    "https://arxiv.org/abs/2610.12086v1"
+   ]
+  },
+  {
+   "id": "rsi195",
+   "name": "Self-referential matrix",
+   "cells": 4,
+   "columns": [
+    "round",
+    "branch",
+    "buy",
+    "adopt"
+   ],
+   "codes": {
+    "C": 3,
+    "T": 1
+   },
+   "url": "https://proceedings.mlr.press/v162/irie22b.html",
+   "all_urls": [
+    "https://proceedings.mlr.press/v162/irie22b.html"
+   ]
+  },
+  {
+   "id": "rsi196",
+   "name": "Self-referential learner",
+   "cells": 4,
+   "columns": [
+    "round",
+    "branch",
+    "buy",
+    "adopt"
+   ],
+   "codes": {
+    "C": 1,
+    "S": 2,
+    "T": 1
+   },
+   "url": "https://openreview.net/pdf?id=WAcLlCixQP7",
+   "all_urls": [
+    "https://openreview.net/pdf?id=WAcLlCixQP7"
+   ]
+  },
+  {
+   "id": "rsi232",
+   "name": "EPOCH",
+   "cells": 6,
+   "columns": [
+    "round",
+    "branch",
+    "operation",
+    "buy",
+    "adopt"
+   ],
+   "codes": {
+    "C": 1,
+    "S": 4,
+    "T": 1
+   },
+   "url": "https://arxiv.org/abs/2610.17379v1",
+   "all_urls": [
+    "https://arxiv.org/abs/2610.17379v1"
+   ]
+  },
+  {
+   "id": "gao2026recurir",
+   "name": "RecurIR",
+   "cells": 4,
+   "columns": [
+    "round",
+    "buy",
+    "content",
+    "adopt"
+   ],
+   "codes": {
+    "A": 1,
+    "C": 2,
+    "S": 1
+   },
+   "url": "https://arxiv.org/abs/2611.18006v1",
+   "all_urls": [
+    "https://arxiv.org/abs/2611.18006v1"
+   ]
+  },
+  {
+   "id": "rsi096",
+   "name": "MetaSkill-Evolve",
+   "cells": 9,
+   "columns": [
+    "round",
+    "branch",
+    "buy",
+    "content",
+    "adopt"
+   ],
+   "codes": {
+    "A": 3,
+    "C": 1,
+    "S": 4,
+    "T": 1
+   },
+   "url": "https://arxiv.org/abs/2607.05297v1",
+   "all_urls": [
+    "https://arxiv.org/abs/2607.05297v1"
+   ]
+  },
+  {
+   "id": "boxbox2026",
+   "name": "BoxBox",
+   "cells": 8,
+   "columns": [
+    "round",
+    "branch",
+    "buy",
+    "content",
+    "adopt"
+   ],
+   "codes": {
+    "A": 2,
+    "S": 2,
+    "T": 1,
+    "X": 3
+   },
+   "url": "https://arxiv.org/abs/2611.09218v3",
+   "all_urls": [
+    "https://arxiv.org/abs/2611.09218v3"
+   ]
+  }
+ ]
+}
