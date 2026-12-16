@@ -533,6 +533,30 @@ html[lang="zh-CN"] .dec .go,html[lang="zh-CN"] .stage-links .btn,html[lang="zh-C
 html[lang="zh-CN"] .lane-tab small{letter-spacing:.04em}
 html[lang="zh-CN"] .kicker{letter-spacing:.05em}
 
+/* ============ v0.3.1: zoom affordances + bigger matrix typography ============ */
+a.imgbtn,a.stage-fig,a.plate-btn,a.hero-plate-btn{text-decoration:none;color:inherit}
+.imgbtn,.stage-fig,.hero-plate-btn,.plate-btn{position:relative}
+.imgbtn::after,.stage-fig::after,.hero-plate-btn::after,.plate-btn::after{content:"⤢";position:absolute;top:18px;right:18px;width:36px;height:36px;border-radius:50%;background:rgba(255,253,247,.94);border:1.8px solid var(--ink);color:var(--ink);font:700 16px/1 var(--sans);display:flex;align-items:center;justify-content:center;opacity:.9;pointer-events:none;box-shadow:2px 3px 0 rgba(23,36,68,.14);transition:opacity .2s ease,transform .2s ease}
+.imgbtn:hover::after,.stage-fig:hover::after,.hero-plate-btn:hover::after,.plate-btn:hover::after{opacity:1;transform:scale(1.06)}
+.plate-btn::after{top:14px;right:14px;width:30px;height:30px;font-size:13px}
+table.mx{font-size:16px;min-width:920px}
+table.mx thead th{font-size:11.5px;padding:16px 13px 14px;letter-spacing:.11em}
+table.mx thead th .cnt{font-size:11px;margin-top:7px}
+table.mx th[scope=row]{font-size:16px;padding:11px 14px;min-width:164px}
+table.mx td{padding:10px 10px}
+.chip{min-width:33px;height:33px;padding:0 7px;margin:3px 4px 3px 0;font-size:14px;border-radius:8px}
+.mx-legend .lg span{font-size:15px}
+.lg b{width:28px;height:28px;font-size:12.5px;border-radius:7px}
+.lg{padding-top:12px;gap:11px;align-items:center}
+.mx-search input{font-size:15px}
+.fchip{font-size:12.5px;padding:7px 11px}
+.fchip small{font-size:11.5px}
+.mx-status{font-size:12px}
+.mx-foot{font-size:11.5px}
+.mx-empty{font-size:22px}
+.cc .mini{font-size:11px;padding:5px 7px}
+@media (max-width:960px){.stage-fig::after,.imgbtn::after{top:14px;right:14px;width:32px;height:32px;font-size:14px}}
+
 /* --- catalog item as div wrapper (valid nesting: button + source link) --- */
 .cat-item{cursor:default}
 .cat-item .cat-pick{flex:1;display:flex;gap:16px;align-items:flex-start;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;color:inherit;min-width:0;font:inherit}
@@ -610,9 +634,9 @@ table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
       </div>
       <figure class="plate" id="heroPlate">
         <span class="plate-tag">PLATE 01</span>
-        <button class="hero-plate-btn" type="button" data-open-teaser aria-label="Open the teaser illustration at full size">
+        <a class="hero-plate-btn" data-open-teaser href="assets/teaser/teaser.png" target="_blank" rel="noopener" aria-label="Open the teaser illustration at full size">
           <img src="assets/teaser/teaser.webp" alt="One improvement checkpoint with a robot and an icon card splitting into three colour-coded lanes: continue (a conveyor of candidate cards), investigate (a magnifying glass over a diagnostic sheet), redirect (branching paths and memory capsules loaded onto a rail)." width="1600" height="900">
-        </button>
+        </a>
         <figcaption><span>One checkpoint, three commitments</span><span>AI base · hand typeset</span></figcaption>
       </figure>
     </div>
@@ -678,9 +702,9 @@ table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
     </div>
 
     <figure class="figure-plate reveal">
-      <button class="imgbtn" type="button" data-fig="0" aria-label="Open Figure 1 at full size">
+      <a class="imgbtn" aria-label="Open Figure 1 at full size" data-fig="0" href="assets/figures/fig01-decision-commitments.webp" target="_blank" rel="noopener">
         <img src="assets/figures/fig01-decision-commitments.webp" alt="Illustrated plate: an improvement checkpoint with agent, evaluator and archive, branching into Continue, Investigate and Redirect while a recursive self-improvement loop returns to update the agent." loading="lazy" width="1600" height="819">
-      </button>
+      </a>
       <figcaption class="cap">
         <div class="fno">Figure 1 — Plate</div>
         <p>Three commitments at an improvement checkpoint. Classify the expenditure by the opportunity it buys at the declared level.</p>
@@ -708,9 +732,9 @@ table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
     <!-- Continue -->
     <div class="stage-panel reveal" id="panel-continue" role="tabpanel" aria-labelledby="tab-continue" data-panel="continue" style="--lane:var(--teal-b)">
       <div>
-        <button class="stage-fig" type="button" data-fig="2" aria-label="Open Figure 3 at full size">
+        <a class="stage-fig" aria-label="Open Figure 3 at full size" data-fig="2" href="assets/figures/fig03-hgm-dispatch.webp" target="_blank" rel="noopener">
           <img src="assets/figures/fig03-hgm-dispatch.webp" alt="Illustrated plate: HGM dispatch rule choosing expansion or evaluation, then a parent or evaluation sampler choosing a target; below, the first-tie experiment compares one expansion with one evaluation at the same deadline." loading="lazy" width="1600" height="819">
-        </button>
+        </a>
         <div class="stage-figcap"><div><b>Figure 3 — HGM dispatch</b>HGM separates dispatch from target selection; the proposed first-tie experiment varies one expenditure while preserving the target rules and the subsequent controller.</div></div>
       </div>
       <div class="stage-body">
@@ -724,7 +748,7 @@ table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
         </dl>
         <p class="divergence"><b>First divergence</b>The gate commits the opportunity before any sampler acts. An override experiment must start there — a sampler comparison cannot stand in for it.</p>
         <div class="stage-links">
-          <button class="btn" type="button" data-fig="2">Open the figure ↗</button>
+          <a class="btn" data-fig="2" href="assets/figures/fig03-hgm-dispatch.webp" target="_blank" rel="noopener">Open the figure ↗</a>
           <button class="btn" type="button" data-find="Huxley GM">Locate HGM in the matrix ↓</button>
         </div>
       </div>
@@ -733,9 +757,9 @@ table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
     <!-- Investigate -->
     <div class="stage-panel" id="panel-investigate" role="tabpanel" aria-labelledby="tab-investigate" data-panel="investigate" style="--lane:var(--amber-b)" hidden>
       <div>
-        <button class="stage-fig" type="button" data-fig="3" aria-label="Open Figure 4 at full size">
+        <a class="stage-fig" aria-label="Open Figure 4 at full size" data-fig="3" href="assets/figures/fig04-embrsi-enrollment.webp" target="_blank" rel="noopener">
           <img src="assets/figures/fig04-embrsi-enrollment.webp" alt="Illustrated plate: EmbRSI comparisons. Deployment paths compare direct repair with paid diagnosis; a second panel shows the paid fork where proposer access varies on later positions." loading="lazy" width="1600" height="819">
-        </button>
+        </a>
         <div class="stage-figcap"><div><b>Figure 4 — EmbRSI enrollment</b>Comparisons start before purchase or at a paid snapshot; deployment retains all assigned positions and the paid fork varies proposer access on the later positions.</div></div>
       </div>
       <div class="stage-body">
@@ -750,7 +774,7 @@ table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
         </dl>
         <p class="divergence"><b>First divergence</b>Before purchase — or at a paid snapshot. Purchase and disclosure answer different questions, and a paid snapshot already fixes the history that made it affordable.</p>
         <div class="stage-links">
-          <button class="btn" type="button" data-fig="3">Open the figure ↗</button>
+          <a class="btn" data-fig="3" href="assets/figures/fig04-embrsi-enrollment.webp" target="_blank" rel="noopener">Open the figure ↗</a>
           <a class="btn" href="#matrix">Browse the matrix ↓</a>
         </div>
       </div>
@@ -759,9 +783,9 @@ table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
     <!-- Redirect -->
     <div class="stage-panel" id="panel-redirect" role="tabpanel" aria-labelledby="tab-redirect" data-panel="redirect" style="--lane:var(--clay-b)" hidden>
       <div>
-        <button class="stage-fig" type="button" data-fig="4" aria-label="Open Figure 5 at full size">
+        <a class="stage-fig" aria-label="Open Figure 5 at full size" data-fig="4" href="assets/figures/fig05-sim-restoration.webp" target="_blank" rel="noopener">
           <img src="assets/figures/fig05-sim-restoration.webp" alt="Illustrated plate: Full SIM comparisons. One arm restores structured records and one starts empty; both use the same destination and target-store rules, and a timeline marks loading and recovery." loading="lazy" width="1600" height="819">
-        </button>
+        </a>
         <div class="stage-figcap"><div><b>Figure 5 — Full SIM restoration</b>Matched post-load time tests initialization; starting before loading captures recovery costs and failed loads.</div></div>
       </div>
       <div class="stage-body">
@@ -775,7 +799,7 @@ table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
         </dl>
         <p class="divergence"><b>First divergence</b>Before loading. Starting after the load silently drops failed restores and the recovery cost — and those are part of the effect on deployment.</p>
         <div class="stage-links">
-          <button class="btn" type="button" data-fig="4">Open the figure ↗</button>
+          <a class="btn" data-fig="4" href="assets/figures/fig05-sim-restoration.webp" target="_blank" rel="noopener">Open the figure ↗</a>
           <a class="btn" href="#matrix">Browse the matrix ↓</a>
         </div>
       </div>
@@ -940,9 +964,9 @@ table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
     </div>
 
     <figure class="figure-plate reveal">
-      <button class="imgbtn" type="button" data-fig="6" aria-label="Open Figure 7 at full size">
+      <a class="imgbtn" aria-label="Open Figure 7 at full size" data-fig="6" href="assets/figures/fig07-checkpoint-design.webp" target="_blank" rel="noopener">
         <img src="assets/figures/fig07-checkpoint-design.webp" alt="Illustrated plate: checkpoint contrast design. Panel A compares continuation, a paid probe with a prespecified response, and switching; panel B compares immediate use of a frozen candidate with use after one incumbent round." loading="lazy" width="1600" height="819">
-      </button>
+      </a>
       <figcaption class="cap">
         <div class="fno">Figure 7 — Plate</div>
         <p>At one save, compare affordable actions (A), or activation now versus after one round (B). Retain lost activation opportunities and estimate effects across saves using independent eligible histories.</p>
@@ -995,13 +1019,13 @@ table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
       <span>Seven illustrated figures from the manuscript · click to enlarge</span>
     </div>
     <div class="plates reveal">
-      <button class="plate-btn wide" type="button" data-fig="0"><img src="assets/figures/fig01-decision-commitments.webp" alt="Figure 1: three commitments at an improvement checkpoint." loading="lazy"><span class="pc"><b>FIG. 01</b><span>Three commitments at an improvement checkpoint — classify the expenditure by the opportunity it buys.</span></span></button>
-      <button class="plate-btn" type="button" data-fig="1"><img src="assets/figures/fig02-recursive-dependency.webp" alt="Figure 2: two routes from an edit to a later improvement decision." loading="lazy"><span class="pc"><b>FIG. 02</b><span>Two routes from an edit to a later decision</span></span></button>
-      <button class="plate-btn" type="button" data-fig="2"><img src="assets/figures/fig03-hgm-dispatch.webp" alt="Figure 3: HGM separates dispatch from target selection." loading="lazy"><span class="pc"><b>FIG. 03</b><span>HGM: dispatch before target selection</span></span></button>
-      <button class="plate-btn" type="button" data-fig="3"><img src="assets/figures/fig04-embrsi-enrollment.webp" alt="Figure 4: EmbRSI comparisons start before purchase or at a paid snapshot." loading="lazy"><span class="pc"><b>FIG. 04</b><span>EmbRSI: before purchase or at a paid snapshot</span></span></button>
-      <button class="plate-btn" type="button" data-fig="4"><img src="assets/figures/fig05-sim-restoration.webp" alt="Figure 5: proposed Full SIM comparisons." loading="lazy"><span class="pc"><b>FIG. 05</b><span>Full SIM: initialization vs restoration cost</span></span></button>
-      <button class="plate-btn" type="button" data-fig="5"><img src="assets/figures/fig06-evidence-collections.webp" alt="Figure 6: units of retrieval, screening, authority coding and outcome synthesis." loading="lazy"><span class="pc"><b>FIG. 06</b><span>Units of evidence, coding and synthesis</span></span></button>
-      <button class="plate-btn" type="button" data-fig="6"><img src="assets/figures/fig07-checkpoint-design.webp" alt="Figure 7: at one save, compare affordable actions." loading="lazy"><span class="pc"><b>FIG. 07</b><span>At one save: compare affordable actions</span></span></button>
+      <a class="plate-btn wide" data-fig="0" href="assets/figures/fig01-decision-commitments.webp" target="_blank" rel="noopener"><img src="assets/figures/fig01-decision-commitments.webp" alt="Figure 1: three commitments at an improvement checkpoint." loading="lazy"><span class="pc"><b>FIG. 01</b><span>Three commitments at an improvement checkpoint — classify the expenditure by the opportunity it buys.</span></span></a>
+      <a class="plate-btn" data-fig="1" href="assets/figures/fig02-recursive-dependency.webp" target="_blank" rel="noopener"><img src="assets/figures/fig02-recursive-dependency.webp" alt="Figure 2: two routes from an edit to a later improvement decision." loading="lazy"><span class="pc"><b>FIG. 02</b><span>Two routes from an edit to a later decision</span></span></a>
+      <a class="plate-btn" data-fig="2" href="assets/figures/fig03-hgm-dispatch.webp" target="_blank" rel="noopener"><img src="assets/figures/fig03-hgm-dispatch.webp" alt="Figure 3: HGM separates dispatch from target selection." loading="lazy"><span class="pc"><b>FIG. 03</b><span>HGM: dispatch before target selection</span></span></a>
+      <a class="plate-btn" data-fig="3" href="assets/figures/fig04-embrsi-enrollment.webp" target="_blank" rel="noopener"><img src="assets/figures/fig04-embrsi-enrollment.webp" alt="Figure 4: EmbRSI comparisons start before purchase or at a paid snapshot." loading="lazy"><span class="pc"><b>FIG. 04</b><span>EmbRSI: before purchase or at a paid snapshot</span></span></a>
+      <a class="plate-btn" data-fig="4" href="assets/figures/fig05-sim-restoration.webp" target="_blank" rel="noopener"><img src="assets/figures/fig05-sim-restoration.webp" alt="Figure 5: proposed Full SIM comparisons." loading="lazy"><span class="pc"><b>FIG. 05</b><span>Full SIM: initialization vs restoration cost</span></span></a>
+      <a class="plate-btn" data-fig="5" href="assets/figures/fig06-evidence-collections.webp" target="_blank" rel="noopener"><img src="assets/figures/fig06-evidence-collections.webp" alt="Figure 6: units of retrieval, screening, authority coding and outcome synthesis." loading="lazy"><span class="pc"><b>FIG. 06</b><span>Units of evidence, coding and synthesis</span></span></a>
+      <a class="plate-btn" data-fig="6" href="assets/figures/fig07-checkpoint-design.webp" target="_blank" rel="noopener"><img src="assets/figures/fig07-checkpoint-design.webp" alt="Figure 7: at one save, compare affordable actions." loading="lazy"><span class="pc"><b>FIG. 07</b><span>At one save: compare affordable actions</span></span></a>
     </div>
   </div>
 </section>
@@ -1257,21 +1281,21 @@ table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
     '#panel-continue .stage-body > p:not(.divergence)': '一个给定的 gate 在任何父节点采样器选择目标之前，就授权了展开。因此只比较采样器，仍然回答不了资金决策：改变 gate 会改变被资助的工作类型，也会改变被准入的工具集合。',
     '#panel-continue .record': '<div><dt>门控规则</dt><dd>当 <span style="font-family:var(--mono);font-size:15px">N<sub>t</sub><sup>α</sup> ≥ |T<sub>t</sub>|</span> 时展开，否则评估</dd></div><div><dt>在第一个平局</dt><dd>一次强制展开 · 一次强制评估</dd></div><div><dt>读数时点</dt><dd>同一控制器下的同一截止期限</dd></div>',
     '#panel-continue .divergence': '<b>首次分岔</b>gate 在任何采样器行动之前就承诺了机会。覆盖实验必须从这里开始——只比较采样器无法替代它。',
-    '#panel-continue .stage-links': '<button class="btn" type="button" data-fig="2">打开图版 ↗</button><button class="btn" type="button" data-find="Huxley GM">在矩阵中定位 HGM ↓</button>',
+    '#panel-continue .stage-links': '<a class="btn" data-fig="2" href="assets/figures/fig03-hgm-dispatch.webp" target="_blank" rel="noopener">打开图版 ↗</a><button class="btn" type="button" data-find="Huxley GM">在矩阵中定位 HGM ↓</button>',
     // panel: investigate
     '#panel-investigate .stage-figcap': '<div><b>图 4 — EmbRSI 入组</b>比较从购买前或付费快照开始；部署保留所有指派位置，付费分叉改变后续位置上 proposer 的可见性。</div>',
     '#panel-investigate h3': '诊断的价格',
     '#panel-investigate .stage-body > p:not(.divergence)': '购买诊断会消耗修复本可使用的步数。在 1,080 个指派位置上，付费路线花 5,640 步做诊断、在别处省下 142 步；真正的问题是：付款之后，谁还能继续响应。',
     '#panel-investigate .record': '<div><dt>入组规模</dt><dd>1,080 个位置 · 180 个 stream–checkpoint 对</dd></div><div><dt>付费分叉</dt><dd>892 个后续位置</dd></div><div><dt>预算 b 下的 C − A</dt><dd>−0.09 [−0.28, 0.00]</dd></div><div><dt>B2 · 知情 vs 遮蔽</dt><dd>−0.11 [−0.34, 0.00]</dd></div>',
     '#panel-investigate .divergence': '<b>首次分岔</b>购买之前——或者在付费快照处。购买与披露回答的是不同问题，而付费快照已经固定了让它变得可负担的那段历史。',
-    '#panel-investigate .stage-links': '<button class="btn" type="button" data-fig="3">打开图版 ↗</button><a class="btn" href="#matrix">浏览矩阵 ↓</a>',
+    '#panel-investigate .stage-links': '<a class="btn" data-fig="3" href="assets/figures/fig04-embrsi-enrollment.webp" target="_blank" rel="noopener">打开图版 ↗</a><a class="btn" href="#matrix">浏览矩阵 ↓</a>',
     // panel: redirect
     '#panel-redirect .stage-figcap': '<div><b>图 5 — Full SIM 恢复</b>匹配加载后时间可检验初始化效应；从加载前开始计时，才能捕捉恢复成本与失败的加载。</div>',
     '#panel-redirect h3': '恢复的成本',
     '#panel-redirect .stage-body > p:not(.divergence)': '在十个独立演化的编码 harness 与十轮目标优化上（候选预算匹配），导入结构化记录并在目标搜索中继续更新，使留出 TB4 分数提高 +2.36 分（95% CI 1.05–3.68；9/10 对支持）。计入失败加载后的净恢复仍未解决。',
     '#panel-redirect .record': '<div><dt>留出 TB4</dt><dd>+2.36 分</dd></div><div><dt>95% 置信区间</dt><dd>1.05 – 3.68</dd></div><div><dt>支持 Full SIM 的配对</dt><dd>9 / 10</dd></div>',
     '#panel-redirect .divergence': '<b>首次分岔</b>加载之前。加载之后再开始计时，会悄悄漏掉失败的恢复与恢复成本——而这些都属于部署效应的一部分。',
-    '#panel-redirect .stage-links': '<button class="btn" type="button" data-fig="4">打开图版 ↗</button><a class="btn" href="#matrix">浏览矩阵 ↓</a>',
+    '#panel-redirect .stage-links': '<a class="btn" data-fig="4" href="assets/figures/fig05-sim-restoration.webp" target="_blank" rel="noopener">打开图版 ↗</a><a class="btn" href="#matrix">浏览矩阵 ↓</a>',
     // Matrix
     '#matrix .sec-head .kicker': '<span class="n">03</span><span class="rule"></span><span>证据图谱 · 可交互</span>',
     '#matrix h2.display': '每个承诺上，<em class="t-teal">谁握着权限？</em>',
@@ -1878,10 +1902,15 @@ table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
     paintLightbox();
   }
   document.addEventListener('click', (e) => {
+    // keep native open-in-new-tab for modifier clicks; otherwise open the in-page zoom
+    const plain = !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
     const figBtn = e.target.closest('[data-fig]');
-    if (figBtn) { openLightbox('figs', Number(figBtn.dataset.fig) || 0, figBtn); return; }
+    if (figBtn) {
+      if (plain) { e.preventDefault(); openLightbox('figs', Number(figBtn.dataset.fig) || 0, figBtn); }
+      return;
+    }
     const teaserBtn = e.target.closest('[data-open-teaser]');
-    if (teaserBtn) { openLightbox('teaser', 0, teaserBtn); }
+    if (teaserBtn && plain) { e.preventDefault(); openLightbox('teaser', 0, teaserBtn); }
   });
   if (lbClose) lbClose.addEventListener('click', closeLightbox);
   if (lbPrev) lbPrev.addEventListener('click', () => stepLightbox(-1));

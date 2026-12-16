@@ -11,10 +11,12 @@
 
   **English** · [简体中文](README.zh-CN.md)
 
+  <a href="assets/readme/masthead.svg" title="Open full size" target="_blank" rel="noopener">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/masthead-dark.svg">
     <img src="assets/readme/masthead.svg" width="100%" alt="A critical survey · manuscript under review · 19 reports · 33 outcome contrasts · 25 research families · 122 coded cells">
   </picture>
+  </a>
 
   [![Status](https://img.shields.io/badge/status-manuscript%20under%20review-yellow?style=flat-square)](#news)
   [![License](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-lightgrey?style=flat-square)](#license)
@@ -24,7 +26,7 @@
 
   <br>
 
-  [![Teaser: one improvement checkpoint with a robot and an icon card splitting into three colour-coded lanes — Continue, Investigate, Redirect](assets/teaser/teaser-web.webp)](site/index.html)
+  [![Teaser: one improvement checkpoint with a robot and an icon card splitting into three colour-coded lanes — Continue, Investigate, Redirect](assets/teaser/teaser-web.webp)](assets/teaser/teaser-2x.png)
 </div>
 
 <a id="overview"></a>
@@ -37,10 +39,12 @@
 <!-- END GENERATED COUNTS -->
 
 <p align="center">
+  <a href="assets/readme/stats.svg" title="Open full size" target="_blank" rel="noopener">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/stats-dark.svg">
     <img src="assets/readme/stats.svg" width="92%" alt="19 in-depth reports · 33 outcome contrasts · 25 research families · 122 of 133 coded cells">
   </picture>
+  </a>
 </p>
 
 > ⚠️ **Evidence status.** Source checks were editorial; independent readings and reader evaluation remain outstanding. An unresolved field indicates incomplete extraction or an uncertain match to the source.
@@ -60,6 +64,7 @@
 ### News
 
 - **2026-12-16** — **v0.1 anonymous release**: repository, machine-readable authority matrix (19 × 7; 122 cells), illustrated plates, and teaser.
+- **2026-12-16** — **v0.3.1 readability**: every README image now opens full size on click (2× table screenshot via the large-type matrix board); the site matrix gets larger type (16 px rows, 33 px chips) and figures become real links with a zoom badge.
 - **2026-12-16** — **v0.3 figure-native redesign**: the site now sits on the same white paper field, cream cards, navy ink outlines and soft sea-green / amber / clay washes as the manuscript plates; interactive stage, matrix explorer, family-sensitivity widget, figure lightbox, and EN / 中文 switching.
 - **2026-12-16** — **v0.2 site redesign**: worked-example stage, interactive matrix explorer, family-sensitivity widget and figure lightbox. Manuscript under review (Anonymous Author(s)).
 
@@ -69,10 +74,12 @@
 Classify the expenditure by the opportunity it buys at the declared level. The same program can occupy several roles; a commitment is joint when operation and target are chosen together.
 
 <p align="center">
+  <a href="assets/readme/board-decisions.svg" title="Open full size" target="_blank" rel="noopener">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/board-decisions-dark.svg">
     <img src="assets/readme/board-decisions.svg" width="100%" alt="Three ways to spend the next opportunity: Continue, Investigate, Redirect">
   </picture>
+  </a>
 </p>
 
 | Pillar | The commitment | The question it poses |
@@ -81,7 +88,7 @@ Classify the expenditure by the opportunity it buys at the declared level. The s
 | ![Investigate](https://img.shields.io/badge/INVESTIGATE-A8762A?style=for-the-badge) | Commits resources to obtaining or inspecting evidence before a further decision. | What does diagnosis displace, and who can still respond after payment? A paid snapshot fixes a history that must remain variable when evaluating purchase. |
 | ![Redirect](https://img.shields.io/badge/REDIRECT-AC594C?style=for-the-badge) | Commits resources to another branch, operator, target or mechanism at the declared level. | What transfers, and when must recovery be timed? Inheritance depends on the object, its use, and its recovery cost. |
 
-![Figure 1: three commitments at an improvement checkpoint](assets/figures/fig01-decision-commitments.webp)
+![Figure 1: three commitments at an improvement checkpoint](assets/figures/fig01-decision-commitments.webp)](assets/figures/fig01-decision-commitments.png)
 
 <p align="center">
   <picture>
@@ -104,7 +111,16 @@ Classify the expenditure by the opportunity it buys at the declared level. The s
 
 **19 reports × 7 columns** (round · branch · operation · buy · content · adopt · rule) · **122 coded cells** of 133 · **122 witness passages**, each with a primary-source locator.
 
-![Authority matrix preview: 19 reports by 7 authority columns with coded cells](docs/screenshots/authority-matrix.png)
+<p align="center">
+  <a href="docs/screenshots/authority-matrix-2x.png" title="Open the full 19 × 7 matrix table (2× PNG)" target="_blank" rel="noopener">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/board-matrix-dark.svg">
+      <img src="assets/readme/board-matrix.svg" width="100%" alt="Authority matrix preview: six reports by seven authority columns with coded cells — click to open the full 19 × 7 table">
+    </picture>
+  </a>
+</p>
+
+The figure above shows six of the nineteen reports — **click it to open the full 19 × 7 table at 2×** ([`authority-matrix-2x.png`](docs/screenshots/authority-matrix-2x.png)). The filterable, clickable explorer lives in [`site/index.html`](site/index.html).
 
 | Code | Meaning | Code | Meaning |
 | --- | --- | --- | --- |
@@ -113,7 +129,7 @@ Classify the expenditure by the opportunity it buys at the declared level. The s
 | **S** | supplied rule selecting between alternatives | **V** | later invocation of an edited rule |
 | **A** | agent or learned policy with discretion | **X** | task-level operation |
 
-A dash `–` means no located witness at the improvement level. Open [`site/index.html`](site/index.html) for the interactive version — highlight a code, search reports, click any cell to read its witness passage and locator; deep links mirror the PDF hyperlinks (`#cell-<key>-<col>-<CODE>`). Data: [`site/data/authority-matrix.json`](site/data/authority-matrix.json).
+A dash `–` means no located witness at the improvement level. In the interactive version, highlight a code, search reports, and click any cell to read its witness passage and locator; deep links mirror the PDF hyperlinks (`#cell-<key>-<col>-<CODE>`). Data: [`site/data/authority-matrix.json`](site/data/authority-matrix.json).
 
 <p align="center">
   <picture>
@@ -141,7 +157,7 @@ A dash `–` means no located witness at the improvement level. Open [`site/inde
 | **D3** | **Initialization and restoration** | Pair source and empty stores on the same exogenous tasks under identical retrieval and writing rules; start before loading and keep failed-load records. |
 | **D4** | **At one save, compare affordable actions** | Continuation vs a paid probe with a prespecified response vs switching; or activation now vs after one incumbent round with a declared fallback. Retain lost activation opportunities. |
 
-![Figure 7: checkpoint contrast design](assets/figures/fig07-checkpoint-design.webp)
+![Figure 7: checkpoint contrast design](assets/figures/fig07-checkpoint-design.webp)](assets/figures/fig07-checkpoint-design.png)
 
 <p align="center">
   <picture>
@@ -159,10 +175,12 @@ A dash `–` means no located witness at the improvement level. Open [`site/inde
 - **Editorial scope.** The sample is purposive; an undocumented permission remains unknown, and first-use judgments apply only to the specified objects and versions.
 
 <p align="center">
+  <a href="assets/readme/quote-card.svg" title="Open full size" target="_blank" rel="noopener">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/quote-card-dark.svg">
     <img src="assets/readme/quote-card.svg" width="100%" alt="Intervene where the alternatives first diverge, and follow the later choices that divergence can change. §6.3">
   </picture>
+  </a>
 </p>
 
 <p align="center">

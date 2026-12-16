@@ -11,10 +11,12 @@
 
   <a href="README.md">English</a> · <strong>简体中文</strong>
 
+  <a href="assets/readme/masthead.svg" title="打开原图" target="_blank" rel="noopener">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/masthead-dark.svg">
     <img src="assets/readme/masthead.svg" width="100%" alt="A critical survey · manuscript under review · 19 reports · 33 outcome contrasts · 25 research families · 122 coded cells">
   </picture>
+  </a>
 
   [![Status](https://img.shields.io/badge/status-manuscript%20under%20review-yellow?style=flat-square)](#news)
   [![License](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-lightgrey?style=flat-square)](#license)
@@ -24,7 +26,7 @@
 
   <br>
 
-  [![Teaser：一个改进检查点 + 机器人图标卡分岔为三条彩色轨道——继续、调查、转向](assets/teaser/teaser-web.webp)](site/index.html)
+  [![Teaser：一个改进检查点 + 机器人图标卡分岔为三条彩色轨道——继续、调查、转向](assets/teaser/teaser-web.webp)](assets/teaser/teaser-2x.png)
 </div>
 
 <a id="overview"></a>
@@ -35,10 +37,12 @@
 **19 份深度报告 · 33 个结果对照 · 25 个研究家族**
 
 <p align="center">
+  <a href="assets/readme/stats.svg" title="打开原图" target="_blank" rel="noopener">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/stats-dark.svg">
     <img src="assets/readme/stats.svg" width="92%" alt="19 份深度报告 · 33 个结果对照 · 25 个研究家族 · 19×7 矩阵 133 格中 122 格已编码">
   </picture>
+  </a>
 </p>
 
 > ⚠️ **证据状态。** 来源核查属于编辑性质；独立阅读与读者评估尚未完成。标记为未决的字段，表示提取不完整或与来源的匹配存在不确定性。
@@ -58,6 +62,7 @@
 ### 动态
 
 - **2026-12-16** —— **v0.1 匿名版发布**：仓库、机器可读的权限矩阵（19 × 7；122 格）、七张插画图版与主视觉。
+- **2026-12-16** —— **v0.3.1 可读性**：README 中所有图片点击都能打开大图（矩阵改为大字版矢量卡片，点击看 2× 全表）；站点矩阵字号加大（行名 16px、chip 33px），图片改为真链接并加放大角标。
 - **2026-12-16** —— **v0.3 与图版同底色的重设计**：整站改为与论文插画一致的纸面——近白纸底、米色卡片、墨蓝描边与海绿 / 赭黄 / 陶红软底；保留实例舞台、矩阵浏览器、敏感性交互、图版灯箱与中英文切换。
 - **2026-12-16** —— **v0.2 网站重设计**：实例舞台、交互式矩阵浏览器、单一家族敏感性小交互、图版灯箱。稿件审稿中（Anonymous Author(s)）。
 
@@ -67,10 +72,12 @@
 按这笔支出在既定层级上买到的机会来分类。同一个程序可以身兼数职；当操作与目标一起选定时，承诺是联合的。
 
 <p align="center">
+  <a href="assets/readme/board-decisions.svg" title="打开原图" target="_blank" rel="noopener">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/board-decisions-dark.svg">
     <img src="assets/readme/board-decisions.svg" width="100%" alt="下一次机会的三个去处：Continue、Investigate、Redirect">
   </picture>
+  </a>
 </p>
 
 | | 支柱 | 这项承诺 | 它提出的问题 |
@@ -79,7 +86,7 @@
 | ![Investigate](https://img.shields.io/badge/INVESTIGATE-A8762A?style=for-the-badge) | **调查（Investigate）** | 在下一步决策之前，投入资源获取或检查证据。 | 诊断挤占了什么？付款之后谁还能响应？一份付费快照固定住了一段必须在评估“购买”时保持可变的历史。 |
 | ![Redirect](https://img.shields.io/badge/REDIRECT-AC594C?style=for-the-badge) | **转向（Redirect）** | 在既定层级上，把资源投向另一分支、算子、目标或机制。 | 能继承什么？恢复必须在何时计时？继承取决于对象、用途与恢复成本。 |
 
-![图 1：改进检查点上的三种承诺](assets/figures/fig01-decision-commitments.webp)
+![图 1：改进检查点上的三种承诺](assets/figures/fig01-decision-commitments.webp)](assets/figures/fig01-decision-commitments.png)
 
 <p align="center">
   <picture>
@@ -102,7 +109,16 @@
 
 **19 份报告 × 7 列**（轮次 round · 分支 branch · 操作 operation · 购买 buy · 内容 content · 采纳 adopt · 规则 rule）· 133 格中 **122 格已编码** · **122 个见证段落**，每段都带一手来源定位。
 
-![权限矩阵预览：19 份报告 × 7 个权限列，彩色编码单元格](docs/screenshots/authority-matrix.png)
+<p align="center">
+  <a href="docs/screenshots/authority-matrix-2x.png" title="Open the full 19 × 7 matrix table (2× PNG)" target="_blank" rel="noopener">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/board-matrix-dark.svg">
+      <img src="assets/readme/board-matrix.svg" width="100%" alt="Authority matrix preview: six reports by seven authority columns with coded cells — click to open the full 19 × 7 table">
+    </picture>
+  </a>
+</p>
+
+上图为 19 份报告中的 6 份——**点击打开完整的 19 × 7 表格（2× 高清）**（[`authority-matrix-2x.png`](docs/screenshots/authority-matrix-2x.png)）；可筛选、可点击的交互版在 [`site/index.html`](site/index.html)。
 
 | 编码 | 含义 | 编码 | 含义 |
 | --- | --- | --- | --- |
@@ -111,7 +127,7 @@
 | **S** | 在备选之间做选择的给定规则 | **V** | 后续调用被修改的规则 |
 | **A** | 有裁量权的智能体或学习策略 | **X** | 任务级操作 |
 
-破折号 `–` 表示在改进层级上没有定位到见证。打开 [`site/index.html`](site/index.html) 体验交互版——按编码高亮、搜索报告、点击任意单元格读取见证句与定位；深链与 PDF 超链接一一对应（`#cell-<key>-<col>-<CODE>`）。数据见 [`site/data/authority-matrix.json`](site/data/authority-matrix.json)。
+破折号 `–` 表示在改进层级上没有定位到见证。在交互版中，可按编码高亮、搜索报告、点击任意单元格读取见证句与定位；深链与 PDF 超链接一一对应（`#cell-<key>-<col>-<CODE>`）。数据见 [`site/data/authority-matrix.json`](site/data/authority-matrix.json)。
 
 <p align="center">
   <picture>
@@ -139,7 +155,7 @@
 | **D3** | **初始化与恢复** | 在同一批外生任务上配对来源存储与空存储，检索与写入规则一致；从加载前开始计时并保留失败加载记录。 |
 | **D4** | **在同一次存档上比较可负担的行动** | 继续 vs 带预设响应的付费探针 vs 切换；或“立即启用”vs“经过一轮现有方向后启用”（带声明回退）。保留被放弃的启用机会。 |
 
-![图 7：检查点对照设计](assets/figures/fig07-checkpoint-design.webp)
+![图 7：检查点对照设计](assets/figures/fig07-checkpoint-design.webp)](assets/figures/fig07-checkpoint-design.png)
 
 <p align="center">
   <picture>
@@ -157,10 +173,12 @@
 - **编辑性范围。** 样本是目的性的（purposive）；未写入文档的权限仍然未知；首次使用判断只适用于指定的对象与版本。
 
 <p align="center">
+  <a href="assets/readme/quote-card.svg" title="打开原图" target="_blank" rel="noopener">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/quote-card-dark.svg">
     <img src="assets/readme/quote-card.svg" width="100%" alt="Intervene where the alternatives first diverge, and follow the later choices that divergence can change. §6.3">
   </picture>
+  </a>
 </p>
 
 > *“在替代方案首次分岔的地方干预，并追随这一分岔所能改变的后续选择。”* —— §6.3
