@@ -7,7 +7,7 @@
 - Manuscript status: **manuscript under review** (ACM Computing Surveys format; `Anonymous Author(s)`).
 - Anonymous review: **yes**.
 - May the PDF be public? **not while under anonymous review** — the manuscript PDF is not included in this repository; its button and citation placeholders are updated after acceptance.
-- May code/data be public? **data & companion site: yes** (no author-identifying content); GitHub repository remains **private** until the authors decide to publish it. Do not enable GitHub Pages or make the repository public while anonymous.
+- May code/data be public? **data & companion site: yes** (no author-identifying content); GitHub repository remains **private** until the authors decide to publish it. GitHub Pages is live (public static site) at https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/ — note the URL contains the maintainer's GitHub handle, so do not paste it into the anonymous submission; use it only after de-anonymisation or behind a custom domain.
 
 ## 2. Anonymity rules (currently active)
 
