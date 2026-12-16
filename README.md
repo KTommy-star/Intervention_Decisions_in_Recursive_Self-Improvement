@@ -19,14 +19,15 @@
   </a>
 
   [![Status](https://img.shields.io/badge/status-manuscript%20under%20review-yellow?style=flat-square)](#news)
+  [![Website](https://img.shields.io/badge/website-live-2F7A63?style=flat-square&logo=githubpages&logoColor=white)](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/)
   [![License](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-lightgrey?style=flat-square)](#license)
   [![PRs](https://img.shields.io/badge/PRs-welcome-2F7A63?style=flat-square)](#contributing)
 
-  [Overview](#overview) · [Decisions](#01--three-ways-to-spend-the-next-opportunity) · [Examples](#02--where-the-alternatives-first-diverge) · [Matrix](#03--the-authority-matrix) · [Designs](#05--designing-the-missing-comparison) · [Cite](#08--citation)
+  [**Live site ↗**](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/) · [Overview](#overview) · [Decisions](#01--three-ways-to-spend-the-next-opportunity) · [Examples](#02--where-the-alternatives-first-diverge) · [Matrix](#03--the-authority-matrix) · [Designs](#05--designing-the-missing-comparison) · [Cite](#08--citation)
 
   <br>
 
-  [![Teaser: one improvement checkpoint with a robot and an icon card splitting into three colour-coded lanes — Continue, Investigate, Redirect](assets/teaser/teaser-web.webp)](assets/teaser/teaser-2x.png)
+  [![Teaser: one improvement checkpoint with a robot and an icon card splitting into three colour-coded lanes — Continue, Investigate, Redirect](assets/teaser/teaser-web.webp)](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/)
 </div>
 
 <a id="overview"></a>
@@ -53,7 +54,7 @@
 
 | | |
 | --- | --- |
-| [`site/index.html`](site/index.html) | **Interactive companion site**: three decisions → worked-example stage → the 19 × 7 authority matrix (filter, search, witness drawer, `#cell-…` deep links) → evidence at a glance → designs → open questions → catalog & plates |
+| [**Live site ↗**](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/) · [`site/index.html`](site/index.html) | **Interactive companion site** (GitHub Pages, EN / 中文): three decisions → worked-example stage → the 19 × 7 authority matrix (filter, search, witness drawer, `#cell-…` deep links) → evidence at a glance → designs → open questions → catalog & plates |
 | [`site/data/authority-matrix.json`](site/data/authority-matrix.json) | The evidence matrix as data: **122 coded cells**, each with its witness sentence, locator, source URL and mechanism id |
 | [`assets/figures/`](assets/figures) · [`assets/teaser/`](assets/teaser) · [`assets/readme/`](assets/readme) | Seven illustrated plates (PNG + WebP), teaser, social card, logo, and the README vector boards (light + dark variants) |
 | [`docs/paper-brief.md`](docs/paper-brief.md) | Auto-extracted story atoms: abstract, contributions, outline, figure captions, numeric macros, matrix statistics |
@@ -64,6 +65,7 @@
 ### News
 
 - **2026-12-16** — **v0.1 anonymous release**: repository, machine-readable authority matrix (19 × 7; 122 cells), illustrated plates, and teaser.
+- **2026-12-16** — **v0.4 — live site**: deployed to GitHub Pages (static, no server) at [`ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/`](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/) — clean directory URL, no `index.html` in the address.
 - **2026-12-16** — **v0.3.2 self-contained single file**: `site/index.html` embeds every image as a data URI (~2 MB) so the page renders even in preview panels that serve only the HTML file; image links, lightbox, witness drawer and JSON download work from the lone file too.
 - **2026-12-16** — **v0.3.1 readability**: every README image now opens full size on click (2× table screenshot via the large-type matrix board); the site matrix gets larger type (16 px rows, 33 px chips) and figures become real links with a zoom badge.
 - **2026-12-16** — **v0.3 figure-native redesign**: the site now sits on the same white paper field, cream cards, navy ink outlines and soft sea-green / amber / clay washes as the manuscript plates; interactive stage, matrix explorer, family-sensitivity widget, figure lightbox, and EN / 中文 switching.
@@ -121,7 +123,7 @@ Classify the expenditure by the opportunity it buys at the declared level. The s
   </a>
 </p>
 
-The figure above shows six of the nineteen reports — **click it to open the full 19 × 7 table at 2×** ([`authority-matrix-2x.png`](docs/screenshots/authority-matrix-2x.png)). The filterable, clickable explorer lives in [`site/index.html`](site/index.html).
+The figure above shows six of the nineteen reports — **click it to open the full 19 × 7 table at 2×** ([`authority-matrix-2x.png`](docs/screenshots/authority-matrix-2x.png)). The filterable, clickable explorer is live at [`ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/`](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/).
 
 | Code | Meaning | Code | Meaning |
 | --- | --- | --- | --- |

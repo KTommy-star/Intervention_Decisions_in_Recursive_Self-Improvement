@@ -19,14 +19,15 @@
   </a>
 
   [![Status](https://img.shields.io/badge/status-manuscript%20under%20review-yellow?style=flat-square)](#news)
+  [![Website](https://img.shields.io/badge/website-live-2F7A63?style=flat-square&logo=githubpages&logoColor=white)](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/)
   [![License](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-lightgrey?style=flat-square)](#license)
   [![PRs](https://img.shields.io/badge/PRs-welcome-2F7A63?style=flat-square)](#contributing)
 
-  [概述](#overview) · [三项决策](#01--下一次机会的三个去处) · [实例](#02--替代方案首次分岔之处) · [权限矩阵](#03--权限矩阵) · [设计](#05--设计缺失的比较) · [引用](#08--引用)
+  [**访问在线网站 ↗**](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/) · [概述](#overview) · [三项决策](#01--下一次机会的三个去处) · [实例](#02--替代方案首次分岔之处) · [权限矩阵](#03--权限矩阵) · [设计](#05--设计缺失的比较) · [引用](#08--引用)
 
   <br>
 
-  [![Teaser：一个改进检查点 + 机器人图标卡分岔为三条彩色轨道——继续、调查、转向](assets/teaser/teaser-web.webp)](assets/teaser/teaser-2x.png)
+  [![Teaser：一个改进检查点 + 机器人图标卡分岔为三条彩色轨道——继续、调查、转向](assets/teaser/teaser-web.webp)](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/)
 </div>
 
 <a id="overview"></a>
@@ -51,7 +52,7 @@
 
 | | |
 | --- | --- |
-| [`site/index.html`](site/index.html) | **可交互的配套网站**（支持右上角 EN / 中文 切换）：三项决策 → 实例舞台 → 19 × 7 权限矩阵（筛选、搜索、见证抽屉、`#cell-…` 深链）→ 证据速览 → 评估设计 → 未决问题 → 清单与图版 |
+| [**在线网站 ↗**](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/) · [`site/index.html`](site/index.html) | **可交互的配套网站**（GitHub Pages 静态部署，支持右上角 EN / 中文 切换）：三项决策 → 实例舞台 → 19 × 7 权限矩阵（筛选、搜索、见证抽屉、`#cell-…` 深链）→ 证据速览 → 评估设计 → 未决问题 → 清单与图版 |
 | [`site/data/authority-matrix.json`](site/data/authority-matrix.json) | 证据矩阵的数据层：**122 个编码单元格**，每格都带见证句、定位、来源链接与机制编号 |
 | [`assets/figures/`](assets/figures) · [`assets/teaser/`](assets/teaser) · [`assets/readme/`](assets/readme) | 七张插画风图版（PNG + WebP）、主视觉、社交卡、Logo，以及 README 矢量卡片（亮 / 暗双主题） |
 | [`docs/paper-brief.md`](docs/paper-brief.md) | 自动抽取的故事原子：摘要、贡献、提纲、图注、数字宏表、矩阵统计 |
@@ -62,6 +63,7 @@
 ### 动态
 
 - **2026-12-16** —— **v0.1 匿名版发布**：仓库、机器可读的权限矩阵（19 × 7；122 格）、七张插画图版与主视觉。
+- **2026-12-16** —— **v0.4 — 网站上线**：部署到 GitHub Pages（纯静态、不用服务器）→ [`ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/`](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/)，地址是干净的目录路径，不带 `index.html`。
 - **2026-12-16** —— **v0.3.2 单文件自包含**：`site/index.html` 把全部图片内联为 data URI（约 2 MB），即使预览环境不提供同目录素材也能完整显示；图片仍可点击放大，灯箱、抽屉与 JSON 下载在孤立文件下也全部可用。
 - **2026-12-16** —— **v0.3.1 可读性**：README 中所有图片点击都能打开大图（矩阵改为大字版矢量卡片，点击看 2× 全表）；站点矩阵字号加大（行名 16px、chip 33px），图片改为真链接并加放大角标。
 - **2026-12-16** —— **v0.3 与图版同底色的重设计**：整站改为与论文插画一致的纸面——近白纸底、米色卡片、墨蓝描边与海绿 / 赭黄 / 陶红软底；保留实例舞台、矩阵浏览器、敏感性交互、图版灯箱与中英文切换。
@@ -119,7 +121,7 @@
   </a>
 </p>
 
-上图为 19 份报告中的 6 份——**点击打开完整的 19 × 7 表格（2× 高清）**（[`authority-matrix-2x.png`](docs/screenshots/authority-matrix-2x.png)）；可筛选、可点击的交互版在 [`site/index.html`](site/index.html)。
+上图为 19 份报告中的 6 份——**点击打开完整的 19 × 7 表格（2× 高清）**（[`authority-matrix-2x.png`](docs/screenshots/authority-matrix-2x.png)）；可筛选、可点击的交互版已部署在 [`ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/`](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/)。
 
 | 编码 | 含义 | 编码 | 含义 |
 | --- | --- | --- | --- |
