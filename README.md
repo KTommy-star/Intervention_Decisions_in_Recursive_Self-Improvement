@@ -9,6 +9,8 @@
   **When should a self-improving system generate, investigate, or redirect?**
   *A critical survey of evidence and evaluation designs.*
 
+  **English** · [简体中文](README.zh-CN.md)
+
   <img src="assets/readme/masthead.svg" width="100%" alt="A critical survey · manuscript under review · 19 reports · 33 outcome contrasts · 25 research families · 122 coded cells">
 
   [![Status](https://img.shields.io/badge/status-manuscript%20under%20review-yellow?style=flat-square)](#news)

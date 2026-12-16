@@ -10,7 +10,7 @@
 | `assets/teaser/social-preview-1280x640.png` | social card | base illustration + typography overlay | `docs/teaser-prompt.md` | original | GitHub Social preview, `og:image` | ☑ |
 | `assets/teaser/candidates/teaser-candidate-{a,b}.png` | raw candidates (2688×1536) | AI image generation | prompts in `docs/teaser-prompt.md` | original | archive only (not used) | — |
 | `assets/figures/fig01…fig07.png` (1400 px wide) · `.webp` (1600 px wide) | manuscript illustrated figures | manuscript illustration set `RSI综述配图-插画风` (rendered with an AI image tool; typesetting per `IMAGEGEN-PROMPTS.md`) | prompts in the manuscript figure directory | as paper (CC BY 4.0 unless venue differs) | README, site, site gallery | ☑ |
-| `docs/screenshots/authority-matrix.png` · `hero.png` | site screenshots | headless Chromium renders of the editorial `site/index.html` | — | original | README, archive | ☑ |
+| `docs/screenshots/authority-matrix.png` · `hero.png` · `hero-zh.png` | site screenshots | headless Chromium renders of the editorial `site/index.html` (EN and 中文) | — | original | README, archive | ☑ |
 | `assets/readme/masthead.svg` | README masthead strip | hand-built SVG | — | original | README top | ☑ |
 | `site/assets/teaser/*` · `site/assets/figures/*` · `site/assets/logo/*` | site copies | copies of the above (WebP/PNG) | — | same as above | companion site | ☑ |
 
