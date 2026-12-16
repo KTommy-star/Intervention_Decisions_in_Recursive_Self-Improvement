@@ -56,12 +56,13 @@
 | [`assets/figures/`](assets/figures) · [`assets/teaser/`](assets/teaser) · [`assets/readme/`](assets/readme) | 七张插画风图版（PNG + WebP）、主视觉、社交卡、Logo，以及 README 矢量卡片（亮 / 暗双主题） |
 | [`docs/paper-brief.md`](docs/paper-brief.md) | 自动抽取的故事原子：摘要、贡献、提纲、图注、数字宏表、矩阵统计 |
 | [`docs/constraints.md`](docs/constraints.md) · [`docs/asset-provenance.md`](docs/asset-provenance.md) · [`docs/data-dictionary.md`](docs/data-dictionary.md) | 事实账本与匿名规则 · 素材来源 · 数据字典 |
-| [`scripts/`](scripts) | `paper_brief.py` · `extract_matrix.py` · `bind_site_data.py` · `generate_readme.py` · `repo_audit.py` · `check_links.py` |
+| [`scripts/`](scripts) | `paper_brief.py` · `extract_matrix.py` · `bind_site_data.py` · `inline_site_assets.py` · `generate_readme.py` · `repo_audit.py` · `check_links.py` |
 
 <a id="news"></a>
 ### 动态
 
 - **2026-12-16** —— **v0.1 匿名版发布**：仓库、机器可读的权限矩阵（19 × 7；122 格）、七张插画图版与主视觉。
+- **2026-12-16** —— **v0.3.2 单文件自包含**：`site/index.html` 把全部图片内联为 data URI（约 2 MB），即使预览环境不提供同目录素材也能完整显示；图片仍可点击放大，灯箱、抽屉与 JSON 下载在孤立文件下也全部可用。
 - **2026-12-16** —— **v0.3.1 可读性**：README 中所有图片点击都能打开大图（矩阵改为大字版矢量卡片，点击看 2× 全表）；站点矩阵字号加大（行名 16px、chip 33px），图片改为真链接并加放大角标。
 - **2026-12-16** —— **v0.3 与图版同底色的重设计**：整站改为与论文插画一致的纸面——近白纸底、米色卡片、墨蓝描边与海绿 / 赭黄 / 陶红软底；保留实例舞台、矩阵浏览器、敏感性交互、图版灯箱与中英文切换。
 - **2026-12-16** —— **v0.2 网站重设计**：实例舞台、交互式矩阵浏览器、单一家族敏感性小交互、图版灯箱。稿件审稿中（Anonymous Author(s)）。
@@ -239,7 +240,7 @@
 
 - **纠错** —— 请开 issue 指出章节、图或矩阵单元格（例如 `#cell-rsi010-buy-S`）以及确切的原文段落。
 - **补充文献** —— 每个 PR 一条，只附一手来源，格式跟随目录。
-- **矩阵变更** —— 重新生成 `site/data/authority-matrix.json` 与网站（`scripts/extract_matrix.py`、`scripts/bind_site_data.py`）。
+- **矩阵变更** —— 重新生成 `site/data/authority-matrix.json` 与网站（`scripts/extract_matrix.py`、`scripts/bind_site_data.py`、`scripts/inline_site_assets.py`）。
 
 详见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。匿名审稿期间请仅使用 issue。
 

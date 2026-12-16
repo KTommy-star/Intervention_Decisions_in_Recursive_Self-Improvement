@@ -58,12 +58,13 @@
 | [`assets/figures/`](assets/figures) · [`assets/teaser/`](assets/teaser) · [`assets/readme/`](assets/readme) | Seven illustrated plates (PNG + WebP), teaser, social card, logo, and the README vector boards (light + dark variants) |
 | [`docs/paper-brief.md`](docs/paper-brief.md) | Auto-extracted story atoms: abstract, contributions, outline, figure captions, numeric macros, matrix statistics |
 | [`docs/constraints.md`](docs/constraints.md) · [`docs/asset-provenance.md`](docs/asset-provenance.md) · [`docs/data-dictionary.md`](docs/data-dictionary.md) | Fact ledger & anonymity rules · asset provenance · data dictionary |
-| [`scripts/`](scripts) | `paper_brief.py` · `extract_matrix.py` · `bind_site_data.py` · `generate_readme.py` · `repo_audit.py` · `check_links.py` |
+| [`scripts/`](scripts) | `paper_brief.py` · `extract_matrix.py` · `bind_site_data.py` · `inline_site_assets.py` · `generate_readme.py` · `repo_audit.py` · `check_links.py` |
 
 <a id="news"></a>
 ### News
 
 - **2026-12-16** — **v0.1 anonymous release**: repository, machine-readable authority matrix (19 × 7; 122 cells), illustrated plates, and teaser.
+- **2026-12-16** — **v0.3.2 self-contained single file**: `site/index.html` embeds every image as a data URI (~2 MB) so the page renders even in preview panels that serve only the HTML file; image links, lightbox, witness drawer and JSON download work from the lone file too.
 - **2026-12-16** — **v0.3.1 readability**: every README image now opens full size on click (2× table screenshot via the large-type matrix board); the site matrix gets larger type (16 px rows, 33 px chips) and figures become real links with a zoom badge.
 - **2026-12-16** — **v0.3 figure-native redesign**: the site now sits on the same white paper field, cream cards, navy ink outlines and soft sea-green / amber / clay washes as the manuscript plates; interactive stage, matrix explorer, family-sensitivity widget, figure lightbox, and EN / 中文 switching.
 - **2026-12-16** — **v0.2 site redesign**: worked-example stage, interactive matrix explorer, family-sensitivity widget and figure lightbox. Manuscript under review (Anonymous Author(s)).
@@ -239,7 +240,7 @@ The citation will be updated with author names and venue details upon acceptance
 
 - **Corrections** — open an issue naming the section, figure, or matrix cell (e.g. `#cell-rsi010-buy-S`) and the exact source passage.
 - **Missing work** — one entry per PR, primary-source links only, following the catalog format.
-- **Matrix changes** — regenerate `site/data/authority-matrix.json` and the site (`scripts/extract_matrix.py`, `scripts/bind_site_data.py`).
+- **Matrix changes** — regenerate `site/data/authority-matrix.json` and the site (`scripts/extract_matrix.py`, `scripts/bind_site_data.py`, `scripts/inline_site_assets.py`).
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md). During anonymous review, please use issues only.
 
