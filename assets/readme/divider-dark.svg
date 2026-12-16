@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 28" role="img" aria-label="divider">
+  <line x1="0" y1="14" x2="560" y2="14" stroke="rgba(239,230,210,0.2)" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.1 8"/>
+  <line x1="640" y1="14" x2="1200" y2="14" stroke="rgba(239,230,210,0.2)" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.1 8"/>
+  <path d="M600 7.5 L606.5 14 L600 20.5 L593.5 14 Z" fill="#7CC7A8"/>
+  <path d="M580 9 L585 14 L580 19 L575 14 Z" fill="#F0C57B"/>
+  <path d="M620 9 L625 14 L620 19 L615 14 Z" fill="#EE9C8B"/>
+</svg>

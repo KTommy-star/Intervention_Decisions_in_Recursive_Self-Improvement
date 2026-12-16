@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 174" role="img" aria-label="19 in-depth reports, 33 outcome contrasts, 25 research families, 122 of 133 coded cells in the 19 x 7 authority matrix">
+  <rect x="1.5" y="1.5" width="1197" height="171" rx="22" fill="#FFF8E9" stroke="#172444" stroke-width="2.4"/>
+  <rect x="40" y="30" width="46" height="5" rx="2.5" fill="#2F7A63"/>
+  <text x="40" y="104" font-family="Georgia,'Times New Roman',serif" font-size="76" fill="#2F7A63">19</text>
+  <text x="40" y="140" font-family="Helvetica,Arial,sans-serif" font-size="11.2" font-weight="700" letter-spacing="1.35" fill="#5A6378">IN-DEPTH REPORTS</text>
+  <line x1="300" y1="34" x2="300" y2="142" stroke="rgba(23,36,68,0.22)" stroke-width="1.4"/>
+  <rect x="326" y="30" width="46" height="5" rx="2.5" fill="#8B5F1D"/>
+  <text x="326" y="104" font-family="Georgia,'Times New Roman',serif" font-size="76" fill="#8B5F1D">33</text>
+  <text x="326" y="140" font-family="Helvetica,Arial,sans-serif" font-size="11.2" font-weight="700" letter-spacing="1.35" fill="#5A6378">OUTCOME CONTRASTS</text>
+  <line x1="586" y1="34" x2="586" y2="142" stroke="rgba(23,36,68,0.22)" stroke-width="1.4"/>
+  <rect x="612" y="30" width="46" height="5" rx="2.5" fill="#AC594C"/>
+  <text x="612" y="104" font-family="Georgia,'Times New Roman',serif" font-size="76" fill="#AC594C">25</text>
+  <text x="612" y="140" font-family="Helvetica,Arial,sans-serif" font-size="11.2" font-weight="700" letter-spacing="1.35" fill="#5A6378">RESEARCH FAMILIES</text>
+  <line x1="872" y1="34" x2="872" y2="142" stroke="rgba(23,36,68,0.22)" stroke-width="1.4"/>
+  <rect x="898" y="30" width="46" height="5" rx="2.5" fill="#172444"/>
+  <text x="898" y="104" font-family="Georgia,'Times New Roman',serif" font-size="76" fill="#172444">122<tspan font-size="34" fill="#5A6378"> / 133</tspan></text>
+  <text x="898" y="140" font-family="Helvetica,Arial,sans-serif" font-size="11.2" font-weight="700" letter-spacing="1.35" fill="#5A6378">CODED CELLS · 19 × 7 MATRIX</text>
+</svg>

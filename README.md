@@ -11,7 +11,10 @@
 
   **English** · [简体中文](README.zh-CN.md)
 
-  <img src="assets/readme/masthead.svg" width="100%" alt="A critical survey · manuscript under review · 19 reports · 33 outcome contrasts · 25 research families · 122 coded cells">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/masthead-dark.svg">
+    <img src="assets/readme/masthead.svg" width="100%" alt="A critical survey · manuscript under review · 19 reports · 33 outcome contrasts · 25 research families · 122 coded cells">
+  </picture>
 
   [![Status](https://img.shields.io/badge/status-manuscript%20under%20review-yellow?style=flat-square)](#news)
   [![License](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-lightgrey?style=flat-square)](#license)
@@ -33,6 +36,13 @@
 **19 in-depth reports · 33 outcome contrasts · 25 research families**
 <!-- END GENERATED COUNTS -->
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/stats-dark.svg">
+    <img src="assets/readme/stats.svg" width="92%" alt="19 in-depth reports · 33 outcome contrasts · 25 research families · 122 of 133 coded cells">
+  </picture>
+</p>
+
 > ⚠️ **Evidence status.** Source checks were editorial; independent readings and reader evaluation remain outstanding. An unresolved field indicates incomplete extraction or an uncertain match to the source.
 
 **What is in this repository**
@@ -41,7 +51,7 @@
 | --- | --- |
 | [`site/index.html`](site/index.html) | **Interactive companion site**: three decisions → worked-example stage → the 19 × 7 authority matrix (filter, search, witness drawer, `#cell-…` deep links) → evidence at a glance → designs → open questions → catalog & plates |
 | [`site/data/authority-matrix.json`](site/data/authority-matrix.json) | The evidence matrix as data: **122 coded cells**, each with its witness sentence, locator, source URL and mechanism id |
-| [`assets/figures/`](assets/figures) · [`assets/teaser/`](assets/teaser) | Seven illustrated plates (PNG + WebP), teaser, social card, logo |
+| [`assets/figures/`](assets/figures) · [`assets/teaser/`](assets/teaser) · [`assets/readme/`](assets/readme) | Seven illustrated plates (PNG + WebP), teaser, social card, logo, and the README vector boards (light + dark variants) |
 | [`docs/paper-brief.md`](docs/paper-brief.md) | Auto-extracted story atoms: abstract, contributions, outline, figure captions, numeric macros, matrix statistics |
 | [`docs/constraints.md`](docs/constraints.md) · [`docs/asset-provenance.md`](docs/asset-provenance.md) · [`docs/data-dictionary.md`](docs/data-dictionary.md) | Fact ledger & anonymity rules · asset provenance · data dictionary |
 | [`scripts/`](scripts) | `paper_brief.py` · `extract_matrix.py` · `bind_site_data.py` · `generate_readme.py` · `repo_audit.py` · `check_links.py` |
@@ -50,12 +60,20 @@
 ### News
 
 - **2026-12-16** — **v0.1 anonymous release**: repository, machine-readable authority matrix (19 × 7; 122 cells), illustrated plates, and teaser.
-- **2026-12-16** — **v0.2 site redesign**: editorial "night stage & warm paper" single-page site with a worked-example stage, an interactive matrix explorer, family-sensitivity widget and figure lightbox. Manuscript under review (Anonymous Author(s)).
+- **2026-12-16** — **v0.3 figure-native redesign**: the site now sits on the same white paper field, cream cards, navy ink outlines and soft sea-green / amber / clay washes as the manuscript plates; interactive stage, matrix explorer, family-sensitivity widget, figure lightbox, and EN / 中文 switching.
+- **2026-12-16** — **v0.2 site redesign**: worked-example stage, interactive matrix explorer, family-sensitivity widget and figure lightbox. Manuscript under review (Anonymous Author(s)).
 
 <a id="01--three-ways-to-spend-the-next-opportunity"></a>
 ## 01 — Three ways to spend the next opportunity
 
 Classify the expenditure by the opportunity it buys at the declared level. The same program can occupy several roles; a commitment is joint when operation and target are chosen together.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/board-decisions-dark.svg">
+    <img src="assets/readme/board-decisions.svg" width="100%" alt="Three ways to spend the next opportunity: Continue, Investigate, Redirect">
+  </picture>
+</p>
 
 | Pillar | The commitment | The question it poses |
 | --- | --- | --- |
@@ -64,6 +82,13 @@ Classify the expenditure by the opportunity it buys at the declared level. The s
 | ![Redirect](https://img.shields.io/badge/REDIRECT-AC594C?style=for-the-badge) | Commits resources to another branch, operator, target or mechanism at the declared level. | What transfers, and when must recovery be timed? Inheritance depends on the object, its use, and its recovery cost. |
 
 ![Figure 1: three commitments at an improvement checkpoint](assets/figures/fig01-decision-commitments.webp)
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/divider-dark.svg">
+    <img src="assets/readme/divider.svg" width="86%" alt="section divider">
+  </picture>
+</p>
 
 <a id="02--where-the-alternatives-first-diverge"></a>
 ## 02 — Where the alternatives first diverge
@@ -90,6 +115,13 @@ Classify the expenditure by the opportunity it buys at the declared level. The s
 
 A dash `–` means no located witness at the improvement level. Open [`site/index.html`](site/index.html) for the interactive version — highlight a code, search reports, click any cell to read its witness passage and locator; deep links mirror the PDF hyperlinks (`#cell-<key>-<col>-<CODE>`). Data: [`site/data/authority-matrix.json`](site/data/authority-matrix.json).
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/divider-dark.svg">
+    <img src="assets/readme/divider.svg" width="86%" alt="section divider">
+  </picture>
+</p>
+
 <a id="04--what-the-evidence-establishes"></a>
 ## 04 — What the evidence establishes
 
@@ -111,6 +143,13 @@ A dash `–` means no located witness at the improvement level. Open [`site/inde
 
 ![Figure 7: checkpoint contrast design](assets/figures/fig07-checkpoint-design.webp)
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/divider-dark.svg">
+    <img src="assets/readme/divider.svg" width="86%" alt="section divider">
+  </picture>
+</p>
+
 <a id="06--what-remains-unresolved"></a>
 ## 06 — What remains unresolved
 
@@ -119,7 +158,19 @@ A dash `–` means no located witness at the improvement level. Open [`site/inde
 - **Independent reader evaluation** of the decision worksheet: no independent readings are available yet.
 - **Editorial scope.** The sample is purposive; an undocumented permission remains unknown, and first-use judgments apply only to the specified objects and versions.
 
-> *“Intervene where the alternatives first diverge, and follow the later choices that divergence can change.”* — §6.3
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/quote-card-dark.svg">
+    <img src="assets/readme/quote-card.svg" width="100%" alt="Intervene where the alternatives first diverge, and follow the later choices that divergence can change. §6.3">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/divider-dark.svg">
+    <img src="assets/readme/divider.svg" width="86%" alt="section divider">
+  </picture>
+</p>
 
 <a id="07--catalog"></a>
 ## 07 — Catalog of the 19 intensive reports

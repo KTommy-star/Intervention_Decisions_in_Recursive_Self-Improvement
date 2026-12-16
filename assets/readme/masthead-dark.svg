@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 70" role="img" aria-label="A critical survey · manuscript under review · 19 reports · 33 outcome contrasts · 25 research families · 122 coded cells">
+  <rect x="1.5" y="1.5" width="1197" height="67" rx="18" fill="#16233F" stroke="#EFE6D2" stroke-width="2.4"/>
+  <g transform="translate(20,17) scale(1.000)"><rect x="1" y="1" width="34" height="34" rx="10" fill="#EFE6D2"/><circle cx="13" cy="18" r="6.2" fill="#16233F"/><circle cx="13" cy="18" r="2.8" fill="#EFE6D2"/><g fill="none" stroke-width="2.7" stroke-linecap="round"><path d="M20 13.5 C24.5 10.6 27 10 31.5 10" stroke="#2F7A63"/><path d="M21 18 H31.5" stroke="#8B5F1D"/><path d="M20 22.5 C24.5 25.4 27 26 31.5 26" stroke="#AC594C"/></g></g>
+  <text x="74" y="31" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="10.6" font-weight="700" letter-spacing="2.1" fill="#F0C57B">A CRITICAL SURVEY · MANUSCRIPT UNDER REVIEW · ANONYMOUS</text>
+  <text x="74" y="50" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="600" letter-spacing="1.1" fill="#B4BCCE">INTERVENTION DECISIONS IN RECURSIVE SELF-IMPROVEMENT</text>
+  <text x="1178" y="40" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="11.6" font-weight="700" letter-spacing="1.25" fill="#F6EFDF">19 REPORTS · 33 CONTRASTS · 25 FAMILIES · 122 CODED CELLS</text>
+</svg>

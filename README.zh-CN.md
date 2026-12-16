@@ -11,7 +11,10 @@
 
   <a href="README.md">English</a> · <strong>简体中文</strong>
 
-  <img src="assets/readme/masthead.svg" width="100%" alt="A critical survey · manuscript under review · 19 reports · 33 outcome contrasts · 25 research families · 122 coded cells">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/masthead-dark.svg">
+    <img src="assets/readme/masthead.svg" width="100%" alt="A critical survey · manuscript under review · 19 reports · 33 outcome contrasts · 25 research families · 122 coded cells">
+  </picture>
 
   [![Status](https://img.shields.io/badge/status-manuscript%20under%20review-yellow?style=flat-square)](#news)
   [![License](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-lightgrey?style=flat-square)](#license)
@@ -31,6 +34,13 @@
 
 **19 份深度报告 · 33 个结果对照 · 25 个研究家族**
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/stats-dark.svg">
+    <img src="assets/readme/stats.svg" width="92%" alt="19 份深度报告 · 33 个结果对照 · 25 个研究家族 · 19×7 矩阵 133 格中 122 格已编码">
+  </picture>
+</p>
+
 > ⚠️ **证据状态。** 来源核查属于编辑性质；独立阅读与读者评估尚未完成。标记为未决的字段，表示提取不完整或与来源的匹配存在不确定性。
 
 **仓库里有什么**
@@ -39,7 +49,7 @@
 | --- | --- |
 | [`site/index.html`](site/index.html) | **可交互的配套网站**（支持右上角 EN / 中文 切换）：三项决策 → 实例舞台 → 19 × 7 权限矩阵（筛选、搜索、见证抽屉、`#cell-…` 深链）→ 证据速览 → 评估设计 → 未决问题 → 清单与图版 |
 | [`site/data/authority-matrix.json`](site/data/authority-matrix.json) | 证据矩阵的数据层：**122 个编码单元格**，每格都带见证句、定位、来源链接与机制编号 |
-| [`assets/figures/`](assets/figures) · [`assets/teaser/`](assets/teaser) | 七张插画风图版（PNG + WebP）、主视觉、社交卡、Logo |
+| [`assets/figures/`](assets/figures) · [`assets/teaser/`](assets/teaser) · [`assets/readme/`](assets/readme) | 七张插画风图版（PNG + WebP）、主视觉、社交卡、Logo，以及 README 矢量卡片（亮 / 暗双主题） |
 | [`docs/paper-brief.md`](docs/paper-brief.md) | 自动抽取的故事原子：摘要、贡献、提纲、图注、数字宏表、矩阵统计 |
 | [`docs/constraints.md`](docs/constraints.md) · [`docs/asset-provenance.md`](docs/asset-provenance.md) · [`docs/data-dictionary.md`](docs/data-dictionary.md) | 事实账本与匿名规则 · 素材来源 · 数据字典 |
 | [`scripts/`](scripts) | `paper_brief.py` · `extract_matrix.py` · `bind_site_data.py` · `generate_readme.py` · `repo_audit.py` · `check_links.py` |
@@ -48,12 +58,20 @@
 ### 动态
 
 - **2026-12-16** —— **v0.1 匿名版发布**：仓库、机器可读的权限矩阵（19 × 7；122 格）、七张插画图版与主视觉。
-- **2026-12-16** —— **v0.2 网站重设计**：编辑风「夜舞台 + 暖纸阅读区」单页站——实例舞台、交互式矩阵浏览器、单一家族敏感性小交互、图版灯箱，并支持中英文切换。稿件审稿中（Anonymous Author(s)）。
+- **2026-12-16** —— **v0.3 与图版同底色的重设计**：整站改为与论文插画一致的纸面——近白纸底、米色卡片、墨蓝描边与海绿 / 赭黄 / 陶红软底；保留实例舞台、矩阵浏览器、敏感性交互、图版灯箱与中英文切换。
+- **2026-12-16** —— **v0.2 网站重设计**：实例舞台、交互式矩阵浏览器、单一家族敏感性小交互、图版灯箱。稿件审稿中（Anonymous Author(s)）。
 
 <a id="01--下一次机会的三个去处"></a>
 ## 01 — 下一次机会的三个去处
 
 按这笔支出在既定层级上买到的机会来分类。同一个程序可以身兼数职；当操作与目标一起选定时，承诺是联合的。
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/board-decisions-dark.svg">
+    <img src="assets/readme/board-decisions.svg" width="100%" alt="下一次机会的三个去处：Continue、Investigate、Redirect">
+  </picture>
+</p>
 
 | | 支柱 | 这项承诺 | 它提出的问题 |
 | --- | --- | --- | --- |
@@ -62,6 +80,13 @@
 | ![Redirect](https://img.shields.io/badge/REDIRECT-AC594C?style=for-the-badge) | **转向（Redirect）** | 在既定层级上，把资源投向另一分支、算子、目标或机制。 | 能继承什么？恢复必须在何时计时？继承取决于对象、用途与恢复成本。 |
 
 ![图 1：改进检查点上的三种承诺](assets/figures/fig01-decision-commitments.webp)
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/divider-dark.svg">
+    <img src="assets/readme/divider.svg" width="86%" alt="section divider">
+  </picture>
+</p>
 
 <a id="02--替代方案首次分岔之处"></a>
 ## 02 — 替代方案首次分岔之处
@@ -88,6 +113,13 @@
 
 破折号 `–` 表示在改进层级上没有定位到见证。打开 [`site/index.html`](site/index.html) 体验交互版——按编码高亮、搜索报告、点击任意单元格读取见证句与定位；深链与 PDF 超链接一一对应（`#cell-<key>-<col>-<CODE>`）。数据见 [`site/data/authority-matrix.json`](site/data/authority-matrix.json)。
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/divider-dark.svg">
+    <img src="assets/readme/divider.svg" width="86%" alt="section divider">
+  </picture>
+</p>
+
 <a id="04--现有证据能说明什么"></a>
 ## 04 — 现有证据能说明什么
 
@@ -109,6 +141,13 @@
 
 ![图 7：检查点对照设计](assets/figures/fig07-checkpoint-design.webp)
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/divider-dark.svg">
+    <img src="assets/readme/divider.svg" width="86%" alt="section divider">
+  </picture>
+</p>
+
 <a id="06--证据仍悬而未决之处"></a>
 ## 06 — 证据仍悬而未决之处
 
@@ -117,7 +156,21 @@
 - **独立读者评估**：决策工作表的独立阅读尚未完成。
 - **编辑性范围。** 样本是目的性的（purposive）；未写入文档的权限仍然未知；首次使用判断只适用于指定的对象与版本。
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/quote-card-dark.svg">
+    <img src="assets/readme/quote-card.svg" width="100%" alt="Intervene where the alternatives first diverge, and follow the later choices that divergence can change. §6.3">
+  </picture>
+</p>
+
 > *“在替代方案首次分岔的地方干预，并追随这一分岔所能改变的后续选择。”* —— §6.3
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/divider-dark.svg">
+    <img src="assets/readme/divider.svg" width="86%" alt="section divider">
+  </picture>
+</p>
 
 <a id="07--十九份报告"></a>
 ## 07 — 十九份报告清单

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 346" role="img" aria-label="Three ways to spend the next opportunity: Continue, Investigate, Redirect">
+  <rect x="1.5" y="1.5" width="1197" height="343" rx="26" fill="#FFF8E9" stroke="#172444" stroke-width="2.4"/>
+  <rect x="40" y="28" width="186" height="30" rx="15" fill="#172444"/>
+  <text x="133" y="48" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="10.6" font-weight="700" letter-spacing="1.6" fill="#FFF8E9">01 · THE FRAMEWORK</text>
+  <text x="40" y="100" font-family="Georgia,'Times New Roman',serif" font-size="40" fill="#172444">Three ways to spend <tspan font-style="italic" fill="#2F7A63">the next opportunity</tspan></text>
+  <text x="1160" y="46" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="10.4" font-weight="600" letter-spacing="1.4" fill="#5A6378">ONE CHECKPOINT · THREE COMMITMENTS</text>
+  <rect x="40" y="126" width="356" height="190" rx="18" fill="#DFEEE3" stroke="#172444" stroke-width="2"/>
+  <rect x="62" y="146" width="112" height="30" rx="15" fill="#2F7A63"/>
+  <text x="80" y="166" font-family="Helvetica,Arial,sans-serif" font-size="13.2" font-weight="700" letter-spacing="1.1" fill="#FFFFFF">CONTINUE</text>
+  <text x="62" y="214" font-family="Georgia,'Times New Roman',serif" font-size="23" fill="#172444">Give the incumbent</text>
+  <text x="62" y="242" font-family="Georgia,'Times New Roman',serif" font-size="23" fill="#172444">another opportunity</text>
+  <text x="62" y="288" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="9.8" font-weight="600" letter-spacing="1.15" fill="#5A6378">SELECTION ≠ NEXT EXPENDITURE</text>
+  <g transform="translate(328,148)" fill="#FFFFFF" stroke="#2F7A63" stroke-width="2.2">
+      <rect x="14" y="6" width="34" height="42" rx="6" opacity=".55"/><rect x="4" y="14" width="34" height="42" rx="6"/>
+      <line x1="12" y1="28" x2="30" y2="28" stroke="#2F7A63" stroke-width="2.4" opacity=".7"/><line x1="12" y1="37" x2="26" y2="37" stroke="#2F7A63" stroke-width="2.4" opacity=".5"/></g>
+  <rect x="422" y="126" width="356" height="190" rx="18" fill="#FBEBC6" stroke="#172444" stroke-width="2"/>
+  <rect x="444" y="146" width="140" height="30" rx="15" fill="#8B5F1D"/>
+  <text x="462" y="166" font-family="Helvetica,Arial,sans-serif" font-size="13.2" font-weight="700" letter-spacing="1.1" fill="#FFFFFF">INVESTIGATE</text>
+  <text x="444" y="214" font-family="Georgia,'Times New Roman',serif" font-size="23" fill="#172444">Buy evidence</text>
+  <text x="444" y="242" font-family="Georgia,'Times New Roman',serif" font-size="23" fill="#172444">before deciding</text>
+  <text x="444" y="288" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="9.8" font-weight="600" letter-spacing="1.15" fill="#5A6378">DIAGNOSIS COSTS STEPS</text>
+  <g transform="translate(704,146)" fill="#FFFFFF" stroke="#8B5F1D" stroke-width="2.2">
+      <rect x="2" y="6" width="32" height="42" rx="5"/><line x1="9" y1="17" x2="27" y2="17" stroke="#8B5F1D" stroke-width="2.2" opacity=".65"/><line x1="9" y1="25" x2="23" y2="25" stroke="#8B5F1D" stroke-width="2.2" opacity=".5"/>
+      <circle cx="34" cy="34" r="13" fill="#FFFFFF" stroke-width="2.6"/><line x1="44" y1="44" x2="54" y2="54" stroke-width="3.2" stroke-linecap="round"/></g>
+  <rect x="804" y="126" width="356" height="190" rx="18" fill="#F7E4DD" stroke="#172444" stroke-width="2"/>
+  <rect x="826" y="146" width="112" height="30" rx="15" fill="#AC594C"/>
+  <text x="844" y="166" font-family="Helvetica,Arial,sans-serif" font-size="13.2" font-weight="700" letter-spacing="1.1" fill="#FFFFFF">REDIRECT</text>
+  <text x="826" y="214" font-family="Georgia,'Times New Roman',serif" font-size="23" fill="#172444">Change branch, operator,</text>
+  <text x="826" y="242" font-family="Georgia,'Times New Roman',serif" font-size="23" fill="#172444">or target</text>
+  <text x="826" y="288" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="9.8" font-weight="600" letter-spacing="1.15" fill="#5A6378">RESTORATION IS PRICED</text>
+  <g transform="translate(1076,148)" fill="none" stroke="#AC594C" stroke-width="2.4" stroke-linecap="round">
+      <path d="M4 48 C16 40 16 22 30 16"/><path d="M4 48 C20 48 26 38 38 34" opacity=".65"/><circle cx="4" cy="48" r="3.6" fill="#AC594C" stroke="none"/>
+      <rect x="28" y="6" width="28" height="14" rx="7" fill="#FFFFFF"/><rect x="38" y="26" width="24" height="13" rx="6.5" fill="#FFFFFF" opacity=".8"/></g>
+</svg>
