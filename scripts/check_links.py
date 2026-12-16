@@ -22,7 +22,7 @@ from pathlib import Path
 
 URL_RE = re.compile(r"https?://[^\s\)\"'<>\]]+")
 TRAILING = ".,;:!?"
-DEFAULT_SKIP = "img.shields.io,visitorbadge.io,contrib.rocks,star-history,readme-typing-svg,github-profile-trophy,badgen.net"
+DEFAULT_SKIP = "img.shields.io,visitorbadge.io,contrib.rocks,star-history,readme-typing-svg,github-profile-trophy,badgen.net,fonts.gstatic.com,fonts.googleapis.com,schema.org,www.w3.org"
 UA = "Mozilla/5.0 (compatible; survey-repo-builder link checker)"
 
 

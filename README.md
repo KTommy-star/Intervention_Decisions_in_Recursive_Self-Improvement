@@ -9,20 +9,21 @@
   **When should a self-improving system generate, investigate, or redirect?**
   *A critical survey of evidence and evaluation designs.*
 
-  [![Status](https://img.shields.io/badge/status-manuscript%20under%20review-yellow?style=flat-square)](#news)
-  [![Reports](https://img.shields.io/badge/reports-19-2f6feb?style=flat-square)](#evidence-at-a-glance)
-  [![Contrasts](https://img.shields.io/badge/contrasts-33-2f6feb?style=flat-square)](#evidence-at-a-glance)
-  [![Families](https://img.shields.io/badge/families-25-2f6feb?style=flat-square)](#evidence-at-a-glance)
-  [![Matrix](https://img.shields.io/badge/matrix-19×7%20·%20122%20cells-3A7D65?style=flat-square)](#authority-matrix)
-  [![License](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-lightgrey?style=flat-square)](#license)
+  <img src="assets/readme/masthead.svg" width="100%" alt="A critical survey · manuscript under review · 19 reports · 33 outcome contrasts · 25 research families · 122 coded cells">
 
-  [Overview](#overview) · [Three decisions](#three-decisions) · [Examples](#where-alternatives-first-diverge) · [Authority matrix](#authority-matrix) · [Designs](#designing-the-missing-comparison) · [Cite](#citation) · [Contribute](#contributing)
+  [![Status](https://img.shields.io/badge/status-manuscript%20under%20review-yellow?style=flat-square)](#news)
+  [![License](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-lightgrey?style=flat-square)](#license)
+  [![PRs](https://img.shields.io/badge/PRs-welcome-2F7A63?style=flat-square)](#contributing)
+
+  [Overview](#overview) · [Decisions](#01--three-ways-to-spend-the-next-opportunity) · [Examples](#02--where-the-alternatives-first-diverge) · [Matrix](#03--the-authority-matrix) · [Designs](#05--designing-the-missing-comparison) · [Cite](#08--citation)
+
+  <br>
+
+  [![Teaser: one improvement checkpoint with a robot and an icon card splitting into three colour-coded lanes — Continue, Investigate, Redirect](assets/teaser/teaser-web.webp)](site/index.html)
 </div>
 
-![Teaser: one improvement checkpoint with a robot and an icon card splitting into three colour-coded lanes — Continue, Investigate, Redirect](assets/teaser/teaser-web.webp)
-
 <a id="overview"></a>
-## 📌 Overview
+## Overview
 
 > **TL;DR** — At a checkpoint, a recursively improving system can spend its next opportunity to **continue** the incumbent direction, **investigate** by buying evidence, or **redirect** to another branch, operator, or target. We audit **19 reports** and **33 outcome contrasts** from **25 research families**, trace each commitment to where the alternatives first diverge, and show which comparisons existing evidence can—and cannot—support.
 
@@ -32,125 +33,123 @@
 
 > ⚠️ **Evidence status.** Source checks were editorial; independent readings and reader evaluation remain outstanding. An unresolved field indicates incomplete extraction or an uncertain match to the source.
 
-**What this repository contains**
+**What is in this repository**
 
-| Path | What it is |
+| | |
 | --- | --- |
-| [`site/index.html`](site/index.html) | Single-page companion site: three decisions, worked examples, the **interactive authority matrix**, unresolved questions, catalog, figure gallery, BibTeX |
-| [`site/data/authority-matrix.json`](site/data/authority-matrix.json) | Machine-readable evidence matrix: 19 reports × 7 columns, 122 coded cells, each with its witness sentence, locator, source URL and mechanism id |
-| [`site/data/reports.json`](site/data/reports.json) · [`site/data/blocks.json`](site/data/blocks.json) | Report catalog and generated README counts |
-| [`assets/figures/`](assets/figures) | The seven illustrated figures (PNG + WebP) |
+| [`site/index.html`](site/index.html) | **Interactive companion site**: three decisions → worked-example stage → the 19 × 7 authority matrix (filter, search, witness drawer, `#cell-…` deep links) → evidence at a glance → designs → open questions → catalog & plates |
+| [`site/data/authority-matrix.json`](site/data/authority-matrix.json) | The evidence matrix as data: **122 coded cells**, each with its witness sentence, locator, source URL and mechanism id |
+| [`assets/figures/`](assets/figures) · [`assets/teaser/`](assets/teaser) | Seven illustrated plates (PNG + WebP), teaser, social card, logo |
 | [`docs/paper-brief.md`](docs/paper-brief.md) | Auto-extracted story atoms: abstract, contributions, outline, figure captions, numeric macros, matrix statistics |
-| [`docs/constraints.md`](docs/constraints.md) · [`docs/asset-provenance.md`](docs/asset-provenance.md) · [`docs/data-dictionary.md`](docs/data-dictionary.md) | Review constraints & fact ledger · asset provenance · data dictionary |
-| [`scripts/`](scripts) | Extraction, binding, README generation, link and repository audits (see [Repository scripts](#repository-scripts)) |
+| [`docs/constraints.md`](docs/constraints.md) · [`docs/asset-provenance.md`](docs/asset-provenance.md) · [`docs/data-dictionary.md`](docs/data-dictionary.md) | Fact ledger & anonymity rules · asset provenance · data dictionary |
+| [`scripts/`](scripts) | `paper_brief.py` · `extract_matrix.py` · `bind_site_data.py` · `generate_readme.py` · `repo_audit.py` · `check_links.py` |
 
 <a id="news"></a>
-## 📢 News
+### News
 
-- **2026-12-16** — **v0.1 anonymous release**: repository scaffold, machine-readable authority matrix (19 reports × 7 columns; 122 coded cells), single-page companion site, and seven illustrated figures. Manuscript under review (Anonymous Author(s)).
-- **2026-12-16** — Paper brief and figures synced from the current manuscript (`docs/paper-brief.md`, `assets/figures/`).
+- **2026-12-16** — **v0.1 anonymous release**: repository, machine-readable authority matrix (19 × 7; 122 cells), illustrated plates, and teaser.
+- **2026-12-16** — **v0.2 site redesign**: editorial "night stage & warm paper" single-page site with a worked-example stage, an interactive matrix explorer, family-sensitivity widget and figure lightbox. Manuscript under review (Anonymous Author(s)).
 
-<a id="three-decisions"></a>
-## 🧭 Three decisions at a checkpoint
+<a id="01--three-ways-to-spend-the-next-opportunity"></a>
+## 01 — Three ways to spend the next opportunity
 
 Classify the expenditure by the opportunity it buys at the declared level. The same program can occupy several roles; a commitment is joint when operation and target are chosen together.
 
-| Pillar | Definition | The question it poses |
+| Pillar | The commitment | The question it poses |
 | --- | --- | --- |
-| **Continue** | Gives the declared incumbent direction another opportunity. | Does choosing a recipient settle the next expenditure? In HGM a supplied gate chooses expansion or evaluation before any parent sampler acts. |
-| **Investigate** | Commits resources to obtaining or inspecting evidence before a further decision. | What does diagnosis displace, and who can still respond after payment? A paid snapshot fixes a history that must remain variable when evaluating purchase. |
-| **Redirect** | Commits resources to another branch, operator, target or mechanism at the declared level. | What transfers, and when must recovery be timed? Inheritance depends on the object, its use, and its recovery cost. |
+| ![Continue](https://img.shields.io/badge/CONTINUE-2F7A63?style=for-the-badge) | Gives the declared incumbent direction another opportunity. | Does choosing a recipient settle the next expenditure? In HGM a supplied gate chooses expansion or evaluation before any parent sampler acts. |
+| ![Investigate](https://img.shields.io/badge/INVESTIGATE-A8762A?style=for-the-badge) | Commits resources to obtaining or inspecting evidence before a further decision. | What does diagnosis displace, and who can still respond after payment? A paid snapshot fixes a history that must remain variable when evaluating purchase. |
+| ![Redirect](https://img.shields.io/badge/REDIRECT-AC594C?style=for-the-badge) | Commits resources to another branch, operator, target or mechanism at the declared level. | What transfers, and when must recovery be timed? Inheritance depends on the object, its use, and its recovery cost. |
 
 ![Figure 1: three commitments at an improvement checkpoint](assets/figures/fig01-decision-commitments.webp)
 
-<a id="evidence-at-a-glance"></a>
-## 📊 Evidence at a glance
+<a id="02--where-the-alternatives-first-diverge"></a>
+## 02 — Where the alternatives first diverge
 
-| Quantity | Value |
-| --- | ---: |
-| Reports examined in depth | **19** |
-| Outcome contrasts synthesized | **33** |
-| Research families | **25** |
-| Authority matrix | 19 reports × 7 columns · **122 coded cells** (of 133; `–` = no located witness) |
-| Witness passages | **122**, each with a primary-source locator |
-| Cited works · background in scope | 123 · 83 |
-| Illustrative figures | 7 |
+| Worked example | First divergence | What the numbers say |
+| --- | --- | --- |
+| **HGM — who spends?** | The supplied gate commits the opportunity *before* any parent sampler acts. | Gate rule: expand iff `N_t^α ≥ \|T_t\|`, else evaluate. The first-tie design forces one expansion vs one evaluation at a common deadline. |
+| **EmbRSI — the price of diagnosis** | Before purchase — or at a paid snapshot. | 1,080 assigned positions · 892 paid-fork positions · at budget *b*: 5,640 diagnostic steps, 142 saved (net +5,498) · C − A = −0.09 [−0.28, 0.00] |
+| **Full SIM — the cost of restoration** | Before loading: starting after the load drops failed restores and recovery cost. | 10 harnesses × 10 target rounds · **+2.36** held-out TB4 points (95% CI 1.05–3.68; 9/10 pairs) · net recovery with failed loads remains unresolved |
 
-<a id="where-alternatives-first-diverge"></a>
-## 🔬 Where alternatives first diverge
+<a id="03--the-authority-matrix"></a>
+## 03 — The authority matrix
 
-1. **HGM — who spends?** A supplied gate chooses expand or evaluate before any parent sampler picks a target. The proposed first-tie experiment overrides that gate once, preserves the target rules, resumes the same controller and scores both branches at one deadline.
-2. **EmbRSI — the price of diagnosis.** Buying a diagnosis consumes steps a repair could have used. Across 1,080 assigned positions (180 stream–checkpoint pairs), the paid route at budget *b* spends 5,640 steps on diagnosis and saves 142 elsewhere (net +5,498); the paid fork covers 892 later positions. C − A = −1.85 [−2.87, −1.02] at 0.75*b*; −0.09 [−0.28, 0.00] at *b*.
-3. **Full SIM — the cost of restoration.** Across ten independently evolved coding harnesses and ten target rounds with matched candidate budgets, importing structured records and updating them yields **+2.36** held-out TB4 points (95% CI 1.05–3.68; 9/10 pairs). Net recovery after charging failed loads under a common pre-load deadline remains unresolved.
-
-<a id="authority-matrix"></a>
-## 🧱 Authority matrix
-
-Rows are the 19 intensive reports; columns record who holds authority at each commitment: `round`, `branch`, `operation`, `buy`, `content`, `adopt`, `rule`. Every symbol in the interactive matrix links to its witness passage.
-
-| Code | Meaning |
-| --- | --- |
-| **T** | prescribed schedule |
-| **C** | constraint or mandatory operation |
-| **S** | supplied rule selecting between alternatives |
-| **A** | agent or learned policy with discretion |
-| **E** | rule authored during search |
-| **H** | experimenter |
-| **V** | later invocation of an edited rule |
-| **X** | task-level operation |
-| `–` | no located witness at the improvement level |
+**19 reports × 7 columns** (round · branch · operation · buy · content · adopt · rule) · **122 coded cells** of 133 · **122 witness passages**, each with a primary-source locator.
 
 ![Authority matrix preview: 19 reports by 7 authority columns with coded cells](docs/screenshots/authority-matrix.png)
 
-Open [`site/index.html`](site/index.html) for the clickable version — click any code to read its witness sentence, locator and mechanism id; deep links mirror the PDF hyperlinks (`#cell-<key>-<col>-<CODE>`). The underlying data is in [`site/data/authority-matrix.json`](site/data/authority-matrix.json).
+| Code | Meaning | Code | Meaning |
+| --- | --- | --- | --- |
+| **T** | prescribed schedule | **E** | rule authored during search |
+| **C** | constraint or mandatory operation | **H** | experimenter |
+| **S** | supplied rule selecting between alternatives | **V** | later invocation of an edited rule |
+| **A** | agent or learned policy with discretion | **X** | task-level operation |
 
-<a id="designing-the-missing-comparison"></a>
-## 🧩 Designing the missing comparison
+A dash `–` means no located witness at the improvement level. Open [`site/index.html`](site/index.html) for the interactive version — highlight a code, search reports, click any cell to read its witness passage and locator; deep links mirror the PDF hyperlinks (`#cell-<key>-<col>-<CODE>`). Data: [`site/data/authority-matrix.json`](site/data/authority-matrix.json).
 
-Each design starts where two feasible plans first diverge, charges both arms for the opportunity they consume, and reads its estimand at the gate—not at a convenient downstream score.
+<a id="04--what-the-evidence-establishes"></a>
+## 04 — What the evidence establishes
 
-- **Locate the point where another measurement beats generation.** Enroll the first opportunity with both expenditures available; assign one measurement or one expansion; resume the same controller and compare returns at a common deadline. Without override authority the comparison may be infeasible.
-- **Separate the opportunity lost from the response gained.** Compare direct action with both masked and visible paid routes; vary the allowance around the cost of one feasible response; choose the purchase policy by its net return. Track lost actions and responsive readers.
-- **Price restoration under interference.** Pair source and empty stores on the same exogenous task sequences under identical target retrieval and writing rules. Without failed-load records, restrict the result to successful transfers; start before loading and record which entries are displaced.
-- **At one save, compare affordable actions.** Compare continuation, a paid probe with a prespecified response, and switching; or compare activation now versus after one incumbent round with a declared fallback. Retain lost activation opportunities.
+- **Selecting a recipient does not settle the next expenditure.** In HGM, authorization precedes the parent draw; other controllers choose operation and target together, and admission may be a separate decision.
+- **Diagnosis displaces work — and changes who can still respond.** Measuring more leaves less training; paying for evidence can prevent a later task from starting; a paid snapshot already incorporates the lost opportunity.
+- **Inheritance depends on the object, its use and its recovery cost.** MemEvolve's inner store starts empty; Full SIM's records arrive and keep changing; MedRSI registration makes a tool callable by later tools.
+- **Behavior on shared inputs is not deployment return.** An observed action is evidence about behavior; a deployed action can change which inputs occur next — for ranking, diagnosis response and skill retrieval alike.
+- **Single-family sensitivity (§4.5).** Removing CoEvo-RSI loses the training-displacement, frozen-judge and host-replay comparisons; without EmbRSI the shared paid fork and missed starts disappear; removing SIM removes the paired program gain.
 
-<a id="unresolved"></a>
-## ❓ What remains unresolved
+<a id="05--designing-the-missing-comparison"></a>
+## 05 — Designing the missing comparison
+
+| | Design | What it holds fixed, and what it charges |
+| --- | --- | --- |
+| **D1** | **Dispatch at an authorized gate** | Enroll the first tie; override the gate once (one expansion vs one evaluation), keep target rules and controller, score at a common deadline. Needs override authority before dispatch. |
+| **D2** | **Information purchase** | Compare direct action with both masked and visible paid routes; vary allowance around the cost of one feasible response; choose by net return; track displaced actions and responsive readers. |
+| **D3** | **Initialization and restoration** | Pair source and empty stores on the same exogenous tasks under identical retrieval and writing rules; start before loading and keep failed-load records. |
+| **D4** | **At one save, compare affordable actions** | Continuation vs a paid probe with a prespecified response vs switching; or activation now vs after one incumbent round with a declared fallback. Retain lost activation opportunities. |
+
+![Figure 7: checkpoint contrast design](assets/figures/fig07-checkpoint-design.webp)
+
+<a id="06--what-remains-unresolved"></a>
+## 06 — What remains unresolved
 
 - **Net recovery with failed loads under a common pre-load deadline** remains unresolved in the evidence reviewed.
 - **Whether source-record initialization alone is identified** for Full SIM: imported records and later writes are combined in the reported program.
 - **Independent reader evaluation** of the decision worksheet: no independent readings are available yet.
 - **Editorial scope.** The sample is purposive; an undocumented permission remains unknown, and first-use judgments apply only to the specified objects and versions.
 
-<a id="figures"></a>
-## 🗂️ Figures
+> *“Intervene where the alternatives first diverge, and follow the later choices that divergence can change.”* — §6.3
 
-All seven figures are available in [`assets/figures/`](assets/figures) (PNG for documents, WebP for the web) and in the [companion site gallery](site/index.html#catalog).
+<a id="07--catalog"></a>
+## 07 — Catalog of the 19 intensive reports
 
-1. [Three commitments at an improvement checkpoint](assets/figures/fig01-decision-commitments.png) — `decision-commitments`
-2. [Two routes from an edit to a later improvement decision](assets/figures/fig02-recursive-dependency.png) — `fig02-recursive-dependency`
-3. [HGM separates dispatch from target selection](assets/figures/fig03-hgm-dispatch.png) — `hgm-dispatch`
-4. [EmbRSI comparisons start before purchase or at a paid snapshot](assets/figures/fig04-embrsi-enrollment.png) — `embrsi-enrollment`
-5. [Proposed Full SIM comparisons](assets/figures/fig05-sim-restoration.png) — `sim-restoration`
-6. [Units of retrieval, screening, authority coding and outcome synthesis](assets/figures/fig06-evidence-collections.png) — `evidence-collections`
-7. [Checkpoint contrast: affordable actions at one save](assets/figures/fig07-checkpoint-design.png) — `checkpoint-design`
+<details>
+<summary><b>Expand the 19 reports (codes by authority column · primary source)</b></summary>
 
-<a id="repository-scripts"></a>
-## 🛠️ Repository scripts
+| # | Report | Codes by column | Source |
+| ---: | --- | --- | --- |
+| 01 | **Red Queen GM** | round T/C · branch S · buy S · content S · adopt S | [source](https://arxiv.org/abs/2606.26294v3) |
+| 02 | **SEAL** | round T/A · branch C · buy C · adopt S | [source](https://arxiv.org/abs/2506.10943v2) |
+| 03 | **Self-Rewarding LM** | round T/S · branch C · buy C · adopt S | [source](https://arxiv.org/abs/2401.10020v1) |
+| 04 | **Promptbreeder** | round T/H · branch S · operation S · buy C · adopt C | [source](https://arxiv.org/abs/2309.16797) |
+| 05 | **Darwin GM** | round T/C · branch C/S · buy C/S/A · content A · adopt S | [source](https://arxiv.org/abs/2505.22954v3) |
+| 06 | **Huxley GM** | round C · branch S · buy S · content S · adopt S | [source](https://arxiv.org/abs/2510.21614v1) |
+| 07 | **Hyperagents** | round T/C · branch S/E · buy C/A · content A · adopt S · rule V | [source](https://arxiv.org/abs/2603.19461v2) |
+| 08 | **Mendel GM** | round C · branch S · operation S · buy S · content S · adopt S | [source](https://arxiv.org/abs/2608.07645) |
+| 09 | **STOP** | round T/E · branch E · operation E · buy E · adopt S/E · rule V | [source](https://arxiv.org/abs/2310.02304) |
+| 10 | **SICA** | round T/A · branch S · operation A · buy A · content A · adopt C | [source](https://arxiv.org/abs/2504.15228v2) |
+| 11 | **Gödel Agent** | round A · operation A · buy A · content A · adopt A | [source](https://arxiv.org/abs/2410.04444v4) |
+| 12 | **Skill∞** | round C/A · branch A · buy C/A · content A · adopt S/E · rule V | [source](https://arxiv.org/abs/2610.35434v1) |
+| 13 | **EvoAlloc** | round T · branch S · buy S/A/E · adopt S · rule V | [source](https://arxiv.org/abs/2610.12086v1) |
+| 14 | **Self-referential matrix** | round T · branch C · buy C · adopt C | [source](https://proceedings.mlr.press/v162/irie22b.html) |
+| 15 | **Self-referential learner** | round T · branch S · buy C · adopt S | [source](https://openreview.net/pdf?id=WAcLlCixQP7) |
+| 16 | **EPOCH** | round T/S · branch S · operation S · buy C · adopt S | [source](https://arxiv.org/abs/2610.17379v1) |
+| 17 | **RecurIR** | round C · buy C · content A · adopt S | [source](https://arxiv.org/abs/2611.18006v1) |
+| 18 | **MetaSkill-Evolve** | round T/C/S · branch S/A · buy A · content S/A · adopt S | [source](https://arxiv.org/abs/2607.05297v1) |
+| 19 | **BoxBox** | round T/S/A · branch X · buy X · content X · adopt S/A | [source](https://arxiv.org/abs/2611.09218v3) |
+</details>
 
-```bash
-python3 scripts/paper_brief.py main.tex --out docs/paper-brief.md            # story atoms + fact ledger (macros)
-python3 scripts/extract_matrix.py main.tex --out site/data/authority-matrix.json   # LaTeX anchors -> JSON (+ --check)
-python3 scripts/bind_site_data.py --template site/index.html --data site/data/authority-matrix.json --out site/index.html
-python3 scripts/generate_readme.py README.md site/data/blocks.json --check  # generated counts stay in sync
-python3 scripts/repo_audit.py . --anonymous                                 # first screen / links / metadata / anonymity
-python3 scripts/check_links.py README.md site/index.html                    # external links (badge hosts skipped)
-```
-
-The manuscript source lives in the authors' LaTeX repository; [`docs/paper-brief.md`](docs/paper-brief.md) and [`site/data/authority-matrix.json`](site/data/authority-matrix.json) are generated from it and checked in.
-
-<a id="citation"></a>
-## 👍 Citation
+<a id="08--citation"></a>
+## 08 — Citation
 
 ```bibtex
 @misc{anonymous2026intervention,
@@ -165,17 +164,17 @@ The manuscript source lives in the authors' LaTeX repository; [`docs/paper-brief
 The citation will be updated with author names and venue details upon acceptance. See [`CITATION.cff`](CITATION.cff).
 
 <a id="contributing"></a>
-## 🤝 Contributing
+## Contributing
 
-- **Corrections** — open an issue with the section, figure or matrix cell you are challenging and the exact source passage.
-- **Missing work** — one entry per PR, primary-source links only, following the format of the catalog.
-- **Structure** — open an issue before large reorganisations.
+- **Corrections** — open an issue naming the section, figure, or matrix cell (e.g. `#cell-rsi010-buy-S`) and the exact source passage.
+- **Missing work** — one entry per PR, primary-source links only, following the catalog format.
+- **Matrix changes** — regenerate `site/data/authority-matrix.json` and the site (`scripts/extract_matrix.py`, `scripts/bind_site_data.py`).
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the full rules. During anonymous review, please use issues only.
+See [`CONTRIBUTING.md`](CONTRIBUTING.md). During anonymous review, please use issues only.
 
 <a id="license"></a>
-## 🏷️ License
+## License
 
-Code: **MIT** (see [`LICENSE`](LICENSE)). Text and figures: **CC BY 4.0** unless the venue's terms require otherwise upon publication.
+Code **MIT** ([`LICENSE`](LICENSE)) · text and figures **CC BY 4.0** unless venue terms require otherwise upon publication.
 
 > **Evidence status.** Source checks were editorial; independent readings and reader evaluation remain outstanding.

@@ -66,7 +66,7 @@ def main() -> int:
         print("error: no reports in data; refusing to overwrite the demo table with an empty one", file=sys.stderr)
         return 2
     js = "const DEMO = " + json.dumps(data, ensure_ascii=False) + ";"
-    new, n = re.subn(r"const DEMO = \{.*?\n\};", lambda m: js, tpl, count=1, flags=re.S)
+    new, n = re.subn(r"const DEMO = \{.*?\n[ \t]*\};", lambda m: js, tpl, count=1, flags=re.S)
     if n != 1:
         print("error: could not find the `const DEMO = {...};` block in the template", file=sys.stderr)
         return 2
