@@ -62,12 +62,13 @@
 | **Data dictionary** | Schema and coverage of `site/data/*` | [Read ↗](docs/data-dictionary.md) |
 | **Asset provenance** | Sources, licences and prompts for every visual | [Read ↗](docs/asset-provenance.md) |
 | **Scripts** | `paper_brief.py` · `extract_matrix.py` · `bind_site_data.py` · `inline_site_assets.py` · `generate_readme.py` · `repo_audit.py` · `check_links.py` | [Browse ↗](scripts) |
-| **Figures & board kit** | Seven illustrated plates (PNG + WebP), teaser, social card, logo, README SVG boards (light + dark) | [Browse ↗](assets) |
+| **Figures & board kit** | Seven vector figures (PNG at 300 dpi + WebP), teaser, social card, logo, README SVG boards (light + dark) | [Browse ↗](assets) |
 | **Contributing** | Corrections, missing work, matrix changes | [Guide ↗](CONTRIBUTING.md) |
 
 <a id="news"></a>
 ### News
 
+- **2026-12-17** — **v0.6 — vector figures**: all seven plates replaced by the revised vector figures, exported at 300 dpi from the editable sources (PNG ≈ 3200 px, WebP 2000 px, site 1800 px inlined); captions unchanged.
 - **2026-12-17** — **v0.5 — identity & type**: new “loop, opened” mark with an outlined Fraunces lockup; one type system across the README boards, teaser and site (Fraunces · Inter · JetBrains Mono); site and docs are English-only.
 - **2026-12-16** — **v0.4 — live site**: deployed to GitHub Pages at [the companion site](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/) — a clean directory URL, no `index.html`.
 - **2026-12-16** — **v0.3 — figure-native theme**: site and README share the manuscript's paper field, cream cards, ink outlines and three-colour washes; clickable images and larger matrix type.
