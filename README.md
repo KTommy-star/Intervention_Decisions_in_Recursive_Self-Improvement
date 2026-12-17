@@ -68,6 +68,7 @@
 <a id="news"></a>
 ### News
 
+- **2026-12-17** — **v0.9 — teaser restored**: the illustrated robot plate is back; it keeps the rounded ink frame and a light cream grade so it sits in the boards' field.
 - **2026-12-17** — **v0.8 — teaser frame**: the illustrated robot plate is kept and framed as a rounded ink card with a light cream grade, so it sits in the field of the boards; the decisions board drops its top-right meta.
 - **2026-12-17** — **v0.7 — legibility pass**: mixed-case meta lines (masthead, stats labels, board footers, teaser sub-line) with larger type; all-caps mono kept only for short kickers and code chips at ≥ 11 px on screen.
 - **2026-12-17** — **v0.6 — vector figures**: all seven plates replaced by the revised vector figures, exported at 300 dpi from the editable sources (PNG ≈ 3200 px, WebP 2000 px, site 1800 px inlined); captions unchanged.
