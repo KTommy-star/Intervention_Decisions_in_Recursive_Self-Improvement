@@ -68,6 +68,7 @@
 <a id="news"></a>
 ### News
 
+- **2026-12-17** — **v0.7 — legibility pass**: mixed-case meta lines (masthead, stats labels, board footers, teaser sub-line) with larger type; all-caps mono kept only for short kickers and code chips at ≥ 11 px on screen.
 - **2026-12-17** — **v0.6 — vector figures**: all seven plates replaced by the revised vector figures, exported at 300 dpi from the editable sources (PNG ≈ 3200 px, WebP 2000 px, site 1800 px inlined); captions unchanged.
 - **2026-12-17** — **v0.5 — identity & type**: new “loop, opened” mark with an outlined Fraunces lockup; one type system across the README boards, teaser and site (Fraunces · Inter · JetBrains Mono); site and docs are English-only.
 - **2026-12-16** — **v0.4 — live site**: deployed to GitHub Pages at [the companion site](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/) — a clean directory URL, no `index.html`.

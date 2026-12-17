@@ -19,19 +19,19 @@
 
 Re-set in the identity type system (Fraunces / Inter / JetBrains Mono, same scale family as the README boards and the site):
 
-- Eyebrow (JetBrains Mono 600 12, tracking .15em, sea green): `A CRITICAL SURVEY · MANUSCRIPT UNDER REVIEW`
-- Top right (JetBrains Mono 600 12, tracking .13em, muted): `ANONYMOUS AUTHOR(S) · 2026`
+- Eyebrow (JetBrains Mono 600 15, tracking .08em, sea green): `A CRITICAL SURVEY · MANUSCRIPT UNDER REVIEW`
+- Top right (JetBrains Mono 600 15, tracking .07em, muted): `ANONYMOUS AUTHOR(S) · 2026`
 - Title (Fraunces Display 56/57, tracking −0.016em; three words in the three commitment colours, last word italic):
   `Should a system ` **continue,** (sea green) / `investigate,` (ochre) ` or ` *redirect?* (clay, italic)
-- Sub-line (Inter 600 12, tracking .10em, muted): `INTERVENTION DECISIONS IN RECURSIVE SELF-IMPROVEMENT`
-- Lane labels (Inter 700 13, tracking .09em, white, pill): **CONTINUE** · **INVESTIGATE** · **REDIRECT**
+- Sub-line (Inter 600 17, mixed case, muted): `Intervention Decisions in Recursive Self-Improvement`
+- Lane labels (Inter 700 15, tracking .07em, white, 32 px pill): **CONTINUE** · **INVESTIGATE** · **REDIRECT**
 - Lane copy (Fraunces Display 20/25, white, right-aligned to the card's inner edge): *Give the incumbent another opportunity* · *Buy evidence before deciding* · *Change branch, operator, or target*
-- Bottom bar (white, ink hairline, radius 18): italic Fraunces 18 `Intervene where the alternatives first diverge.` · Inter 700 11.4 caps `19 REPORTS · 33 OUTCOME CONTRASTS · 25 RESEARCH FAMILIES` · JetBrains Mono 600 10.9 `19 × 7 AUTHORITY MATRIX · 122 CODED CELLS`
+- Bottom bar (white, ink hairline, radius 18): italic Fraunces 19.5 `Intervene where the alternatives first diverge.` · Inter 600 13.5 mixed `19 reports · 33 outcome contrasts · 25 research families` · JetBrains Mono 600 13 `19 × 7 authority matrix · 122 coded cells`
 - Colours: ink `#172444`, sea green `#2F7A63`, ochre `#8B5F1D`, clay `#AC594C`, muted `#5A6378`, white `#FFFDF8`; paper ground `#F6EFE2`.
 
 ## Social card (1280 × 640 — v2, 2026-12-17)
 
-Same illustration (base shifted right, paper veil over the robot), same type system: Fraunces 58 three-line question (`When should a system` / `generate, investigate,` / `or redirect?`, coloured per commitment, *redirect?* italic), three pill labels, Inter caps sub-line and counts, JetBrains Mono footer `ANONYMOUS AUTHOR(S) · 2026 · COMPANION REPOSITORY & INTERACTIVE AUTHORITY MATRIX`.
+Same illustration (base shifted right, paper veil over the robot), same type system: Fraunces 58 three-line question (`When should a system` / `generate, investigate,` / `or redirect?`, coloured per commitment, *redirect?* italic), three pill labels (Inter 700 14.5), Inter 600 16 mixed-case sub-line, Inter 600 14.5 counts, JetBrains Mono 600 13 footer `Anonymous author(s) · 2026 · companion repository & interactive authority matrix`. Small labels were enlarged and set in mixed case on 2026-12-17 (v2.1) for legibility.
 
 ## Export
 
