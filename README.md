@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo/logo-dark.svg">
-    <img src="assets/logo/logo.svg" width="520" alt="Intervention Decisions in Recursive Self-Improvement">
+    <img src="assets/logo/logo.svg" width="560" alt="Intervention Decisions in Recursive Self-Improvement">
   </picture>
 
   # Intervention Decisions in Recursive Self-Improvement
@@ -18,17 +18,19 @@
   </picture>
   </a>
 
-  [![Status](https://img.shields.io/badge/status-manuscript%20under%20review-yellow?style=flat-square)](#news)
+  [![Status](https://img.shields.io/badge/status-manuscript%20under%20review-yellow?style=flat-square)](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/#news)
   [![Website](https://img.shields.io/badge/website-live-2F7A63?style=flat-square&logo=githubpages&logoColor=white)](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/)
   [![License](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-lightgrey?style=flat-square)](#license)
   [![PRs](https://img.shields.io/badge/PRs-welcome-2F7A63?style=flat-square)](#contributing)
 
   [**Live site ↗**](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/) · [Overview](#overview) · [Decisions](#01--three-ways-to-spend-the-next-opportunity) · [Examples](#02--where-the-alternatives-first-diverge) · [Matrix](#03--the-authority-matrix) · [Designs](#05--designing-the-missing-comparison) · [Cite](#08--citation)
-
-  <br>
-
-  [![Teaser: one improvement checkpoint with a robot and an icon card splitting into three colour-coded lanes — Continue, Investigate, Redirect](assets/teaser/teaser-web.webp)](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/)
 </div>
+
+<p align="center">
+  <a href="https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/" title="Open the live interactive site">
+    <img src="assets/teaser/teaser-web.webp" width="100%" alt="Teaser: one improvement checkpoint with a robot and an icon card splitting into three colour-coded lanes — Continue, Investigate, Redirect">
+  </a>
+</p>
 
 <a id="overview"></a>
 ## Overview
@@ -43,33 +45,34 @@
   <a href="assets/readme/stats.svg" title="Open full size" target="_blank" rel="noopener">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/stats-dark.svg">
-    <img src="assets/readme/stats.svg" width="92%" alt="19 in-depth reports · 33 outcome contrasts · 25 research families · 122 of 133 coded cells">
+    <img src="assets/readme/stats.svg" width="100%" alt="19 in-depth reports · 33 outcome contrasts · 25 research families · 122 of 133 coded cells">
   </picture>
   </a>
 </p>
 
 > ⚠️ **Evidence status.** Source checks were editorial; independent readings and reader evaluation remain outstanding. An unresolved field indicates incomplete extraction or an uncertain match to the source.
 
-**What is in this repository**
+<a id="resources"></a>
+### Resources
 
-| | |
-| --- | --- |
-| [**Live site ↗**](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/) · [`site/index.html`](site/index.html) | **Interactive companion site** (GitHub Pages, EN / 中文): three decisions → worked-example stage → the 19 × 7 authority matrix (filter, search, witness drawer, `#cell-…` deep links) → evidence at a glance → designs → open questions → catalog & plates |
-| [`site/data/authority-matrix.json`](site/data/authority-matrix.json) | The evidence matrix as data: **122 coded cells**, each with its witness sentence, locator, source URL and mechanism id |
-| [`assets/figures/`](assets/figures) · [`assets/teaser/`](assets/teaser) · [`assets/readme/`](assets/readme) | Seven illustrated plates (PNG + WebP), teaser, social card, logo, and the README vector boards (light + dark variants) |
-| [`docs/paper-brief.md`](docs/paper-brief.md) | Auto-extracted story atoms: abstract, contributions, outline, figure captions, numeric macros, matrix statistics |
-| [`docs/constraints.md`](docs/constraints.md) · [`docs/asset-provenance.md`](docs/asset-provenance.md) · [`docs/data-dictionary.md`](docs/data-dictionary.md) | Fact ledger & anonymity rules · asset provenance · data dictionary |
-| [`scripts/`](scripts) | `paper_brief.py` · `extract_matrix.py` · `bind_site_data.py` · `inline_site_assets.py` · `generate_readme.py` · `repo_audit.py` · `check_links.py` |
+| Resource | What it is | Open |
+| --- | --- | --- |
+| **Live site** | Interactive companion site (EN / 中文): three decisions → worked-example stage → 19 × 7 authority matrix explorer → evidence → designs → open questions → catalog & plates | [Launch ↗](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/) |
+| **Authority matrix** | The evidence matrix as data: 122 coded cells, each with witness sentence, locator, source URL and mechanism id | [JSON ↗](site/data/authority-matrix.json) |
+| **Paper brief** | Story atoms extracted from the manuscript: abstract, contributions, outline, figure captions, numeric macros, matrix statistics | [Read ↗](docs/paper-brief.md) |
+| **Constraints & fact ledger** | Review status, anonymity rules, claim ceiling, asset licences | [Read ↗](docs/constraints.md) |
+| **Data dictionary** | Schema and coverage of `site/data/*` | [Read ↗](docs/data-dictionary.md) |
+| **Asset provenance** | Sources, licences and prompts for every visual | [Read ↗](docs/asset-provenance.md) |
+| **Scripts** | `paper_brief.py` · `extract_matrix.py` · `bind_site_data.py` · `inline_site_assets.py` · `generate_readme.py` · `repo_audit.py` · `check_links.py` | [Browse ↗](scripts) |
+| **Figures & board kit** | Seven illustrated plates (PNG + WebP), teaser, social card, logo, README SVG boards (light + dark) | [Browse ↗](assets) |
+| **Contributing** | Corrections, missing work, matrix changes | [Guide ↗](CONTRIBUTING.md) |
 
 <a id="news"></a>
 ### News
 
-- **2026-12-16** — **v0.1 anonymous release**: repository, machine-readable authority matrix (19 × 7; 122 cells), illustrated plates, and teaser.
-- **2026-12-16** — **v0.4 — live site**: deployed to GitHub Pages (static, no server) at [`ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/`](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/) — clean directory URL, no `index.html` in the address.
-- **2026-12-16** — **v0.3.2 self-contained single file**: `site/index.html` embeds every image as a data URI (~2 MB) so the page renders even in preview panels that serve only the HTML file; image links, lightbox, witness drawer and JSON download work from the lone file too.
-- **2026-12-16** — **v0.3.1 readability**: every README image now opens full size on click (2× table screenshot via the large-type matrix board); the site matrix gets larger type (16 px rows, 33 px chips) and figures become real links with a zoom badge.
-- **2026-12-16** — **v0.3 figure-native redesign**: the site now sits on the same white paper field, cream cards, navy ink outlines and soft sea-green / amber / clay washes as the manuscript plates; interactive stage, matrix explorer, family-sensitivity widget, figure lightbox, and EN / 中文 switching.
-- **2026-12-16** — **v0.2 site redesign**: worked-example stage, interactive matrix explorer, family-sensitivity widget and figure lightbox. Manuscript under review (Anonymous Author(s)).
+- **2026-12-16** — **v0.4 — live site**: deployed to GitHub Pages at [the companion site](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/) — a clean directory URL, no `index.html`.
+- **2026-12-16** — **v0.3 — figure-native theme**: site and README share the manuscript's paper field, cream cards, ink outlines and three-colour washes; bilingual EN / 中文; clickable images and larger matrix type.
+- **2026-12-16** — **v0.1 — anonymous release**: repository, machine-readable authority matrix (19 × 7; 122 cells), seven illustrated plates, and teaser.
 
 <a id="01--three-ways-to-spend-the-next-opportunity"></a>
 ## 01 — Three ways to spend the next opportunity
@@ -87,16 +90,20 @@ Classify the expenditure by the opportunity it buys at the declared level. The s
 
 | Pillar | The commitment | The question it poses |
 | --- | --- | --- |
-| ![Continue](https://img.shields.io/badge/CONTINUE-2F7A63?style=for-the-badge) | Gives the declared incumbent direction another opportunity. | Does choosing a recipient settle the next expenditure? In HGM a supplied gate chooses expansion or evaluation before any parent sampler acts. |
-| ![Investigate](https://img.shields.io/badge/INVESTIGATE-A8762A?style=for-the-badge) | Commits resources to obtaining or inspecting evidence before a further decision. | What does diagnosis displace, and who can still respond after payment? A paid snapshot fixes a history that must remain variable when evaluating purchase. |
-| ![Redirect](https://img.shields.io/badge/REDIRECT-AC594C?style=for-the-badge) | Commits resources to another branch, operator, target or mechanism at the declared level. | What transfers, and when must recovery be timed? Inheritance depends on the object, its use, and its recovery cost. |
+| ![Continue](https://img.shields.io/badge/Continue-2F7A63?style=flat-square) | Gives the declared incumbent direction another opportunity. | Does choosing a recipient settle the next expenditure? In HGM a supplied gate chooses expansion or evaluation before any parent sampler acts. |
+| ![Investigate](https://img.shields.io/badge/Investigate-A8762A?style=flat-square) | Commits resources to obtaining or inspecting evidence before a further decision. | What does diagnosis displace, and who can still respond after payment? A paid snapshot fixes a history that must remain variable when evaluating purchase. |
+| ![Redirect](https://img.shields.io/badge/Redirect-AC594C?style=flat-square) | Commits resources to another branch, operator, target or mechanism at the declared level. | What transfers, and when must recovery be timed? Inheritance depends on the object, its use, and its recovery cost. |
 
-![Figure 1: three commitments at an improvement checkpoint](assets/figures/fig01-decision-commitments.webp)](assets/figures/fig01-decision-commitments.png)
+<p align="center">
+  <a href="assets/figures/fig01-decision-commitments.png" title="Open full-size PNG" target="_blank" rel="noopener">
+    <img src="assets/figures/fig01-decision-commitments.webp" width="100%" alt="Figure 1: three commitments at an improvement checkpoint">
+  </a>
+</p>
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/divider-dark.svg">
-    <img src="assets/readme/divider.svg" width="86%" alt="section divider">
+    <img src="assets/readme/divider.svg" width="100%" alt="section divider">
   </picture>
 </p>
 
@@ -123,7 +130,7 @@ Classify the expenditure by the opportunity it buys at the declared level. The s
   </a>
 </p>
 
-The figure above shows six of the nineteen reports — **click it to open the full 19 × 7 table at 2×** ([`authority-matrix-2x.png`](docs/screenshots/authority-matrix-2x.png)). The filterable, clickable explorer is live at [`ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/`](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/).
+The board shows six of the nineteen reports — **click it to open the full 19 × 7 table at 2×** ([PNG](docs/screenshots/authority-matrix-2x.png)); the filterable explorer is on the [live site ↗](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/).
 
 | Code | Meaning | Code | Meaning |
 | --- | --- | --- | --- |
@@ -132,12 +139,12 @@ The figure above shows six of the nineteen reports — **click it to open the fu
 | **S** | supplied rule selecting between alternatives | **V** | later invocation of an edited rule |
 | **A** | agent or learned policy with discretion | **X** | task-level operation |
 
-A dash `–` means no located witness at the improvement level. In the interactive version, highlight a code, search reports, and click any cell to read its witness passage and locator; deep links mirror the PDF hyperlinks (`#cell-<key>-<col>-<CODE>`). Data: [`site/data/authority-matrix.json`](site/data/authority-matrix.json).
+A dash `–` means no located witness at the improvement level. In the interactive version, highlight a code, search reports, and click any cell to read its witness passage and locator; deep links mirror the PDF hyperlinks (`#cell-<key>-<col>-<CODE>`). Data: [authority-matrix.json](site/data/authority-matrix.json).
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/divider-dark.svg">
-    <img src="assets/readme/divider.svg" width="86%" alt="section divider">
+    <img src="assets/readme/divider.svg" width="100%" alt="section divider">
   </picture>
 </p>
 
@@ -160,12 +167,16 @@ A dash `–` means no located witness at the improvement level. In the interacti
 | **D3** | **Initialization and restoration** | Pair source and empty stores on the same exogenous tasks under identical retrieval and writing rules; start before loading and keep failed-load records. |
 | **D4** | **At one save, compare affordable actions** | Continuation vs a paid probe with a prespecified response vs switching; or activation now vs after one incumbent round with a declared fallback. Retain lost activation opportunities. |
 
-![Figure 7: checkpoint contrast design](assets/figures/fig07-checkpoint-design.webp)](assets/figures/fig07-checkpoint-design.png)
+<p align="center">
+  <a href="assets/figures/fig07-checkpoint-design.png" title="Open full-size PNG" target="_blank" rel="noopener">
+    <img src="assets/figures/fig07-checkpoint-design.webp" width="100%" alt="Figure 7: checkpoint contrast design">
+  </a>
+</p>
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/divider-dark.svg">
-    <img src="assets/readme/divider.svg" width="86%" alt="section divider">
+    <img src="assets/readme/divider.svg" width="100%" alt="section divider">
   </picture>
 </p>
 
@@ -189,7 +200,7 @@ A dash `–` means no located witness at the improvement level. In the interacti
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/divider-dark.svg">
-    <img src="assets/readme/divider.svg" width="86%" alt="section divider">
+    <img src="assets/readme/divider.svg" width="100%" alt="section divider">
   </picture>
 </p>
 
@@ -201,25 +212,25 @@ A dash `–` means no located witness at the improvement level. In the interacti
 
 | # | Report | Codes by column | Source |
 | ---: | --- | --- | --- |
-| 01 | **Red Queen GM** | round T/C · branch S · buy S · content S · adopt S | [source](https://arxiv.org/abs/2606.26294v3) |
-| 02 | **SEAL** | round T/A · branch C · buy C · adopt S | [source](https://arxiv.org/abs/2506.10943v2) |
-| 03 | **Self-Rewarding LM** | round T/S · branch C · buy C · adopt S | [source](https://arxiv.org/abs/2401.10020v1) |
-| 04 | **Promptbreeder** | round T/H · branch S · operation S · buy C · adopt C | [source](https://arxiv.org/abs/2309.16797) |
-| 05 | **Darwin GM** | round T/C · branch C/S · buy C/S/A · content A · adopt S | [source](https://arxiv.org/abs/2505.22954v3) |
-| 06 | **Huxley GM** | round C · branch S · buy S · content S · adopt S | [source](https://arxiv.org/abs/2510.21614v1) |
-| 07 | **Hyperagents** | round T/C · branch S/E · buy C/A · content A · adopt S · rule V | [source](https://arxiv.org/abs/2603.19461v2) |
-| 08 | **Mendel GM** | round C · branch S · operation S · buy S · content S · adopt S | [source](https://arxiv.org/abs/2608.07645) |
-| 09 | **STOP** | round T/E · branch E · operation E · buy E · adopt S/E · rule V | [source](https://arxiv.org/abs/2310.02304) |
-| 10 | **SICA** | round T/A · branch S · operation A · buy A · content A · adopt C | [source](https://arxiv.org/abs/2504.15228v2) |
-| 11 | **Gödel Agent** | round A · operation A · buy A · content A · adopt A | [source](https://arxiv.org/abs/2410.04444v4) |
-| 12 | **Skill∞** | round C/A · branch A · buy C/A · content A · adopt S/E · rule V | [source](https://arxiv.org/abs/2610.35434v1) |
-| 13 | **EvoAlloc** | round T · branch S · buy S/A/E · adopt S · rule V | [source](https://arxiv.org/abs/2610.12086v1) |
-| 14 | **Self-referential matrix** | round T · branch C · buy C · adopt C | [source](https://proceedings.mlr.press/v162/irie22b.html) |
-| 15 | **Self-referential learner** | round T · branch S · buy C · adopt S | [source](https://openreview.net/pdf?id=WAcLlCixQP7) |
-| 16 | **EPOCH** | round T/S · branch S · operation S · buy C · adopt S | [source](https://arxiv.org/abs/2610.17379v1) |
-| 17 | **RecurIR** | round C · buy C · content A · adopt S | [source](https://arxiv.org/abs/2611.18006v1) |
-| 18 | **MetaSkill-Evolve** | round T/C/S · branch S/A · buy A · content S/A · adopt S | [source](https://arxiv.org/abs/2607.05297v1) |
-| 19 | **BoxBox** | round T/S/A · branch X · buy X · content X · adopt S/A | [source](https://arxiv.org/abs/2611.09218v3) |
+| 01 | **Red Queen GM** | round T/C · branch S · buy S · content S · adopt S | [arXiv ↗](https://arxiv.org/abs/2606.26294v3) |
+| 02 | **SEAL** | round T/A · branch C · buy C · adopt S | [arXiv ↗](https://arxiv.org/abs/2506.10943v2) |
+| 03 | **Self-Rewarding LM** | round T/S · branch C · buy C · adopt S | [arXiv ↗](https://arxiv.org/abs/2401.10020v1) |
+| 04 | **Promptbreeder** | round T/H · branch S · operation S · buy C · adopt C | [arXiv ↗](https://arxiv.org/abs/2309.16797) |
+| 05 | **Darwin GM** | round T/C · branch C/S · buy C/S/A · content A · adopt S | [arXiv ↗](https://arxiv.org/abs/2505.22954v3) |
+| 06 | **Huxley GM** | round C · branch S · buy S · content S · adopt S | [arXiv ↗](https://arxiv.org/abs/2510.21614v1) |
+| 07 | **Hyperagents** | round T/C · branch S/E · buy C/A · content A · adopt S · rule V | [arXiv ↗](https://arxiv.org/abs/2603.19461v2) |
+| 08 | **Mendel GM** | round C · branch S · operation S · buy S · content S · adopt S | [arXiv ↗](https://arxiv.org/abs/2608.07645) |
+| 09 | **STOP** | round T/E · branch E · operation E · buy E · adopt S/E · rule V | [arXiv ↗](https://arxiv.org/abs/2310.02304) |
+| 10 | **SICA** | round T/A · branch S · operation A · buy A · content A · adopt C | [arXiv ↗](https://arxiv.org/abs/2504.15228v2) |
+| 11 | **Gödel Agent** | round A · operation A · buy A · content A · adopt A | [arXiv ↗](https://arxiv.org/abs/2410.04444v4) |
+| 12 | **Skill∞** | round C/A · branch A · buy C/A · content A · adopt S/E · rule V | [arXiv ↗](https://arxiv.org/abs/2610.35434v1) |
+| 13 | **EvoAlloc** | round T · branch S · buy S/A/E · adopt S · rule V | [arXiv ↗](https://arxiv.org/abs/2610.12086v1) |
+| 14 | **Self-referential matrix** | round T · branch C · buy C · adopt C | [PMLR ↗](https://proceedings.mlr.press/v162/irie22b.html) |
+| 15 | **Self-referential learner** | round T · branch S · buy C · adopt S | [OpenReview ↗](https://openreview.net/pdf?id=WAcLlCixQP7) |
+| 16 | **EPOCH** | round T/S · branch S · operation S · buy C · adopt S | [arXiv ↗](https://arxiv.org/abs/2610.17379v1) |
+| 17 | **RecurIR** | round C · buy C · content A · adopt S | [arXiv ↗](https://arxiv.org/abs/2611.18006v1) |
+| 18 | **MetaSkill-Evolve** | round T/C/S · branch S/A · buy A · content S/A · adopt S | [arXiv ↗](https://arxiv.org/abs/2607.05297v1) |
+| 19 | **BoxBox** | round T/S/A · branch X · buy X · content X · adopt S/A | [arXiv ↗](https://arxiv.org/abs/2611.09218v3) |
 </details>
 
 <a id="08--citation"></a>
@@ -235,20 +246,20 @@ A dash `–` means no located witness at the improvement level. In the interacti
 }
 ```
 
-The citation will be updated with author names and venue details upon acceptance. See [`CITATION.cff`](CITATION.cff).
+The citation will be updated with author names and venue details upon acceptance. See [CITATION.cff](CITATION.cff).
 
-<a id="contributing"></a>
-## Contributing
+<a id="09--contributing"></a><a id="contributing"></a>
+## 09 — Contributing
 
 - **Corrections** — open an issue naming the section, figure, or matrix cell (e.g. `#cell-rsi010-buy-S`) and the exact source passage.
 - **Missing work** — one entry per PR, primary-source links only, following the catalog format.
 - **Matrix changes** — regenerate `site/data/authority-matrix.json` and the site (`scripts/extract_matrix.py`, `scripts/bind_site_data.py`, `scripts/inline_site_assets.py`).
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md). During anonymous review, please use issues only.
+See [CONTRIBUTING.md](CONTRIBUTING.md). During anonymous review, please use issues only.
 
-<a id="license"></a>
-## License
+<a id="10--license"></a><a id="license"></a>
+## 10 — License
 
-Code **MIT** ([`LICENSE`](LICENSE)) · text and figures **CC BY 4.0** unless venue terms require otherwise upon publication.
+Code **MIT** ([LICENSE](LICENSE)) · text and figures **CC BY 4.0** unless venue terms require otherwise upon publication.
 
 > **Evidence status.** Source checks were editorial; independent readings and reader evaluation remain outstanding.
