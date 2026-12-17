@@ -26,7 +26,7 @@
 
 <p align="center">
   <a href="https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/" title="Open the live interactive site">
-    <img src="assets/teaser/teaser-web.webp" width="100%" alt="Teaser: one improvement checkpoint with a robot and an icon card splitting into three colour-coded lanes — Continue, Investigate, Redirect">
+    <img src="assets/teaser/teaser-web.webp" width="100%" alt="Teaser: one improvement checkpoint branching into three colour-coded lanes — Continue, Investigate, Redirect">
   </a>
 </p>
 
@@ -68,6 +68,7 @@
 <a id="news"></a>
 ### News
 
+- **2026-12-17** — **v0.8 — vector teaser**: the hero plate and social card are redrawn as a flat vector card in the same palette, type and corner radii as the boards (loop-mark checkpoint, three wires, three lane cards); the decisions board drops its top-right meta.
 - **2026-12-17** — **v0.7 — legibility pass**: mixed-case meta lines (masthead, stats labels, board footers, teaser sub-line) with larger type; all-caps mono kept only for short kickers and code chips at ≥ 11 px on screen.
 - **2026-12-17** — **v0.6 — vector figures**: all seven plates replaced by the revised vector figures, exported at 300 dpi from the editable sources (PNG ≈ 3200 px, WebP 2000 px, site 1800 px inlined); captions unchanged.
 - **2026-12-17** — **v0.5 — identity & type**: new “loop, opened” mark with an outlined Fraunces lockup; one type system across the README boards, teaser and site (Fraunces · Inter · JetBrains Mono); site and docs are English-only.
