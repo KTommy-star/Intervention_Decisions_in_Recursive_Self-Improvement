@@ -91,7 +91,7 @@ Classify the expenditure by the opportunity it buys at the declared level. The s
 | Pillar | The commitment | The question it poses |
 | --- | --- | --- |
 | ![Continue](https://img.shields.io/badge/Continue-2F7A63?style=flat-square) | Gives the declared incumbent direction another opportunity. | Does choosing a recipient settle the next expenditure? In HGM a supplied gate chooses expansion or evaluation before any parent sampler acts. |
-| ![Investigate](https://img.shields.io/badge/Investigate-A8762A?style=flat-square) | Commits resources to obtaining or inspecting evidence before a further decision. | What does diagnosis displace, and who can still respond after payment? A paid snapshot fixes a history that must remain variable when evaluating purchase. |
+| ![Investigate](https://img.shields.io/badge/Investigate-8B5F1D?style=flat-square) | Commits resources to obtaining or inspecting evidence before a further decision. | What does diagnosis displace, and who can still respond after payment? A paid snapshot fixes a history that must remain variable when evaluating purchase. |
 | ![Redirect](https://img.shields.io/badge/Redirect-AC594C?style=flat-square) | Commits resources to another branch, operator, target or mechanism at the declared level. | What transfers, and when must recovery be timed? Inheritance depends on the object, its use, and its recovery cost. |
 
 <p align="center">

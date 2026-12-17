@@ -89,7 +89,7 @@
 | 支柱 | 这项承诺 | 它提出的问题 |
 | --- | --- | --- |
 | ![Continue](https://img.shields.io/badge/Continue-2F7A63?style=flat-square) | 给既定的现有方向又一次机会。 | 选定一个接收者，是否能决定下一次支出？在 HGM 中，给定 gate 先决定展开还是评估，然后父节点采样器才行动。 |
-| ![Investigate](https://img.shields.io/badge/Investigate-A8762A?style=flat-square) | 在下一步决策之前，投入资源获取或检查证据。 | 诊断挤占了什么？付款之后谁还能响应？一份付费快照固定住了一段必须在评估“购买”时保持可变的历史。 |
+| ![Investigate](https://img.shields.io/badge/Investigate-8B5F1D?style=flat-square) | 在下一步决策之前，投入资源获取或检查证据。 | 诊断挤占了什么？付款之后谁还能响应？一份付费快照固定住了一段必须在评估“购买”时保持可变的历史。 |
 | ![Redirect](https://img.shields.io/badge/Redirect-AC594C?style=flat-square) | 在既定层级上，把资源投向另一分支、算子、目标或机制。 | 能继承什么？恢复必须在何时计时？继承取决于对象、用途与恢复成本。 |
 
 <p align="center">
