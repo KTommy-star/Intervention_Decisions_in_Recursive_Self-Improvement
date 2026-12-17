@@ -4,8 +4,8 @@
 
 ## Reference images (style only)
 
-1. `01-决策总览.png` (manuscript Figure 1 illustration, warm paper + navy ink + robot)
-2. `04-EmbRSI诊断购买.png` (manuscript Figure 4 illustration, same family)
+1. Manuscript Figure 1 illustration (warm paper + navy ink + robot)
+2. Manuscript Figure 4 illustration (same family)
 
 ## Prompt — candidate A (chosen)
 

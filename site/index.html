@@ -62,9 +62,9 @@
   --code-T:#1C2B4A; --code-C:#586981; --code-S:#2F7A63; --code-A:#8B5F1D;
   --code-E:#AC594C; --code-H:#7B4E8C; --code-V:#3457B2; --code-X:#55682F;
   --sh:4px 5px 0 rgba(23,36,68,.12); --sh-lift:6px 8px 0 rgba(23,36,68,.14);
-  --serif:"Instrument Serif","Noto Serif SC","Songti SC","Source Han Serif SC","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-  --sans:"Inter","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"PingFang SC",monospace;
+  --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --wrap:1180px; --gutter:clamp(20px,4vw,48px);
 }
 *{box-sizing:border-box}
@@ -104,10 +104,6 @@ h1,h2,h3,h4,p{margin:0}
 .nav a.active{color:var(--cream);background:var(--ink)}
 .nav .cta{margin-left:8px;color:var(--cream);background:var(--ink);padding:9px 15px;border:1.5px solid var(--ink)}
 .nav .cta:hover{background:var(--ink-2);color:var(--cream)}
-.lang{display:inline-flex;align-items:center;gap:2px;border:1.5px solid var(--line-strong);border-radius:999px;padding:3px;margin-left:8px;flex:none;background:var(--white)}
-.lang button{background:none;border:0;color:var(--muted);font:600 10.5px/1 var(--mono);letter-spacing:.04em;padding:7px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
-.lang button:hover{color:var(--ink)}
-.lang button[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
 .mnav{display:none}
 @media (max-width:1000px){.nav a:not(.cta){display:none}}
 @media (max-width:560px){.brand b{display:none}}
@@ -504,35 +500,6 @@ table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
 .lb-next{right:22px;top:50%;transform:translateY(-50%)}
 @media (max-width:640px){.lb-prev{left:8px}.lb-next{right:8px}.lb-btn{width:40px;height:40px}}
 
-/* ============ CJK display tuning ============ */
-html[lang="zh-CN"] h1.hero-title,
-html[lang="zh-CN"] h2.display,
-html[lang="zh-CN"] .dec h3,
-html[lang="zh-CN"] .stage-body h3,
-html[lang="zh-CN"] .finding h3,
-html[lang="zh-CN"] .drawer h3,
-html[lang="zh-CN"] .cat-item .cn,
-html[lang="zh-CN"] .plates-head h3,
-html[lang="zh-CN"] .cite-grid h2,
-html[lang="zh-CN"] .open-item p,
-html[lang="zh-CN"] .bigquote blockquote,
-html[lang="zh-CN"] .stage-body .divergence{font-weight:600;letter-spacing:0}
-html[lang="zh-CN"] h1.hero-title{line-height:1.08}
-html[lang="zh-CN"] h2.display{line-height:1.14}
-html[lang="zh-CN"] h1.hero-title em,
-html[lang="zh-CN"] h2.display em,
-html[lang="zh-CN"] h3 em,
-html[lang="zh-CN"] .bigquote em{font-style:normal}
-html[lang="zh-CN"] .bigquote blockquote{line-height:1.34}
-html[lang="zh-CN"] .hero-copy{line-height:1.8}
-html[lang="zh-CN"] .lede{line-height:1.78}
-html[lang="zh-CN"] .open-item p{line-height:1.36}
-html[lang="zh-CN"] .stage-body p,html[lang="zh-CN"] .stage-body > p:not(.divergence){line-height:1.8}
-html[lang="zh-CN"] .finding p,html[lang="zh-CN"] .dec p,html[lang="zh-CN"] .design .dright p{line-height:1.78}
-html[lang="zh-CN"] .dec .go,html[lang="zh-CN"] .stage-links .btn,html[lang="zh-CN"] .hero-cta .btn,html[lang="zh-CN"] .hero-cta .link-quiet,html[lang="zh-CN"] .dactions .btn,html[lang="zh-CN"] .sens-btn{letter-spacing:.01em}
-html[lang="zh-CN"] .lane-tab small{letter-spacing:.04em}
-html[lang="zh-CN"] .kicker{letter-spacing:.05em}
-
 /* ============ v0.3.1: zoom affordances + bigger matrix typography ============ */
 a.imgbtn,a.stage-fig,a.plate-btn,a.hero-plate-btn{text-decoration:none;color:inherit}
 .imgbtn,.stage-fig,.hero-plate-btn,.plate-btn{position:relative}
@@ -587,12 +554,8 @@ table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
       <a href="#designs" data-nav="designs">Designs</a>
       <a href="#open" data-nav="open">Open</a>
       <a href="#catalog" data-nav="catalog">Catalog</a>
-      <a class="cta" href="#cite" data-i18n="citeCta">Cite</a>
+      <a class="cta" href="#cite">Cite</a>
     </nav>
-    <div class="lang" role="group" aria-label="Language / 语言">
-      <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang-btn="zh" lang="zh-CN" aria-pressed="false">中文</button>
-    </div>
   </div>
 </header>
 
@@ -1110,7 +1073,7 @@ table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
 
 <script>
 /* =========================================================================
-   Intervention Decisions in RSI — site behaviour + EN/ZH i18n (no deps)
+   Intervention Decisions in RSI — site behaviour (English only, no deps)
    Matrix data are injected into DEMO by scripts/bind_site_data.py
    ========================================================================= */
 (function () {
@@ -1121,17 +1084,6 @@ table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   /* ------------------------------------------------------------------ */
-  /* Language detection & state                                         */
-  /* ------------------------------------------------------------------ */
-  const params = new URLSearchParams(location.search);
-  const urlLang = params.get('lang');
-  let storedLang = null;
-  try { storedLang = localStorage.getItem('rsi-lang'); } catch (e) {}
-  const browserZh = (navigator.language || 'en').toLowerCase().indexOf('zh') === 0;
-  const INIT_LANG = (urlLang === 'zh' || urlLang === 'en') ? urlLang : ((storedLang === 'zh' || storedLang === 'en') ? storedLang : (browserZh ? 'zh' : 'en'));
-  const LANG = { cur: INIT_LANG };
-
-  /* ------------------------------------------------------------------ */
   /* Matrix data (injected)                                             */
   /* ------------------------------------------------------------------ */
   const DEMO = {"columns": ["round", "branch", "operation", "buy", "content", "adopt", "rule"], "reports": [{"key": "rsi010", "name": "Red Queen GM", "cells": {"round": [{"code": "T", "label": "Round T.", "desc": "Open evaluator challenges at predetermined epoch boundaries. Experiment schedule (archive search driver) — Evaluator review due at an epoch boundary.", "locator": "App. B.4 Alg. 1 ll. 5–7, 24–35", "mech": "epoch-checkpoint", "url": "https://arxiv.org/abs/2606.26294v3"}, {"code": "C", "label": "Round C.", "desc": "Limit the search by a validation budget. Archive search driver — Exhausted validation allowance.", "locator": "App. B.4 Alg. 1 ll. 4–7", "mech": "validation-budget", "url": "https://arxiv.org/abs/2606.26294v3"}], "branch": [{"code": "S", "label": "Branch S.", "desc": "Select the expansion parent using estimated clade productivity. Archive search driver — expand one eligible clade / expand another.", "locator": "App. B.4 Alg. 1 ll. 8–13", "mech": "expand-clade", "url": "https://arxiv.org/abs/2606.26294v3"}], "buy": [{"code": "S", "label": "Buy S.", "desc": "Choose expansion versus buying an additional validation observation. Archive search driver — buy a validation observation / spend on expansion.", "locator": "App. B.4 Alg. 1 ll. 8–21", "mech": "expand-or-evaluate", "url": "https://arxiv.org/abs/2606.26294v3"}], "content": [{"code": "S", "label": "Content S.", "desc": "Select which archived node receives the next validation measurement. Archive search driver — measure one archived node / another.", "locator": "App. B.4 Alg. 1 l. 18", "mech": "measurement-node", "url": "https://arxiv.org/abs/2606.26294v3"}], "adopt": [{"code": "S", "label": "Adopt S.", "desc": "Retain a valid child in the archive. Archive search driver — admit valid child / discard invalid child.", "locator": "App. B.4 Alg. 1 ll. 14–16", "mech": "valid-child", "url": "https://arxiv.org/abs/2606.26294v3"}]}}, {"key": "rsi013", "name": "SEAL", "cells": {"round": [{"code": "T", "label": "Round T.", "desc": "Schedule the outer reinforcement iterations. Experiment schedule (self-edit generator) — Outer reinforcement update after each training iteration.", "locator": "Alg. 1 l. 2", "mech": "training-iterations", "url": "https://arxiv.org/abs/2506.10943v2"}, {"code": "A", "label": "Round A.", "desc": "Let an ARC edit specify its inner training duration. Self-edit generator (ARC adaptation) — shorter inner training / longer inner training.", "locator": "§3.2; Fig. 3", "mech": "inner-epochs", "url": "https://arxiv.org/abs/2506.10943v2"}], "branch": [{"code": "C", "label": "Branch C.", "desc": "Fix the number of self-edits sampled per task. Self-edit generator — Number of self-edits sampled per task is fixed.", "locator": "§4.1; Alg. 1", "mech": "outer-width", "url": "https://arxiv.org/abs/2506.10943v2"}], "buy": [{"code": "C", "label": "Buy C.", "desc": "Evaluate each adapted model on its assigned query. Self-edit generator — A query test is required for each adapted model.", "locator": "Alg. 1 ll. 4–7; §4.1", "mech": "adaptation-test", "url": "https://arxiv.org/abs/2506.10943v2"}], "adopt": [{"code": "S", "label": "Adopt S.", "desc": "Reinforce self-edits selected by observed reward, including domain-specific reward variants. Trainer — reinforce observed self-edit / withhold reinforcement.", "locator": "§3.1 Eq. 2 and n. 2; §4.1", "mech": "reinforcement-filter", "url": "https://arxiv.org/abs/2506.10943v2"}]}}, {"key": "rsi015", "name": "Self-Rewarding LM", "cells": {"round": [{"code": "T", "label": "Round T.", "desc": "Train through the supplied M1–M3 sequence. Experiment schedule (training pipeline) — Successive models generate data for the prescribed next stage.", "locator": "§2.4; §3.1.3", "mech": "outer-stages", "url": "https://arxiv.org/abs/2401.10020v1"}, {"code": "S", "label": "Round S.", "desc": "Use scheduled Claude comparisons with earlier checkpoints for early stopping. Checkpoint evaluation protocol (checkpoint comparisons during training) — end training at checkpoint / continue training.", "locator": "§3.1.3 Training Details", "mech": "checkpoint-stop", "url": "https://arxiv.org/abs/2401.10020v1"}], "branch": [{"code": "C", "label": "Branch C.", "desc": "Use a fixed number of sampled responses from the current model. Training pipeline — Number of sampled responses is fixed.", "locator": "§§2.2, 3.1.3", "mech": "response-width", "url": "https://arxiv.org/abs/2401.10020v1"}], "buy": [{"code": "C", "label": "Buy C.", "desc": "Obtain a self-judgment for each candidate response. Training pipeline — Self-judgment required for sampled responses.", "locator": "§§2.2, 3.1.3", "mech": "judge-responses", "url": "https://arxiv.org/abs/2401.10020v1"}], "adopt": [{"code": "S", "label": "Adopt S.", "desc": "Use score extremes for a DPO pair and discard ties. Training pipeline — include ordered pair / discard tie.", "locator": "§2.3", "mech": "preference-pair", "url": "https://arxiv.org/abs/2401.10020v1"}]}}, {"key": "rsi045", "name": "Promptbreeder", "cells": {"round": [{"code": "T", "label": "Round T.", "desc": "Each tournament supplies an opportunity for variation and replacement. Experiment schedule (tournament driver) — One variation and replacement opportunity per outer tournament.", "locator": "Sec. 3, binary tournament genetic algorithm", "mech": "tournament-cycle", "url": "https://arxiv.org/abs/2309.16797"}, {"code": "H", "label": "Round H.", "desc": "Experiment ends when training fitness appears to plateau. Experimenters (mathematics experiment) — stop after apparent plateau / continue generations.", "locator": "App. J.2", "mech": "plateau-stop", "url": "https://arxiv.org/abs/2309.16797"}], "branch": [{"code": "S", "label": "Branch S.", "desc": "Use the fitter member of a random tournament pair as parent. Tournament driver — use first tournament member / use second.", "locator": "§3", "mech": "tournament-parent", "url": "https://arxiv.org/abs/2309.16797"}], "operation": [{"code": "S", "label": "Operator S.", "desc": "Choose a mutation operator by sampling. Tournament driver — apply one mutation operator / another available operator.", "locator": "§3.2", "mech": "operator-draw", "url": "https://arxiv.org/abs/2309.16797"}], "buy": [{"code": "C", "label": "Buy C.", "desc": "Evaluate tournament fitness on a random training batch. Tournament driver — Tournament fitness is evaluated on the training batch.", "locator": "§3; App. J.2", "mech": "fitness-batch", "url": "https://arxiv.org/abs/2309.16797"}], "adopt": [{"code": "C", "label": "Adopt C.", "desc": "Overwrite the loser with a mutated copy of the winner. Tournament driver — Overwrite tournament loser with changed winner.", "locator": "§3", "mech": "replace-loser", "url": "https://arxiv.org/abs/2309.16797"}]}}, {"key": "rsi063", "name": "Darwin GM", "cells": {"round": [{"code": "T", "label": "Round T.", "desc": "Generate child editors at each outer iteration under the preset width. Experiment schedule (archive driver) — One scheduled child construction cycle with a preset number of parents per iteration.", "locator": "App. C.2 and C.4, Algorithm 1", "mech": "outer-edit-cycle", "url": "https://arxiv.org/abs/2505.22954v3"}, {"code": "C", "label": "Round C.", "desc": "Limit search to T iterations. Archive driver — Fixed outer iteration limit.", "locator": "App. C.4 Alg. 1", "mech": "run-limit", "url": "https://arxiv.org/abs/2505.22954v3"}], "branch": [{"code": "C", "label": "Branch C.", "desc": "Preset a benchmark-specific width for parent draws. Archive driver — Width is set by benchmark configuration.", "locator": "App. C.2", "mech": "parent-width", "url": "https://arxiv.org/abs/2505.22954v3"}, {"code": "S", "label": "Branch S.", "desc": "Select parents by performance and fertility of prior children. Archive driver — extend one archived editor / extend another.", "locator": "§3; App. C.2", "mech": "parent-sampler", "url": "https://arxiv.org/abs/2505.22954v3"}], "buy": [{"code": "C", "label": "Buy C.", "desc": "Benchmark every new child before other decisions. Archive driver — Initial assessment required for every child.", "locator": "§4.2; App. C.4 Alg. 1", "mech": "initial-benchmark", "url": "https://arxiv.org/abs/2505.22954v3"}, {"code": "S", "label": "Buy S.", "desc": "Apply functionality and score/rank gates to buy larger benchmark evaluations. Archive driver — extend benchmark coverage / stop after current fidelity.", "locator": "§4.2, staged evaluation", "mech": "extended-benchmark", "url": "https://arxiv.org/abs/2505.22954v3"}, {"code": "A", "label": "Buy A.", "desc": "A coding agent can inspect files and run tests during an edit. Editing agent — inspect or test a chosen file / skip this check.", "locator": "§3; App. C.3", "mech": "editor-inspection", "url": "https://arxiv.org/abs/2505.22954v3"}], "content": [{"code": "A", "label": "Content A.", "desc": "A coding agent can inspect files and run tests during an edit. Editing agent — inspect or test a chosen file / skip this check.", "locator": "§3; App. C.3", "mech": "editor-inspection", "url": "https://arxiv.org/abs/2505.22954v3"}], "adopt": [{"code": "S", "label": "Adopt S.", "desc": "Admit child agents retaining code-editing functionality, even after score regressions. Archive driver — retain functional editor / exclude nonfunctional child.", "locator": "§3; App. C.4 Alg. 1", "mech": "archive-validity", "url": "https://arxiv.org/abs/2505.22954v3"}]}}, {"key": "rsi064", "name": "Huxley GM", "cells": {"round": [{"code": "C", "label": "Round C.", "desc": "End the outer search when its compute budget is exhausted. Tree-search driver — Global computation exhausted.", "locator": "App. B Alg. 1 l. 4", "mech": "budget-limit", "url": "https://arxiv.org/abs/2510.21614v1"}], "branch": [{"code": "S", "label": "Branch S.", "desc": "Select an expansion parent using a clade Thompson sample. Tree-search driver — expand one sampled clade / another clade.", "locator": "App. B Alg. 1 ll. 7–11", "mech": "clade-parent", "url": "https://arxiv.org/abs/2510.21614v1"}], "buy": [{"code": "S", "label": "Buy S.", "desc": "Progressive widening chooses between expanding and evaluating. Tree-search driver — obtain another estimate / expand a child.", "locator": "Sec. 3 Selection Policy and App. B Alg. 1 lines 5, 15–19", "mech": "widening", "url": "https://arxiv.org/abs/2510.21614v1"}], "content": [{"code": "S", "label": "Content S.", "desc": "Use a separate node Thompson sample to select an evaluation target. Tree-search driver — evaluate one node / another node.", "locator": "App. B Alg. 1 ll. 15–19", "mech": "evaluation-node", "url": "https://arxiv.org/abs/2510.21614v1"}], "adopt": [{"code": "S", "label": "Adopt S.", "desc": "Return an agent by a posterior score based on its own successes and failures. Tree-search driver (terminal return) — return one archive member / another.", "locator": "App. B Alg. 1 l. 24", "mech": "final-best-belief", "url": "https://arxiv.org/abs/2510.21614v1"}]}}, {"key": "rsi067", "name": "Hyperagents", "cells": {"round": [{"code": "T", "label": "Round T.", "desc": "Schedule a hyperagent generation and evaluation cycle at each iteration. Experiment schedule (hyperagent) (main archive search) — One scheduled opportunity to generate a new hyperagent per outer iteration.", "locator": "App. A.3, Algorithm 1", "mech": "outer-edit-cycle", "url": "https://arxiv.org/abs/2603.19461v2"}, {"code": "C", "label": "Round C.", "desc": "Enforce an outer iteration limit. Hyperagent — Global iteration ceiling.", "locator": "App. A.5", "mech": "outer-limit", "url": "https://arxiv.org/abs/2603.19461v2"}], "branch": [{"code": "S", "label": "Branch S.", "desc": "In main runs select a parent using score and functioning offspring. Hand-crafted archive selector (main experiments) — expand one parent / another.", "locator": "App. A.2", "mech": "default-parent", "url": "https://arxiv.org/abs/2603.19461v2"}, {"code": "E", "label": "Branch E.", "desc": "Use a later hyperagent's revised parent selector in the E.5 variant. Latest hyperagent selector (editable-selector variant, Appendix E.5) — expand one parent / another under revised scoring.", "locator": "App. E.5 Figs. 11–12 and Alg. 5", "mech": "parent-rewrite", "url": "https://arxiv.org/abs/2603.19461v2"}], "buy": [{"code": "C", "label": "Buy C.", "desc": "Benchmark each generated child. Hyperagent — Each new child is benchmarked.", "locator": "App. A.3 Alg. 1", "mech": "child-benchmark", "url": "https://arxiv.org/abs/2603.19461v2"}, {"code": "A", "label": "Buy A.", "desc": "Use the meta-agent to consult archive evaluation evidence. Meta-agent — consult past evaluation records / rely on current context.", "locator": "Apps. A.4–A.5, E.3", "mech": "archive-inspection", "url": "https://arxiv.org/abs/2603.19461v2"}], "content": [{"code": "A", "label": "Content A.", "desc": "Use the meta-agent to consult archive evaluation evidence. Meta-agent — consult past evaluation records / rely on current context.", "locator": "Apps. A.4–A.5, E.3", "mech": "archive-inspection", "url": "https://arxiv.org/abs/2603.19461v2"}], "adopt": [{"code": "S", "label": "Adopt S.", "desc": "Archive valid child agents without a mandatory parent-score gain. Archive admission rule — admit a functional child / exclude invalid child.", "locator": "App. A.3 Alg. 1; E.5 Alg. 5", "mech": "child-validity", "url": "https://arxiv.org/abs/2603.19461v2"}], "rule": [{"code": "V", "label": "Rewrite V.", "desc": "Use a later hyperagent's revised parent selector in the E.5 variant. Latest hyperagent selector (editable-selector variant, Appendix E.5) — expand one parent / another under revised scoring.", "locator": "App. E.5 Figs. 11–12 and Alg. 5", "mech": "parent-rewrite", "url": "https://arxiv.org/abs/2603.19461v2"}]}}, {"key": "rsi068", "name": "Mendel GM", "cells": {"round": [{"code": "C", "label": "Round C.", "desc": "Honor the supplied search iteration/evaluation budget. Archive search driver — Fixed iteration or evaluation limit.", "locator": "§4; App. A.1 Alg. 1", "mech": "search-limit", "url": "https://arxiv.org/abs/2608.07645"}], "branch": [{"code": "S", "label": "Branch S.", "desc": "Select an archive anchor for expansion. Archive search driver — expand one eligible anchor / another.", "locator": "App. A.1 Alg. 1 l. 7", "mech": "archive-anchor", "url": "https://arxiv.org/abs/2608.07645"}], "operation": [{"code": "S", "label": "Operator S.", "desc": "Sample a comparison operator from evidence-eligible types. Archive search driver — choose one eligible variation operator / another.", "locator": "App. A.1 Alg. 1 ll. 8–9", "mech": "operator-choice", "url": "https://arxiv.org/abs/2608.07645"}], "buy": [{"code": "S", "label": "Buy S.", "desc": "Choose expansion versus another evaluation. Archive search driver — expand / remeasure an existing candidate.", "locator": "App. A.1 Alg. 1 l. 5", "mech": "expand-or-test", "url": "https://arxiv.org/abs/2608.07645"}], "content": [{"code": "S", "label": "Content S.", "desc": "Choose which archive node to evaluate. Archive search driver — remeasure one archive member / another.", "locator": "App. A.1 Alg. 1 l. 15", "mech": "evaluation-agent", "url": "https://arxiv.org/abs/2608.07645"}], "adopt": [{"code": "S", "label": "Adopt S.", "desc": "Admit valid children with no initial child score. Archive admission rule — admit valid child / exclude invalid child.", "locator": "App. A.1 Alg. 1 ll. 12–13", "mech": "child-validity", "url": "https://arxiv.org/abs/2608.07645"}]}}, {"key": "rsi073", "name": "STOP", "cells": {"round": [{"code": "T", "label": "Round T.", "desc": "Assign the improver returned by applying the previous improver to itself. Experiment schedule (inner improver) — Each outer recursion invokes the previous improver on itself.", "locator": "Alg. 1", "mech": "outer-assignment", "url": "https://arxiv.org/abs/2310.02304"}, {"code": "E", "label": "Round E.", "desc": "Add an inner stop after enough consecutive unsuccessful improvements. Inner improver (illustrated evolved improver, Fig. 5) — exit a stalled search / continue while calls remain.", "locator": "Fig. 5 ll. 20–25; App. B.9", "mech": "stagnation-stop", "url": "https://arxiv.org/abs/2310.02304"}], "branch": [{"code": "E", "label": "Branch E.", "desc": "Modify the number of messages requested per inner batch. Inner improver (illustrated evolved improver, Fig. 5) — attempt a smaller batch / a larger batch.", "locator": "Fig. 5 ll. 25–27; App. B.9", "mech": "sampling-width", "url": "https://arxiv.org/abs/2310.02304"}], "operation": [{"code": "E", "label": "Operator E.", "desc": "Introduce dynamic exploration probability based on relative success. Inner improver (illustrated evolved improver, Fig. 5) — explore / exploit.", "locator": "Fig. 5 ll. 28–32, 44–49; App. B.9", "mech": "exploration-probability", "url": "https://arxiv.org/abs/2310.02304"}], "buy": [{"code": "E", "label": "Buy E.", "desc": "Consult cached utilities in place of a fresh utility evaluation in the transfer improver. Inner improver (transferred improver, Appendix H) — use saved utility / acquire fresh utility.", "locator": "App. H, transferred improver", "mech": "utility-cache", "url": "https://arxiv.org/abs/2310.02304"}], "adopt": [{"code": "S", "label": "Adopt S.", "desc": "The supplied seed returns the sampled program with maximum utility. Supplied seed improver (seed improver, Fig. 2) — return one sampled program / return another.", "locator": "Fig. 2, lines 18–22", "mech": "seed-argmax", "url": "https://arxiv.org/abs/2310.02304"}, {"code": "E", "label": "Adopt E.", "desc": "Admit improved distinct candidates, retain a top-three shortlist and return its best solution. Inner improver (illustrated evolved improver, Fig. 5) — retain a distinct improvement / discard it.", "locator": "Fig. 5 ll. 17–18, 35–42, 51", "mech": "inner-shortlist", "url": "https://arxiv.org/abs/2310.02304"}], "rule": [{"code": "V", "label": "Rewrite V.", "desc": "Add an inner stop after enough consecutive unsuccessful improvements. Inner improver (illustrated evolved improver, Fig. 5) — exit a stalled search / continue while calls remain.", "locator": "Fig. 5 ll. 20–25; App. B.9", "mech": "stagnation-stop", "url": "https://arxiv.org/abs/2310.02304"}]}}, {"key": "rsi086", "name": "SICA", "cells": {"round": [{"code": "T", "label": "Round T.", "desc": "Generate exactly one outer successor per round. Experiment schedule (improvement agent) — One successor proposed per outer benchmark and improvement cycle.", "locator": "Alg. 1 l. 4", "mech": "outer-width", "url": "https://arxiv.org/abs/2504.15228v2"}, {"code": "A", "label": "Round A.", "desc": "Enable a concurrent overseer to warn or cancel a stuck running agent. Overseer (inner overseer) — cancel a stalled improvement job / let the job run.", "locator": "§3; App. A.2", "mech": "overseer-intervention", "url": "https://arxiv.org/abs/2504.15228v2"}], "branch": [{"code": "S", "label": "Branch S.", "desc": "Use the archive utility maximum to select the next meta-agent. Improvement agent — start next revision from one archive member / another.", "locator": "Alg. 1 l. 4", "mech": "best-parent", "url": "https://arxiv.org/abs/2504.15228v2"}], "operation": [{"code": "A", "label": "Operator A.", "desc": "Allocate an implementation and analysis run to specialized subagents. Improvement agent — delegate an improvement subtask / handle it in the running agent.", "locator": "App. B, example run pp. 16–17", "mech": "delegate-work", "url": "https://arxiv.org/abs/2504.15228v2"}], "buy": [{"code": "A", "label": "Buy A.", "desc": "Invoke an archive explorer and obtain supplementary reasoning about past results. Improvement agent — request an archive analysis / proceed with available evidence.", "locator": "App. B pp. 16–17", "mech": "archive-consult", "url": "https://arxiv.org/abs/2504.15228v2"}], "content": [{"code": "A", "label": "Content A.", "desc": "Invoke an archive explorer and obtain supplementary reasoning about past results. Improvement agent — request an archive analysis / proceed with available evidence.", "locator": "App. B pp. 16–17", "mech": "archive-consult", "url": "https://arxiv.org/abs/2504.15228v2"}], "adopt": [{"code": "C", "label": "Adopt C.", "desc": "Store iterations, including failed ones, in the archive. Improvement agent — All finished iterations enter the log.", "locator": "Alg. 1; §5.1", "mech": "store-failures", "url": "https://arxiv.org/abs/2504.15228v2"}]}}, {"key": "rsi092", "name": "Gödel Agent", "cells": {"round": [{"code": "A", "label": "Round A.", "desc": "Choose whether to invoke another recursive improvement step. Live agent — launch another improvement call / return.", "locator": "Alg. 1 ll. 28–30", "mech": "continue-action", "url": "https://arxiv.org/abs/2410.04444v4"}], "operation": [{"code": "A", "label": "Operator A.", "desc": "Choose a sequence of operations for the current live agent. Live agent — order inspection, evaluation or modification / choose a different sequence.", "locator": "Alg. 1 ll. 11–16", "mech": "sequence-actions", "url": "https://arxiv.org/abs/2410.04444v4"}], "buy": [{"code": "A", "label": "Buy A.", "desc": "Request inspection of current agent code or state. Live agent — inspect live code / proceed without inspection.", "locator": "Alg. 1 ll. 22–23", "mech": "self-inspect", "url": "https://arxiv.org/abs/2410.04444v4"}], "content": [{"code": "A", "label": "Content A.", "desc": "Request inspection of current agent code or state. Live agent — inspect live code / proceed without inspection.", "locator": "Alg. 1 ll. 22–23", "mech": "self-inspect", "url": "https://arxiv.org/abs/2410.04444v4"}], "adopt": [{"code": "A", "label": "Adopt A.", "desc": "Choose whether to patch the running agent logic. Live agent — apply change to live agent / leave current implementation.", "locator": "Alg. 1 ll. 26–27; §4.1", "mech": "live-patch", "url": "https://arxiv.org/abs/2410.04444v4"}]}}, {"key": "rsi094", "name": "Skill∞", "cells": {"round": [{"code": "C", "label": "Round C.", "desc": "Terminate when the finite candidate budget is exhausted. Meta-agent — Remaining candidate allowance is zero.", "locator": "§3.3 Alg. 1 until condition", "mech": "exhaustion", "url": "https://arxiv.org/abs/2610.35434v1"}, {"code": "A", "label": "Round A.", "desc": "Continue or stop the skill search while candidate budget remains. Meta-agent — stop voluntarily / spend remaining allowance.", "locator": "§3.3 Alg. 1 l. 6; App. C", "mech": "discretionary-stop", "url": "https://arxiv.org/abs/2610.35434v1"}], "branch": [{"code": "A", "label": "Branch A.", "desc": "Generate one or two children within the remaining cap. Meta-agent — propose one child / propose two when feasible.", "locator": "§3.3 Alg. 1 l. 3", "mech": "child-width", "url": "https://arxiv.org/abs/2610.35434v1"}], "buy": [{"code": "C", "label": "Buy C.", "desc": "Obtain and diagnose a parent rollout before proposing edits. Meta-agent — A parent rollout is required before proposal.", "locator": "§3.3 Alg. 1 l. 2", "mech": "parent-rollout", "url": "https://arxiv.org/abs/2610.35434v1"}, {"code": "A", "label": "Buy A.", "desc": "Read additional records when the current diagnostic evidence is insufficient. Meta-agent — inspect extra rollout records / decide using current record.", "locator": "App. G, Analyze the rollout", "mech": "optional-reading", "url": "https://arxiv.org/abs/2610.35434v1"}], "content": [{"code": "A", "label": "Content A.", "desc": "Read additional records when the current diagnostic evidence is insufficient. Meta-agent — inspect extra rollout records / decide using current record.", "locator": "App. G, Analyze the rollout", "mech": "optional-reading", "url": "https://arxiv.org/abs/2610.35434v1"}], "adopt": [{"code": "S", "label": "Adopt S.", "desc": "An independent reviewer excludes an ineligible candidate before discretionary parent choice. Independent reviewer and eligibility filter — make candidate eligible / bar it from selection.", "locator": "§3.3 Independent Review; Alg. 1 l. 5", "mech": "review-veto", "url": "https://arxiv.org/abs/2610.35434v1"}, {"code": "E", "label": "Adopt E.", "desc": "Rewrite the condition for selecting a tied candidate and use the revised evidence requirement at a later tie. Meta-agent (meta-skill optimization, Appendix C) — retain tied candidate after targeted repair / keep parent.", "locator": "§4.3; App. C, The Meta-Skill Rewrites Its Selection Rule", "mech": "tie-eligibility", "url": "https://arxiv.org/abs/2610.35434v1"}], "rule": [{"code": "V", "label": "Rewrite V.", "desc": "Rewrite the condition for selecting a tied candidate and use the revised evidence requirement at a later tie. Meta-agent (meta-skill optimization, Appendix C) — retain tied candidate after targeted repair / keep parent.", "locator": "§4.3; App. C, The Meta-Skill Rewrites Its Selection Rule", "mech": "tie-eligibility", "url": "https://arxiv.org/abs/2610.35434v1"}]}}, {"key": "rsi144", "name": "EvoAlloc", "cells": {"round": [{"code": "T", "label": "Round T.", "desc": "Trigger strategy reflection after a prescribed count of fresh full outcomes. Experiment schedule (evaluation allocator) — Trigger reflection after the specified number of new full outcomes.", "locator": "§4.2 Strategy evolution; App. A Alg. 1", "mech": "reflection-cadence", "url": "https://arxiv.org/abs/2610.12086v1"}], "branch": [{"code": "S", "label": "Branch S.", "desc": "The underlying program-search mechanism supplies a parent for a proposal. Evaluation allocator — supply one archived parent to the search / another.", "locator": "App. A Alg. 1 ll. 4–5", "mech": "substrate-parent", "url": "https://arxiv.org/abs/2610.12086v1"}], "buy": [{"code": "S", "label": "Buy S.", "desc": "A stochastic exploration override obtains otherwise censored full outcomes after a refusal. Exploration routine — override refusal and obtain full outcome / honor refusal.", "locator": "§4.3; Fig. 2", "mech": "explore-override", "url": "https://arxiv.org/abs/2610.12086v1"}, {"code": "A", "label": "Buy A.", "desc": "Choose discard, partial observation when available, or full evaluation for a new proposal. Evaluation allocator — discard / request available partial or full evaluation.", "locator": "§§3.1, 4.1; Fig. 2", "mech": "first-allocation", "url": "https://arxiv.org/abs/2610.12086v1"}, {"code": "E", "label": "Buy E.", "desc": "Revise the textual evaluation-allocation strategy and apply retained instructions to later proposals. Evaluation allocator (adopted strategies) — buy additional evidence under revised instructions / decline.", "locator": "§4.2; Fig. 5; App. D.7", "mech": "allocation-strategy-rewrite", "url": "https://arxiv.org/abs/2610.12086v1"}], "adopt": [{"code": "S", "label": "Adopt S.", "desc": "Compare missed new bests, full evaluations and partial evaluations and retain the incumbent on ties. External validation gate — install challenger strategy / retain incumbent.", "locator": "§4.2; App. D.7 Tab. 8", "mech": "strategy-promotion", "url": "https://arxiv.org/abs/2610.12086v1"}], "rule": [{"code": "V", "label": "Rewrite V.", "desc": "Revise the textual evaluation-allocation strategy and apply retained instructions to later proposals. Evaluation allocator (adopted strategies) — buy additional evidence under revised instructions / decline.", "locator": "§4.2; Fig. 5; App. D.7", "mech": "allocation-strategy-rewrite", "url": "https://arxiv.org/abs/2610.12086v1"}]}}, {"key": "rsi195", "name": "Self-referential matrix", "cells": {"round": [{"code": "T", "label": "Round T.", "desc": "Run one matrix update per input within the experimental horizon. Experiment schedule (matrix recurrence) — Each supplied input invokes the matrix update.", "locator": "§3 Eqs. 5–8; §§4.1–4.3", "mech": "per-step-recurrence", "url": "https://proceedings.mlr.press/v162/irie22b.html"}], "branch": [{"code": "C", "label": "Branch C.", "desc": "Use the previous weight matrix as the only predecessor. Matrix recurrence — Only the previous weight matrix is available.", "locator": "§3 Eqs. 5–8", "mech": "single-predecessor", "url": "https://proceedings.mlr.press/v162/irie22b.html"}], "buy": [{"code": "C", "label": "Buy C.", "desc": "Read queried internal memory values without an optional measurement purchase. Matrix recurrence — Internal values are read on the prescribed update path.", "locator": "§3 Eqs. 5–7", "mech": "internal-read", "url": "https://proceedings.mlr.press/v162/irie22b.html"}], "adopt": [{"code": "C", "label": "Adopt C.", "desc": "Apply a continuous, self-scaled delta to the weight blocks. Matrix recurrence — The recurrence applies its generated delta.", "locator": "§3 Eq. 8; App. A", "mech": "apply-delta", "url": "https://proceedings.mlr.press/v162/irie22b.html"}]}}, {"key": "rsi196", "name": "Self-referential learner", "cells": {"round": [{"code": "T", "label": "Round T.", "desc": "Execute each sampled solution for a prescribed L steps. Experiment schedule (population scheduler) — Each fixed-length rollout produces the next population insertion.", "locator": "§3 Alg. 1", "mech": "rollout-length", "url": "https://openreview.net/pdf?id=WAcLlCixQP7"}], "branch": [{"code": "S", "label": "Branch S.", "desc": "Use the fitness-monotone population sampler, with exponentially weighted performance buckets. Population scheduler — allocate a rollout to one stored state / another.", "locator": "§3 Alg. 1 and LRU buffer", "mech": "fitness-sampling", "url": "https://openreview.net/pdf?id=WAcLlCixQP7"}], "buy": [{"code": "C", "label": "Buy C.", "desc": "Receive task observations and rewards during a scheduled rollout. Population scheduler — Observations arrive on the task schedule.", "locator": "§§3–4", "mech": "environment-stream", "url": "https://openreview.net/pdf?id=WAcLlCixQP7"}], "adopt": [{"code": "S", "label": "Adopt S.", "desc": "Use an LRU buffer to limit retention of states. Population scheduler — retain one stored state / evict another when the buffer is full.", "locator": "§3, Least-recently-used Buffer", "mech": "bounded-retention", "url": "https://openreview.net/pdf?id=WAcLlCixQP7"}]}}, {"key": "rsi232", "name": "EPOCH", "cells": {"round": [{"code": "T", "label": "Round T.", "desc": "Update generator parameters in DPO bursts at preset intervals. Experiment schedule (heuristic search driver) — Trigger preference training at fixed iteration intervals.", "locator": "Alg. 1 ll. 17–19", "mech": "burst-period", "url": "https://arxiv.org/abs/2610.17379v1"}, {"code": "S", "label": "Round S.", "desc": "Rebuild the reproductive pool after stagnation while preserving experts. Heuristic search driver — rebuild at the supplied stagnation trigger / keep current pool.", "locator": "Alg. 5", "mech": "population-recovery", "url": "https://arxiv.org/abs/2610.17379v1"}], "branch": [{"code": "S", "label": "Branch S.", "desc": "Sample parents using performance and expert coverage, with complementarity for crossover. Heuristic search driver — expand one eligible parent / another.", "locator": "Alg. 2", "mech": "parent-mixture", "url": "https://arxiv.org/abs/2610.17379v1"}], "operation": [{"code": "S", "label": "Operator S.", "desc": "Allocate among eligible operators using a bandit with fixed update equations. Heuristic search driver — apply one permitted operator / another.", "locator": "Algs. 3–4", "mech": "operator-bandit", "url": "https://arxiv.org/abs/2610.17379v1"}], "buy": [{"code": "C", "label": "Buy C.", "desc": "Request a critique every iteration, with content depending on candidate outcomes. Heuristic search driver — Each iteration requests the teacher critique.", "locator": "§3.6; Alg. 1 ll. 7–9", "mech": "teacher-call", "url": "https://arxiv.org/abs/2610.17379v1"}], "adopt": [{"code": "S", "label": "Adopt S.", "desc": "Admit valid heuristic responses to the pool. Heuristic search driver — admit valid heuristic / exclude invalid output.", "locator": "Alg. 1 ll. 11–12", "mech": "validity-pool", "url": "https://arxiv.org/abs/2610.17379v1"}]}}, {"key": "gao2026recurir", "name": "RecurIR", "cells": {"round": [{"code": "C", "label": "Round C.", "desc": "Run the recursive training sequence through the reported round horizon. Restoration training pipeline — Reported training horizon only.", "locator": "§3.1; §8.2 Fig. 5", "mech": "observed-round-horizon", "url": "https://arxiv.org/abs/2611.18006v1"}], "buy": [{"code": "C", "label": "Buy C.", "desc": "Obtain matched plan executions to construct preference evidence. Restoration training pipeline — Matched executions and subsequent validation are prescribed.", "locator": "§3.2 Eqs. 2–4", "mech": "matched-executions", "url": "https://arxiv.org/abs/2611.18006v1"}], "content": [{"code": "A", "label": "Content A.", "desc": "Choose a degradation change to test a restoration hypothesis. Diagnostic task generator — generate one degradation change for a given hypothesis / generate a different change for that same hypothesis.", "locator": "§3.3 Eq. 5 and Eqs. 6–9", "mech": "probe-content", "url": "https://arxiv.org/abs/2611.18006v1"}], "adopt": [{"code": "S", "label": "Adopt S.", "desc": "Accept an outer policy update only under transfer and retention tolerances. External verification gate — adopt candidate policy / retain current policy.", "locator": "§3.4 after Eq. 15", "mech": "policy-promotion", "url": "https://arxiv.org/abs/2611.18006v1"}]}}, {"key": "rsi096", "name": "MetaSkill-Evolve", "cells": {"round": [{"code": "T", "label": "Round T.", "desc": "Initiate meta-skill refresh every H fast iterations. Experiment schedule (branch-local optimizer) — Every H fast iterations initiate meta-skill evolution.", "locator": "§3.5; Alg. 1 l. 21", "mech": "slow-cadence", "url": "https://arxiv.org/abs/2607.05297v1"}, {"code": "C", "label": "Round C.", "desc": "Apply patience for lack of frontier improvement. Branch-local optimizer (default configuration, Appendix D) — Five stalled iterations exhaust the default five-iteration run. Extra affordable search under this branch is unverified.", "locator": "App. D, hyperparameters", "mech": "stagnation-patience", "url": "https://arxiv.org/abs/2607.05297v1"}, {"code": "S", "label": "Round S.", "desc": "Return early if there are no failures in the sampling batch. Branch-local optimizer — return when the batch contains no failures / continue the update.", "locator": "Alg. 1 ll. 5–7", "mech": "all-passed", "url": "https://arxiv.org/abs/2607.05297v1"}], "branch": [{"code": "S", "label": "Branch S.", "desc": "Rank parent candidates by utility, productivity and novelty. Branch-local optimizer — expand one eligible frontier node / another.", "locator": "§3.3 Eq. 4", "mech": "frontier-scorer", "url": "https://arxiv.org/abs/2607.05297v1"}, {"code": "A", "label": "Branch A.", "desc": "Set the number of proposed task-skill children using the branch's allocator. Task-level allocator (fast loop) — allocate one task-skill child / multiple children.", "locator": "§3.4 Alg. 1", "mech": "fast-width", "url": "https://arxiv.org/abs/2607.05297v1"}], "buy": [{"code": "A", "label": "Buy A.", "desc": "Load complete skill files or resources on demand. Branch-local optimizer (progressive disclosure) — inspect an additional skill resource / use current context.", "locator": "App. B, progressive disclosure", "mech": "open-resources", "url": "https://arxiv.org/abs/2607.05297v1"}], "content": [{"code": "S", "label": "Content S.", "desc": "Use a fixed probability to decide cross-branch sharing. Branch-local optimizer — share evidence from another branch / stay within branch.", "locator": "App. D, hyperparameters", "mech": "cross-branch-draw", "url": "https://arxiv.org/abs/2607.05297v1"}, {"code": "A", "label": "Content A.", "desc": "Load complete skill files or resources on demand. Branch-local optimizer (progressive disclosure) — inspect an additional skill resource / use current context.", "locator": "App. B, progressive disclosure", "mech": "open-resources", "url": "https://arxiv.org/abs/2607.05297v1"}], "adopt": [{"code": "S", "label": "Adopt S.", "desc": "Require positive utility gain for future parent eligibility. Branch-local optimizer — make child eligible to parent / keep as retrieval-only history.", "locator": "§3.3", "mech": "archive-gain", "url": "https://arxiv.org/abs/2607.05297v1"}]}}, {"key": "boxbox2026", "name": "BoxBox", "cells": {"round": [{"code": "T", "label": "Round T.", "desc": "The full-edit comparator invokes a review every thirty minutes. Experiment schedule (harness controller) (timed full-edit comparator) — Require review every 30 minutes.", "locator": "Sec. 5.3, Table 2", "mech": "timed-review", "url": "https://arxiv.org/abs/2611.09218v3"}, {"code": "S", "label": "Round S.", "desc": "Trigger a kernel review on runtime faults. Runtime kernel (kernel fault path) — enter fault review / continue ordinary execution.", "locator": "§4.2; App. C.5", "mech": "fault-review", "url": "https://arxiv.org/abs/2611.09218v3"}, {"code": "A", "label": "Round A.", "desc": "Allow a task agent to initiate a harness review subject to cooldown and intervening activity. Task agent requesting harness review (agent-triggered review) — request harness review now / keep working until later.", "locator": "§4.3; App. C.2", "mech": "agent-review", "url": "https://arxiv.org/abs/2611.09218v3"}], "branch": [{"code": "X", "label": "Branch X.", "desc": "Redirect a nested project-code experiment to another branch. Harness controller (project execution, Appendix A.4.2) — Switch experimental project-code branch / stay on project branch.", "locator": "App. A.4.2, case 1", "mech": "next-experiment", "url": "https://arxiv.org/abs/2611.09218v3"}], "buy": [{"code": "X", "label": "Buy X.", "desc": "Choose when to submit a snapshot for external Judge feedback. Harness controller (task execution) — Submit project snapshot / postpone task-level feedback.", "locator": "§3.4; App. B.5", "mech": "submit-for-feedback", "url": "https://arxiv.org/abs/2611.09218v3"}], "content": [{"code": "X", "label": "Content X.", "desc": "Decide whether to run additional local measurements during project optimization. Harness controller (task execution) — Compare project patches / use prior timings.", "locator": "App. A.4.1, CCC", "mech": "local-measurements", "url": "https://arxiv.org/abs/2611.09218v3"}], "adopt": [{"code": "S", "label": "Adopt S.", "desc": "Validate harness compatibility, then activate or preserve the previous runtime on failure. Runtime kernel — activate compatible harness / keep or restore confirmed runtime.", "locator": "§4.2; App. C.4–C.5", "mech": "kernel-activation", "url": "https://arxiv.org/abs/2611.09218v3"}, {"code": "A", "label": "Adopt A.", "desc": "Decide whether to retain the current harness or commit a revised candidate. Harness reviewer — commit harness revision / keep current harness.", "locator": "App. A.4.1, FluidSynth; App. C.2", "mech": "reviewer-commit", "url": "https://arxiv.org/abs/2611.09218v3"}]}}]};
@@ -1139,17 +1091,10 @@ table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
   const REPORTS = Array.isArray(DEMO.reports) ? DEMO.reports : [];
 
   const CODE_MEANING = {
-    en: {
-      T: 'prescribed schedule', C: 'constraint or mandatory operation', S: 'supplied rule selecting between alternatives',
-      A: 'agent or learned policy with discretion', E: 'rule authored during search', H: 'experimenter',
-      V: 'later invocation of an edited rule', X: 'task-level operation'
-    },
-    zh: {
-      T: '规定日程', C: '约束或强制操作', S: '在备选之间做选择的给定规则', A: '有裁量权的智能体或学习策略',
-      E: '搜索过程中写出的规则', H: '实验者', V: '后续调用被修改的规则', X: '任务级操作'
-    }
+    T: 'prescribed schedule', C: 'constraint or mandatory operation', S: 'supplied rule selecting between alternatives',
+    A: 'agent or learned policy with discretion', E: 'rule authored during search', H: 'experimenter',
+    V: 'later invocation of an edited rule', X: 'task-level operation'
   };
-  const COL_ZH = { round: '轮次', branch: '分支', operation: '操作', buy: '购买', content: '内容', adopt: '采纳', rule: '规则' };
 
   /* ------------------------------------------------------------------ */
   /* Strings (dynamic UI)                                               */
@@ -1163,17 +1108,7 @@ table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
     { label: 'Figure 6 · Evidence collections', cap: 'Units of retrieval, screening, authority coding and outcome synthesis; the collections overlap and their counts are not additive.' },
     { label: 'Figure 7 · Checkpoint design', cap: 'At one save, compare affordable actions (A) or activation now versus after one round (B). Retain lost activation opportunities and estimate effects across saves using independent eligible histories.' }
   ];
-  const FIG_ZH = [
-    { label: '图 1 · 决策承诺', cap: '改进检查点上的三种承诺。按支出在既定层级上买到的机会来分类。' },
-    { label: '图 2 · 递归依赖', cap: '从一次编辑到后续改进决策的两条路径：一次 prompt 变异（Promptbreeder），以及一条被修改后又被重新调用的准入条件（Skill∞）。' },
-    { label: '图 3 · HGM 调度', cap: 'HGM 把“调度”与“目标选择”分开；首平局实验在保留目标规则与后续控制器的前提下，只改变一次支出。' },
-    { label: '图 4 · EmbRSI 入组', cap: 'EmbRSI 的比较从购买前或付费快照开始；部署保留所有指派位置，付费分叉改变后续位置上 proposer 的可见性。' },
-    { label: '图 5 · Full SIM 恢复', cap: '拟议的 Full SIM 比较：匹配加载后时间可检验初始化效应；从加载前开始计时才能捕捉恢复成本与失败。' },
-    { label: '图 6 · 证据集合', cap: '检索、筛选、权限编码与结果综合的单位；这些集合彼此重叠，计数不可相加。' },
-    { label: '图 7 · 检查点设计', cap: '在同一次存档上比较可负担的行动（A），或比较“立即启用”与“经过一轮后启用”（B）；保留被放弃的启用机会，并用独立合格历史估计跨存档效应。' }
-  ];
   const TEASER_EN = { label: 'Plate 01 · Teaser', cap: 'One improvement checkpoint, three commitments — Continue, Investigate, Redirect. AI-assisted base illustration; typography set by hand.' };
-  const TEASER_ZH = { label: '图版 01 · 主视觉', cap: '一个改进检查点，三种承诺——继续、调查、转向。AI 辅助底图插画；文字由手工排版叠加。' };
   const SENS_EN = {
     all: 'Six contrasts from three families directly inform four of the five questions. Remove a family to see what disappears.',
     coevo: 'Removing CoEvo-RSI loses the training-displacement, frozen-judge and host-replay comparisons.',
@@ -1182,15 +1117,6 @@ table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
     cheng: 'Removing Cheng et al. removes the comparison of fixed retrieval with evolving trajectories.',
     note: 'Reading of §4.5 · single-family sensitivity'
   };
-  const SENS_ZH = {
-    all: '来自三个研究家族的六个结果对照，直接支撑了五个综合问题中的四个。移除任意一个家族，看看什么会随之消失。',
-    coevo: '移除 CoEvo-RSI，会失去“训练被挤占”“冻结评判器”与“宿主重放”三组比较。',
-    embrsi: '没有 EmbRSI，训练挤占仍在，但共享付费分叉与“错过的开始”消失。',
-    sim: '移除 SIM，配对程序增益消失。',
-    cheng: '移除 Cheng et al.，固定检索与演化轨迹的比较消失。',
-    note: '§4.5 解读 · 单一家族敏感性'
-  };
-
   const S = {
     en: {
       lang: 'en',
@@ -1202,7 +1128,7 @@ table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
       statusAll: (shown, total, cells, q) => '<b>' + shown + '</b> / ' + total + ' reports · <b>' + cells + '</b> cells' + (q ? ' · “' + q + '”' : ''),
       statusCode: (m, code, shown, total, q) => '<b>' + m + '</b> × ' + code + ' highlighted · <b>' + shown + '</b> / ' + total + ' reports' + (q ? ' · “' + q + '”' : ''),
       drawerSub: (col, label, code) => col + ' column · ' + (label || ('code ' + code)),
-      drawerMean: (code) => code + ' — ' + (CODE_MEANING.en[code] || ''),
+      drawerMean: (code) => code + ' — ' + (CODE_MEANING[code] || ''),
       copyLink: 'Copy deep link', copiedLink: 'Link copied ✓', copyHint: 'Press ⌘C to copy',
       src: 'Open primary source ↗', closeDrawer: 'Close witness', closeLb: 'Close figure viewer', prevLb: 'Previous figure', nextLb: 'Next figure',
       sourceFor: (name) => 'Open primary source for ' + name,
@@ -1214,211 +1140,8 @@ table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
       colName: (c) => c,
       banner: ''
     },
-    zh: {
-      lang: 'zh-CN',
-      title: '递归自我改进中的干预决策 · 证据与评估设计批判性综述',
-      desc: '一个自改进系统应该继续生成、花钱买证据，还是改变方向？一份关于递归自我改进中干预决策的证据与评估设计批判性综述：19 份报告、33 个结果对照、25 个研究家族，以及一张可交互的 19 × 7 权限矩阵。',
-      copy: '复制', copied: '已复制 ✓', copyFail: '请手动复制',
-      searchPh: '搜索报告…', filterAll: '全部',
-      empty: '没有报告匹配当前筛选。', clear: '清除筛选',
-      statusAll: (shown, total, cells, q) => '<b>' + shown + '</b> / ' + total + ' 份报告 · <b>' + cells + '</b> 格' + (q ? ' · “' + q + '”' : ''),
-      statusCode: (m, code, shown, total, q) => '<b>' + m + '</b> 处 ' + code + ' 高亮 · <b>' + shown + '</b> / ' + total + ' 份报告' + (q ? ' · “' + q + '”' : ''),
-      drawerSub: (col, label, code) => (COL_ZH[col] || col) + '列 · 编码 ' + code,
-      drawerMean: (code) => code + ' —— ' + (CODE_MEANING.zh[code] || ''),
-      copyLink: '复制深链', copiedLink: '已复制链接 ✓', copyHint: '按 ⌘C 复制',
-      src: '打开一手来源 ↗', closeDrawer: '关闭见证', closeLb: '关闭图版查看器', prevLb: '上一张图', nextLb: '下一张图',
-      sourceFor: (name) => '打开一手来源：' + name,
-      codeAria: (r, col, code, label) => r + '，' + (COL_ZH[col] || col) + '，' + code + '：' + label,
-      figLabel: (i) => FIG_ZH[i] ? FIG_ZH[i].label : '',
-      figCap: (i) => FIG_ZH[i] ? FIG_ZH[i].cap : '',
-      teaser: TEASER_ZH,
-      sens: SENS_ZH,
-      colName: (c) => COL_ZH[c] || c,
-      banner: ''
-    }
   };
-  const t = () => S[LANG.cur] || S.en;
-
-  /* ------------------------------------------------------------------ */
-  /* Chinese static overrides (selector -> innerHTML)                  */
-  /* ------------------------------------------------------------------ */
-  const ZH = {
-    '.skip': '跳至正文',
-    '#siteHead .nav .cta': '引用',
-    // Hero
-    '.hero .eyebrow': '<span class="pill">批判性综述</span><span>匿名审稿中</span><span class="sep">/</span><span>作者匿名</span>',
-    'h1.hero-title': '<span class="ln">一个自改进系统，</span><span class="ln"><em class="c-teal">继续</em>、<em class="c-amber">调查</em>，</span><span class="ln">还是<em class="c-clay">转向</em>？</span>',
-    '.hero-copy': '在检查点上，递归自改进系统可以把下一次机会花在三个地方。我们深度审计 <b>19 份报告</b>，综合来自 <b>25 个研究家族</b> 的 <b>33 个结果对照</b>——并把每一项承诺追到替代方案首次分岔之处。',
-    '.hero-cta': '<a class="btn paper-btn" href="#matrix">探索权限矩阵 <span aria-hidden="true">↓</span></a><a class="btn ghost" href="#decisions">三项决策</a><a class="link-quiet" href="data/authority-matrix.json">证据数据（JSON）↗</a>',
-    '#heroPlate figcaption': '<span>一个检查点，三种承诺</span><span>AI 底图 · 手工排字</span>',
-    // Decisions
-    '#decisions .sec-head .kicker': '<span class="n">01</span><span class="rule"></span><span>框架</span>',
-    '#decisions h2.display': '下一次机会的<em class="t-teal">三个去处</em>',
-    '#decisions .sec-head .lede': '按这笔支出在既定层级上买到的机会来分类。同一个程序可以身兼数职；当操作与目标一起选定时，承诺是联合的。',
-    '#decisions .dec[data-dec="continue"] h3': '给现有方向又一次机会',
-    '#decisions .dec[data-dec="continue"] p': '选定一个接收者，并不能决定下一次支出。在 HGM 中，是由一个给定的 gate 先决定展开还是评估，然后父节点采样器才行动。',
-    '#decisions .dec[data-dec="continue"] blockquote': '“给既定的现有方向又一次机会。”',
-    '#decisions .dec[data-dec="continue"] .go': '在舞台上查看 HGM <i aria-hidden="true">→</i>',
-    '#decisions .dec[data-dec="investigate"] h3': '先买证据，再作决定',
-    '#decisions .dec[data-dec="investigate"] p': '诊断可能挤占它原本要指导的修复——也会改变付款之后谁还能响应。一份付费快照早已把被放弃的机会包含在内。',
-    '#decisions .dec[data-dec="investigate"] blockquote': '“在下一步决策之前，投入资源获取或检查证据。”',
-    '#decisions .dec[data-dec="investigate"] .go': '在舞台上查看 EmbRSI <i aria-hidden="true">→</i>',
-    '#decisions .dec[data-dec="redirect"] h3': '改变分支、算子或目标',
-    '#decisions .dec[data-dec="redirect"] p': '能继承什么，取决于对象本身、它的用途以及恢复成本。恢复必须从加载前开始计时——并由付费的那一臂承担。',
-    '#decisions .dec[data-dec="redirect"] blockquote': '“在既定层级上，把资源投向另一分支、算子、目标或机制。”',
-    '#decisions .dec[data-dec="redirect"] .go': '在舞台上查看 Full SIM <i aria-hidden="true">→</i>',
-    '#decisions .figure-plate .cap': '<div class="fno">图 1 — 图版</div><p>改进检查点上的三种承诺。按支出在既定层级上买到的机会来分类。</p><p class="note">一个检查点，三种支出：一个后继、一次观察，或一次转移。</p>',
-    // Stage
-    '#stage .sec-head .kicker': '<span class="n">02</span><span class="rule"></span><span>实例拆解 · 可交互</span>',
-    '#stage h2.display': '替代方案<em class="t-amber">首次分岔</em>之处',
-    '#stage .sec-head .lede': '三份报告，三种承诺（Continue · Investigate · Redirect）。每个例子都指出两个可行方案不再共享前缀的第一个点——以及此后比较必须固定住什么。',
-    '#tab-continue small': 'HGM · 第一个平局',
-    '#tab-investigate small': 'EmbRSI · 付费诊断',
-    '#tab-redirect small': 'Full SIM · 恢复成本',
-    // panel: continue
-    '#panel-continue .stage-figcap': '<div><b>图 3 — HGM 调度</b>HGM 把“调度”与“目标选择”分开；首平局实验在保留目标规则与后续控制器的前提下，只改变一次支出。</div>',
-    '#panel-continue h3': '谁来决定这笔支出？',
-    '#panel-continue .stage-body > p:not(.divergence)': '一个给定的 gate 在任何父节点采样器选择目标之前，就授权了展开。因此只比较采样器，仍然回答不了资金决策：改变 gate 会改变被资助的工作类型，也会改变被准入的工具集合。',
-    '#panel-continue .record': '<div><dt>门控规则</dt><dd>当 <span style="font-family:var(--mono);font-size:15px">N<sub>t</sub><sup>α</sup> ≥ |T<sub>t</sub>|</span> 时展开，否则评估</dd></div><div><dt>在第一个平局</dt><dd>一次强制展开 · 一次强制评估</dd></div><div><dt>读数时点</dt><dd>同一控制器下的同一截止期限</dd></div>',
-    '#panel-continue .divergence': '<b>首次分岔</b>gate 在任何采样器行动之前就承诺了机会。覆盖实验必须从这里开始——只比较采样器无法替代它。',
-    '#panel-continue .stage-links': '<a class="btn" data-fig="2" href="assets/figures/fig03-hgm-dispatch.webp" target="_blank" rel="noopener">打开图版 ↗</a><button class="btn" type="button" data-find="Huxley GM">在矩阵中定位 HGM ↓</button>',
-    // panel: investigate
-    '#panel-investigate .stage-figcap': '<div><b>图 4 — EmbRSI 入组</b>比较从购买前或付费快照开始；部署保留所有指派位置，付费分叉改变后续位置上 proposer 的可见性。</div>',
-    '#panel-investigate h3': '诊断的价格',
-    '#panel-investigate .stage-body > p:not(.divergence)': '购买诊断会消耗修复本可使用的步数。在 1,080 个指派位置上，付费路线花 5,640 步做诊断、在别处省下 142 步；真正的问题是：付款之后，谁还能继续响应。',
-    '#panel-investigate .record': '<div><dt>入组规模</dt><dd>1,080 个位置 · 180 个 stream–checkpoint 对</dd></div><div><dt>付费分叉</dt><dd>892 个后续位置</dd></div><div><dt>预算 b 下的 C − A</dt><dd>−0.09 [−0.28, 0.00]</dd></div><div><dt>B2 · 知情 vs 遮蔽</dt><dd>−0.11 [−0.34, 0.00]</dd></div>',
-    '#panel-investigate .divergence': '<b>首次分岔</b>购买之前——或者在付费快照处。购买与披露回答的是不同问题，而付费快照已经固定了让它变得可负担的那段历史。',
-    '#panel-investigate .stage-links': '<a class="btn" data-fig="3" href="assets/figures/fig04-embrsi-enrollment.webp" target="_blank" rel="noopener">打开图版 ↗</a><a class="btn" href="#matrix">浏览矩阵 ↓</a>',
-    // panel: redirect
-    '#panel-redirect .stage-figcap': '<div><b>图 5 — Full SIM 恢复</b>匹配加载后时间可检验初始化效应；从加载前开始计时，才能捕捉恢复成本与失败的加载。</div>',
-    '#panel-redirect h3': '恢复的成本',
-    '#panel-redirect .stage-body > p:not(.divergence)': '在十个独立演化的编码 harness 与十轮目标优化上（候选预算匹配），导入结构化记录并在目标搜索中继续更新，使留出 TB4 分数提高 +2.36 分（95% CI 1.05–3.68；9/10 对支持）。计入失败加载后的净恢复仍未解决。',
-    '#panel-redirect .record': '<div><dt>留出 TB4</dt><dd>+2.36 分</dd></div><div><dt>95% 置信区间</dt><dd>1.05 – 3.68</dd></div><div><dt>支持 Full SIM 的配对</dt><dd>9 / 10</dd></div>',
-    '#panel-redirect .divergence': '<b>首次分岔</b>加载之前。加载之后再开始计时，会悄悄漏掉失败的恢复与恢复成本——而这些都属于部署效应的一部分。',
-    '#panel-redirect .stage-links': '<a class="btn" data-fig="4" href="assets/figures/fig05-sim-restoration.webp" target="_blank" rel="noopener">打开图版 ↗</a><a class="btn" href="#matrix">浏览矩阵 ↓</a>',
-    // Matrix
-    '#matrix .sec-head .kicker': '<span class="n">03</span><span class="rule"></span><span>证据图谱 · 可交互</span>',
-    '#matrix h2.display': '每个承诺上，<em class="t-teal">谁握着权限？</em>',
-    '#matrix .sec-head .lede': '19 份深度报告，7 个权限列，122 个编码单元格。点击任意编码，读取它的见证段落、一手来源定位与机制编号——深链与 PDF 超链接一一对应（<code>#cell-&lt;key&gt;-&lt;col&gt;-&lt;CODE&gt;</code>）。',
-    '.mx-codes .lab': '高亮',
-    '#mx-table thead th:nth-child(1)': '报告',
-    '#mx-table thead th:nth-child(2)': '轮次 <span class="cnt">33 格</span><i class="bar" style="width:100%"></i>',
-    '#mx-table thead th:nth-child(3)': '分支 <span class="cnt">20 格</span><i class="bar" style="width:61%"></i>',
-    '#mx-table thead th:nth-child(4)': '操作 <span class="cnt">6 格</span><i class="bar" style="width:18%"></i>',
-    '#mx-table thead th:nth-child(5)': '购买 <span class="cnt">25 格</span><i class="bar" style="width:76%;background:var(--teal)"></i>',
-    '#mx-table thead th:nth-child(6)': '内容 <span class="cnt">12 格</span><i class="bar" style="width:36%;background:var(--teal)"></i>',
-    '#mx-table thead th:nth-child(7)': '采纳 <span class="cnt">22 格</span><i class="bar" style="width:67%;background:var(--clay)"></i>',
-    '#mx-table thead th:nth-child(8)': '规则 <span class="cnt">4 格</span><i class="bar" style="width:12%;background:var(--clay)"></i>',
-    '#matrix .mx-legend': '<div class="lg" data-code="T"><b>T</b><span>规定日程</span></div><div class="lg" data-code="C"><b>C</b><span>约束或强制操作</span></div><div class="lg" data-code="S"><b>S</b><span>在备选之间做选择的给定规则</span></div><div class="lg" data-code="A"><b>A</b><span>有裁量权的智能体或学习策略</span></div><div class="lg" data-code="E"><b>E</b><span>搜索过程中写出的规则</span></div><div class="lg" data-code="H"><b>H</b><span>实验者</span></div><div class="lg" data-code="V"><b>V</b><span>后续调用被修改的规则</span></div><div class="lg" data-code="X"><b>X</b><span>任务级操作</span></div>',
-    '#matrix .mx-foot': '<span>破折号 <span style="opacity:.6">—</span> 表示在改进层级上没有定位到见证 · 133 格中 122 格已编码 · 122 个见证段落，均带定位</span><a href="data/authority-matrix.json">下载数据集（JSON）↗</a>',
-    // Evidence
-    '#evidence .sec-head .kicker': '<span class="n">04</span><span class="rule"></span><span>现有证据能说明什么</span>',
-    '#evidence h2.display': '我们能说什么——<em class="t-clay">以及边界在哪</em>',
-    '#evidence .sec-head .lede': '四条贯穿整张矩阵的解读。每一条都受限于真正比较了相应备选方案的报告。',
-    '.codebar-head': '<span>122 个编码单元格，按权限类型</span><span>悬停查看分段 · T C S A E H V X</span>',
-    '.codebar-key': '<span><em style="background:var(--code-S)"></em>S 42 · 给定规则</span><span><em style="background:var(--code-A)"></em>A 25 · 有裁量权的智能体</span><span><em style="background:var(--code-C)"></em>C 25 · 约束 / 强制</span><span><em style="background:var(--code-T)"></em>T 14 · 规定日程</span><span><em style="background:var(--code-E)"></em>E 8 · 搜索中写出的规则</span><span><em style="background:var(--code-V)"></em>V 4 · 调用被修改规则</span><span><em style="background:var(--code-X)"></em>X 3 · 任务级操作</span><span><em style="background:var(--code-H)"></em>H 1 · 实验者</span>',
-    '#evidence .finding:nth-child(1) h3': '选定接收者，并不能决定下一次支出。',
-    '#evidence .finding:nth-child(1) p': '在 HGM 中，授权先于父节点抽取。其他控制器可能把操作与目标一起选定，准入也可能是一个独立决策。这些区分描述的是职责，而不是规定一条普遍的执行顺序。',
-    '#evidence .finding:nth-child(2) h3': '诊断会挤占工作——并改变谁还能响应。',
-    '#evidence .finding:nth-child(2) p': '在 CoEvo-RSI 中，测得多一点，同一轮里可用于训练的就少一点；在具身修复中，为证据付款可能让后续任务根本无法开始。一份付费快照已经把被放弃的机会计入其中。',
-    '#evidence .finding:nth-child(3) h3': '继承取决于对象、用途与恢复成本。',
-    '#evidence .finding:nth-child(3) p': '在 MemEvolve 中，继承的对象是一套处理经验的程序，其内部存储从空开始；在 Full SIM 中，结构化记录随 harness 一起到来，并在目标搜索中持续变化；在 MedRSI 中，注册让一个工具可以被后续工具调用。',
-    '#evidence .finding:nth-child(4) h3': '共享输入上的行为，不是部署回报。',
-    '#evidence .finding:nth-child(4) p': '在共享输入上观察到的动作，是关于行为的证据；而部署后的动作会改变接下来出现哪些输入。同一条边界同样适用于排序、对诊断的响应，以及决定谁能检索被继承的技能。',
-    '#sens .kicker': '<span class="n">§4.5</span><span class="rule"></span><span>单一家族敏感性</span>',
-    '#sens h3': '如果移除<em>一个家族？</em>',
-    '#sens .sub': '来自三个研究家族的六个结果对照，直接支撑了五个综合问题中的四个。选择一个家族，看看哪些比较会依赖它。',
-    '#sens .sens-btns': '<button class="sens-btn" type="button" data-fam="all" aria-pressed="true">包含全部家族</button><button class="sens-btn" type="button" data-fam="coevo" aria-pressed="false">移除 CoEvo-RSI</button><button class="sens-btn" type="button" data-fam="embrsi" aria-pressed="false">移除 EmbRSI</button><button class="sens-btn" type="button" data-fam="sim" aria-pressed="false">移除 SIM</button><button class="sens-btn" type="button" data-fam="cheng" aria-pressed="false">移除 Cheng et al.</button>',
-    // Designs
-    '#designs .sec-head .kicker': '<span class="n">05</span><span class="rule"></span><span>设计缺失的比较</span>',
-    '#designs h2.display': '下一个实验<em class="t-amber">必须长什么样</em>',
-    '#designs .sec-head .lede': '每个设计都从两个可行方案首次分岔之处开始，向两条臂都收取所消耗机会的成本，并在 gate 处读取估计量——而不是在方便的下游分数上。',
-    '#designs .design:nth-child(1) .did': '设计 D1',
-    '#designs .design:nth-child(1) h3': '在获授权的 gate 处调度',
-    '#designs .design:nth-child(1) .dright p': '登记第一个平局：此时既存在可展开的父节点，也存在仍有剩余任务的智能体。复制存档、控制器状态、缓存与剩余配额；一支强制一次展开，另一支强制一次评估，目标规则保持一致；恢复同一控制器，允许后代分化，并在同一截止期限为两支打分。',
-    '#designs .design:nth-child(1) .dmeta': '<span>HGM 首个平局</span><span>需要调度前的覆盖权限</span><span>估计量：一次覆盖的效应</span>',
-    '#designs .design:nth-child(2) .did': '设计 D2',
-    '#designs .design:nth-child(2) h3': '信息购买',
-    '#designs .design:nth-child(2) .dright p': '把直接行动与“遮蔽的付费路线”“可见的付费路线”三者相比；在“一次可行响应的成本”附近调整配额；按净回报选择购买策略。追踪被挤占的行动与还能响应的读者——如果观察更准确、后续选择却全不变，那并不是信息收益。',
-    '#designs .design:nth-child(2) .dmeta': '<span>EmbRSI 付费分叉</span><span>计入被挤占的步数</span><span>估计量：购买证据的净回报</span>',
-    '#designs .design:nth-child(3) .did': '设计 D3',
-    '#designs .design:nth-child(3) h3': '初始化与恢复',
-    '#designs .design:nth-child(3) .dright p': '在同一批外生任务序列上，把“有来源记录”与“空存储”配对，检索与写入规则完全一致。匹配加载后时间可检验初始化；从加载前开始计时，才能捕捉恢复成本与失败。没有失败加载记录时，把结论限定在成功迁移，并记录哪些条目被挤出。',
-    '#designs .design:nth-child(3) .dmeta': '<span>Full SIM 配对</span><span>从加载前开始</span><span>估计量：期望净回报</span>',
-    '#designs .design:nth-child(4) .did': '设计 D4',
-    '#designs .design:nth-child(4) h3': '在同一次存档上，比较可负担的行动',
-    '#designs .design:nth-child(4) .dright p': '比较继续、带预设响应的付费探针，以及切换；或者比较“立即启用”与“经过一轮现有方向后再启用”，并预先声明回退方案。保留被放弃的启用机会，用独立合格历史估计跨存档的效应。',
-    '#designs .design:nth-child(4) .dmeta': '<span>同一存档</span><span>声明回退方案</span><span>独立合格历史</span>',
-    '#designs .figure-plate .cap': '<div class="fno">图 7 — 图版</div><p>在同一次存档上比较可负担的行动（A），或比较“立即启用”与“经过一轮后启用”（B）；保留被放弃的启用机会，用独立合格历史估计跨存档效应。</p><p class="note">比较的诚实程度，取决于它拒绝忘记哪些机会。</p>',
-    // Open
-    '#open .sec-head .kicker': '<span class="n">06</span><span class="rule"></span><span>局限与研究优先级</span>',
-    '#open h2.display': '证据<em class="t-clay">仍悬而未决</em>之处',
-    '#open .sec-head .lede': '审计之后仍然存在的三个缺口——按论文自己的表述列出。没有一个是脚注；每一个都改变“下一个实验该买什么”。',
-    '#open .open-item:nth-child(1) p': '在共同的加载前截止期限下，包含失败加载的净恢复，在所回顾的证据中<em>仍未解决</em>。',
-    '#open .open-item:nth-child(1) .tag': '未决 · §6.1',
-    '#open .open-item:nth-child(2) p': '对 Full SIM 而言，“仅靠来源记录初始化”是否被识别：在报告的程序里，导入记录与后续写入是<em>合在一起</em>的。',
-    '#open .open-item:nth-child(2) .tag': '未识别 · §5.3',
-    '#open .open-item:nth-child(3) p': '还没有独立读者返回过来源解读或应用；这份指南对判断的<em>影响仍未可知</em>。',
-    '#open .open-item:nth-child(3) .tag': '尚未完成 · §6.1',
-    '#open .priorities div:nth-child(1) span': '优先级 01',
-    '#open .priorities div:nth-child(1) p': '定位“再一次测量胜过生成”的点——在两种支出都可用的第一个机会处。',
-    '#open .priorities div:nth-child(2) span': '优先级 02',
-    '#open .priorities div:nth-child(2) p': '把“失去的机会”与“获得的响应”分开——把直接行动与遮蔽、可见的付费路线相比。',
-    '#open .priorities div:nth-child(3) span': '优先级 03',
-    '#open .priorities div:nth-child(3) p': '在干扰下为恢复定价——从加载前开始，保留失败，记录哪些条目被挤出。',
-    '#open .bigquote blockquote': '在替代方案<span class="hl">首次分岔</span>的地方干预，并追随这一分岔所能改变的后续选择。',
-    '#open .bigquote cite': '§6.3 — 结论',
-    // Catalog
-    '#catalog .sec-head .kicker': '<span class="n">07</span><span class="rule"></span><span>清单</span>',
-    '#catalog h2.display': '十九份报告，<em class="t-teal">一张矩阵</em>',
-    '#catalog .sec-head .lede': '权限矩阵中的每一份报告及其编码列。点击报告，在矩阵中定位它；箭头打开一手来源。',
-    '#catalog .plates-head h3': '图版',
-    '#catalog .plates-head span': '论文中的七张插画 · 点击放大',
-    '#catalog .plate-btn:nth-child(1) .pc': '<b>图 01</b><span>改进检查点上的三种承诺——按支出买到的机会来分类。</span>',
-    '#catalog .plate-btn:nth-child(2) .pc': '<b>图 02</b><span>从一次编辑到后续决策的两条路径</span>',
-    '#catalog .plate-btn:nth-child(3) .pc': '<b>图 03</b><span>HGM：调度先于目标选择</span>',
-    '#catalog .plate-btn:nth-child(4) .pc': '<b>图 04</b><span>EmbRSI：购买前或付费快照处</span>',
-    '#catalog .plate-btn:nth-child(5) .pc': '<b>图 05</b><span>Full SIM：初始化 vs 恢复成本</span>',
-    '#catalog .plate-btn:nth-child(6) .pc': '<b>图 06</b><span>证据、编码与综合的单位</span>',
-    '#catalog .plate-btn:nth-child(7) .pc': '<b>图 07</b><span>在同一次存档上比较可负担的行动</span>',
-    // Cite
-    '#cite .cite-grid > div:nth-child(1) .kicker': '<span class="n">08</span><span class="rule"></span><span>引用</span>',
-    '#cite h2': '引用<em class="t-amber">本工作</em>',
-    '#cite .cite-note': '接收后，引用将更新作者姓名与发表信息。CITATION.cff 随配套仓库提供。',
-    '#cite .cite-grid > div:nth-child(2) .kicker': '<span class="n">+</span><span class="rule"></span><span>制作说明</span>',
-    '#cite .colophon': '<div><dt>字体</dt><dd>Instrument Serif · Inter · JetBrains Mono（中文回退：宋体 / 苹方）</dd></div><div><dt>构建</dt><dd>手写 HTML、CSS 与 JavaScript —— 无框架、无统计脚本。</dd></div><div><dt>生成</dt><dd>每一个数字与见证句都来自论文稿，经由 <code>paper_brief.py</code>、<code>extract_matrix.py</code> 与 <code>bind_site_data.py</code> 生成。</dd></div><div><dt>插画</dt><dd>七张图版为论文插画集；主视觉为 AI 辅助底图 + 手工排版。</dd></div><div><dt>数据</dt><dd><a href="data/authority-matrix.json">authority-matrix.json</a> · 122 个编码单元格，带见证段落、定位与来源链接。</dd></div><div><dt>许可</dt><dd>代码 MIT · 文本与图 CC BY 4.0（发表后或按出版方条款）。</dd></div><div><dt>状态</dt><dd>匿名稿件审稿中 · 来源核查为编辑性质；独立阅读评估尚未完成。</dd></div>',
-    '#cite .site-foot': '<span>© 2026 Anonymous Author(s) · 递归自我改进中的干预决策</span><span><a href="#top">回到顶部 ↑</a></span>',
-    '#cite .codeblock .cp': '复制',
-    // Drawer / static
-    '#drawer .dlabel': '见证段落',
-    '#drawer .dmeta div:nth-child(1) dt': '定位',
-    '#drawer .dmeta div:nth-child(2) dt': '机制',
-    '#drawer .dmeta div:nth-child(3) dt': '编码',
-    '#drawer .dfoot': '见证句来自证据图谱（附录 B）。深链与 PDF 超链接一一对应：#cell-&lt;key&gt;-&lt;col&gt;-&lt;CODE&gt;。'
-  };
-  const ZH_MULTI = [
-    ['.nav a[data-nav]', ['决策', '实例', '矩阵', '证据', '设计', '未决', '清单']],
-    ['.mnav a[data-nav]', ['决策', '实例', '矩阵', '证据', '设计', '未决', '清单']],
-    ['.hstat > span', ['深度审计的报告', '结果对照', '研究家族', '编码单元格 · 19 × 7 矩阵']],
-    ['.st > span', ['深度审计的报告', '综合的结果对照', '研究家族', '19 × 7 矩阵中的编码单元格']],
-    ['.fchip[data-code=""]', ['全部']]
-  ];
-  const EN_HTML = new Map();
-  function applyStaticLang() {
-    const zh = LANG.cur === 'zh';
-    Object.keys(ZH).forEach((sel) => {
-      $$(sel).forEach((el) => {
-        if (!EN_HTML.has(el)) EN_HTML.set(el, el.innerHTML);
-        el.innerHTML = zh ? ZH[sel] : EN_HTML.get(el);
-      });
-    });
-    ZH_MULTI.forEach((pair) => {
-      $$(pair[0]).forEach((el, i) => {
-        if (!EN_HTML.has(el)) EN_HTML.set(el, el.innerHTML);
-        el.innerHTML = zh && pair[1][i] !== undefined ? pair[1][i] : EN_HTML.get(el);
-      });
-    });
-  }
+  const t = () => S.en;
 
   /* ------------------------------------------------------------------ */
   /* Header, progress, active nav                                       */
@@ -1575,7 +1298,7 @@ table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
         return '<td>' + entries.map((e) => {
           const id = 'cell-' + r.key + '-' + col + '-' + e.code;
           cellIndex[id] = { report: r, col: col, entry: e };
-          const label = (e.label || CODE_MEANING[LANG.cur][e.code] || 'witness').replace(/\s+/g, ' ').trim();
+          const label = (e.label || CODE_MEANING[e.code] || 'witness').replace(/\s+/g, ' ').trim();
           return '<button class="chip" type="button" data-code="' + esc(e.code) + '" data-cell="' + esc(id) + '" title="' + esc(r.name + ' · ' + cur.colName(col) + ' · ' + e.code) + '" aria-label="' + esc(cur.codeAria(r.name, col, e.code, label)) + '">' + esc(e.code) + '</button>';
         }).join('') + '</td>';
       }).join('');
@@ -1918,49 +1641,22 @@ table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
   });
 
   /* ------------------------------------------------------------------ */
-  /* Language switching                                                 */
+  /* UI strings (single language: English)                               */
   /* ------------------------------------------------------------------ */
-  const langBtns = $$('[data-lang-btn]');
-  function syncLangUi() {
-    langBtns.forEach((b) => {
-      const on = b.dataset.langBtn === LANG.cur;
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
+  function syncUi() {
     const cur = t();
-    const md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute('content', cur.desc);
     const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', LANG.cur === 'zh' ? '一个自改进系统应该继续生成、花钱买证据，还是改变方向？对 19 份报告与 33 个结果对照的批判性审计。' : 'When should a self-improving system generate, investigate, or redirect? A critical audit of 19 reports and 33 outcome contrasts.');
-    document.title = cur.title;
-    document.documentElement.setAttribute('lang', cur.lang);
+    if (ogDesc) ogDesc.setAttribute('content', cur.ogDesc);
     if (mxSearch) mxSearch.placeholder = cur.searchPh;
     lbClose.setAttribute('aria-label', cur.closeLb);
     lbPrev.setAttribute('aria-label', cur.prevLb);
     lbNext.setAttribute('aria-label', cur.nextLb);
   }
-  function setLang(lang, persist) {
-    LANG.cur = (lang === 'zh') ? 'zh' : 'en';
-    applyStaticLang();
-    syncLangUi();
-    renderMatrix();
-    applyMatrixFilter();
-    renderCatalog();
-    renderSens();
-    if (drawerOpen && drawerCellId) fillDrawer(drawerCellId);
-    if (lbOpen) paintLightbox();
-    if (persist) {
-      try { localStorage.setItem('rsi-lang', LANG.cur); } catch (e) {}
-    }
-  }
-  langBtns.forEach((b) => {
-    b.addEventListener('click', () => { if (b.dataset.langBtn !== LANG.cur) setLang(b.dataset.langBtn, true); });
-  });
 
   /* ------------------------------------------------------------------ */
   /* Boot                                                               */
   /* ------------------------------------------------------------------ */
-  applyStaticLang();
-  syncLangUi();
+  syncUi();
   renderMatrix();
   applyMatrixFilter();
   renderCatalog();

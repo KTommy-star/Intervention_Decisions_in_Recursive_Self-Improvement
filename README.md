@@ -9,8 +9,6 @@
   **When should a self-improving system generate, investigate, or redirect?**
   *A critical survey of evidence and evaluation designs.*
 
-  **English** · [简体中文](README.zh-CN.md)
-
   <a href="assets/readme/masthead.svg" title="Open full size" target="_blank" rel="noopener">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/masthead-dark.svg">
@@ -57,7 +55,7 @@
 
 | Resource | What it is | Open |
 | --- | --- | --- |
-| **Live site** | Interactive companion site (EN / 中文): three decisions → worked-example stage → 19 × 7 authority matrix explorer → evidence → designs → open questions → catalog & plates | [Launch ↗](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/) |
+| **Live site** | Interactive companion site: three decisions → worked-example stage → 19 × 7 authority matrix explorer → evidence → designs → open questions → catalog & plates | [Launch ↗](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/) |
 | **Authority matrix** | The evidence matrix as data: 122 coded cells, each with witness sentence, locator, source URL and mechanism id | [JSON ↗](site/data/authority-matrix.json) |
 | **Paper brief** | Story atoms extracted from the manuscript: abstract, contributions, outline, figure captions, numeric macros, matrix statistics | [Read ↗](docs/paper-brief.md) |
 | **Constraints & fact ledger** | Review status, anonymity rules, claim ceiling, asset licences | [Read ↗](docs/constraints.md) |
@@ -70,8 +68,9 @@
 <a id="news"></a>
 ### News
 
+- **2026-12-17** — **v0.5 — identity & type**: new “loop, opened” mark with an outlined Instrument Serif lockup; one type system across the README boards, teaser and site (Instrument Serif · Inter · JetBrains Mono); site and docs are English-only.
 - **2026-12-16** — **v0.4 — live site**: deployed to GitHub Pages at [the companion site](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/) — a clean directory URL, no `index.html`.
-- **2026-12-16** — **v0.3 — figure-native theme**: site and README share the manuscript's paper field, cream cards, ink outlines and three-colour washes; bilingual EN / 中文; clickable images and larger matrix type.
+- **2026-12-16** — **v0.3 — figure-native theme**: site and README share the manuscript's paper field, cream cards, ink outlines and three-colour washes; clickable images and larger matrix type.
 - **2026-12-16** — **v0.1 — anonymous release**: repository, machine-readable authority matrix (19 × 7; 122 cells), seven illustrated plates, and teaser.
 
 <a id="01--three-ways-to-spend-the-next-opportunity"></a>
