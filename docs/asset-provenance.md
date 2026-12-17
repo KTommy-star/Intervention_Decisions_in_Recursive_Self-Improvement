@@ -4,7 +4,7 @@
 
 | File | Type | Source / tool | Prompt / original | Licence | Used in | Checked |
 | --- | --- | --- | --- | --- | --- | --- |
-| `assets/logo/logo.svg` · `logo-dark.svg` · `favicon.svg` | vector mark + wordmark (v2, 2026-12-17: checkpoint ring + three-branch glyph + Georgia serif wordmark) | hand-built SVG (this repo) | — | original (CC BY 4.0) | README `<picture>`, site header + favicon, masthead boards | ☑ |
+| `assets/logo/logo.svg` · `logo-dark.svg` · `favicon.svg` · `mark.svg` | vector mark + wordmark (v3, 2026-12-17: cream paper tile with ink border, ink checkpoint dot and three muted sea-green / amber / clay commitment arms; Georgia serif wordmark with mono eyebrow; dark variant keeps the paper tile and switches text to cream) | hand-built SVG (this repo) | — | original (CC BY 4.0) | README `<picture>`, site header + favicon, masthead boards | ☑ |
 | `assets/teaser/teaser-base.jpg` (2688×1512) | illustration base (no text) | AI image generation, style references = manuscript figures 01 & 04 | `docs/teaser-prompt.md` | original (CC BY 4.0) | teaser overlay | ☑ |
 | `assets/teaser/teaser-2x.png` (2560×1440) · `teaser.png` (1280×720) · `teaser-web.webp` (1600×900) | hero teaser | base illustration + manual typography overlay (HTML/CSS, headless render) | overlay copy in `docs/teaser-prompt.md` | original (CC BY 4.0) | README, site hero | ☑ |
 | `assets/teaser/social-preview-1280x640.png` | social card | base illustration + typography overlay | `docs/teaser-prompt.md` | original | GitHub Social preview, `og:image` | ☑ |
