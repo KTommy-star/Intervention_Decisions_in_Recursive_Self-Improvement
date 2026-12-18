@@ -155,7 +155,7 @@
 
     <!-- Continue -->
     <div class="stage-panel reveal" id="panel-continue" role="tabpanel" aria-labelledby="tab-continue" data-panel="continue" style="--lane:var(--teal-b)">
-      <div>
+      <div class="stage-left">
         <a class="stage-fig" aria-label="Open Figure 3 at full size" data-fig="2" href="assets/figures/fig03-hgm-dispatch.webp" target="_blank" rel="noopener">
           <img src="assets/figures/fig03-hgm-dispatch.webp" alt="Figure 3: HGM separates dispatch from target selection. The proposed first-tie experiment overrides the gate once to compare expansion against evaluation at a common deadline." loading="lazy" width="1600" height="819">
         </a>
@@ -165,11 +165,13 @@
         <div class="meta"><span class="pill solid cont">Continue</span><span class="who">Huxley Gödel Machine · §5.1 · rsi064</span></div>
         <h3>Authorization precedes <em>parent selection</em></h3>
         <p>In Darwin Gödel Machine (DGM), stochastic archive sampling outperforms greedy best-parent expansion (50.0% vs. 39.7% on SWE-bench; 38.0% vs. 30.0% on the Polyglot subset). Yet parent-sampler ablations presuppose that an expansion is already funded. In HGM, an outer progressive-widening gate decides between expanding a clade and evaluating an existing node before any sampler acts.</p>
-        <dl class="record">
-          <div><dt>Native dispatch gate</dt><dd>Expand iff <span style="font-family:var(--mono);font-size:15px">N<sub>t</sub><sup>α</sup> ≥ |T<sub>t</sub>|</span> and an eligible parent exists; else evaluate</dd></div>
-          <div><dt>First-tie fork (D1)</dt><dd>Override gate once at first eligible tie: force 1 expansion vs. 1 evaluation</dd></div>
-          <div><dt>Evaluation protocol</dt><dd>Preserve target samplers, resume identical controller, score at common deadline</dd></div>
-        </dl>
+      </div>
+      <dl class="record">
+        <div><dt>Native dispatch gate</dt><dd>Expand iff <span style="font-family:var(--mono);font-size:15px">N<sub>t</sub><sup>α</sup> ≥ |T<sub>t</sub>|</span> and an eligible parent exists; else evaluate</dd></div>
+        <div><dt>First-tie fork (D1)</dt><dd>Override gate once at first eligible tie: force 1 expansion vs. 1 evaluation</dd></div>
+        <div><dt>Evaluation protocol</dt><dd>Preserve target samplers, resume identical controller, score at common deadline</dd></div>
+      </dl>
+      <div class="stage-foot">
         <p class="divergence"><b>Point of First Divergence</b>With evaluation count N<sub>t</sub>, tree size |T<sub>t</sub>|, and α fixed, altering prior clade successes shifts which parent is drawn without changing the dispatch decision. Identifying whether to expand or measure requires override authority at the gate.</p>
         <div class="stage-links">
           <a class="btn" data-fig="2" href="assets/figures/fig03-hgm-dispatch.webp" target="_blank" rel="noopener">Inspect Figure 3 ↗</a>
@@ -180,7 +182,7 @@
 
     <!-- Investigate -->
     <div class="stage-panel" id="panel-investigate" role="tabpanel" aria-labelledby="tab-investigate" data-panel="investigate" style="--lane:var(--amber-b)" hidden>
-      <div>
+      <div class="stage-left">
         <a class="stage-fig" aria-label="Open Figure 4 at full size" data-fig="3" href="assets/figures/fig04-embrsi-enrollment.webp" target="_blank" rel="noopener">
           <img src="assets/figures/fig04-embrsi-enrollment.webp" alt="Figure 4: EmbRSI enrollment boundaries comparing deployment-start purchase routes (1,080 positions) against a post-payment disclosure fork (892 positions)." loading="lazy" width="1600" height="819">
         </a>
@@ -190,11 +192,13 @@
         <div class="meta"><span class="pill solid inv">Investigate</span><span class="who">EmbRSI-Bench · §5.2 · App. J.6 Table 27</span></div>
         <h3>Purchasing evidence vs. <em>disclosing it</em></h3>
         <p>In Precondition-and-Goal Repair across 60 streams (180 stream–checkpoint pairs), paying for diagnosis at budget <i>b</i> consumes 5,640 diagnostic steps and saves 142 elsewhere (net +5,498 pooled steps). Under a tight budget (0.75<i>b</i>), 4 of 20 mismatches occur because paying for diagnosis prevents scheduled repair work from starting at all.</p>
-        <dl class="record">
-          <div><dt>Deployment start (B1)</dt><dd>1,080 assigned positions · A: 383 passes (15,882 steps) vs. C: 382 (21,380 steps)</dd></div>
-          <div><dt>Net purchase (C − A)</dt><dd>−1.85 pp [−2.87, −1.02] at 0.75b · −0.09 pp [−0.28, 0.00] at b · 0.00 at 1.25b</dd></div>
-          <div><dt>Paid snapshot fork (B2)</dt><dd>892 reachable positions · Informed (34) vs. Masked (35): −0.11 pp [−0.34, 0.00]</dd></div>
-        </dl>
+      </div>
+      <dl class="record">
+        <div><dt>Deployment start (B1)</dt><dd>1,080 assigned positions · A: 383 passes (15,882 steps) vs. C: 382 (21,380 steps)</dd></div>
+        <div><dt>Net purchase (C − A)</dt><dd>−1.85 pp [−2.87, −1.02] at 0.75b · −0.09 pp [−0.28, 0.00] at b · 0.00 at 1.25b</dd></div>
+        <div><dt>Paid snapshot fork (B2)</dt><dd>892 reachable positions · Informed (34) vs. Masked (35): −0.11 pp [−0.34, 0.00]</dd></div>
+      </dl>
+      <div class="stage-foot">
         <p class="divergence"><b>Point of First Divergence</b>Enrolling before purchase (1,080 positions) prices displaced repairs and missed starts. Forking at a paid snapshot (892 positions) conditions on payment already spent. Because the denominators and histories differ, subtracting B2 from B1 cannot recover a pure price of diagnosis.</p>
         <div class="stage-links">
           <a class="btn" data-fig="3" href="assets/figures/fig04-embrsi-enrollment.webp" target="_blank" rel="noopener">Inspect Figure 4 ↗</a>
@@ -205,7 +209,7 @@
 
     <!-- Redirect -->
     <div class="stage-panel" id="panel-redirect" role="tabpanel" aria-labelledby="tab-redirect" data-panel="redirect" style="--lane:var(--clay-b)" hidden>
-      <div>
+      <div class="stage-left">
         <a class="stage-fig" aria-label="Open Figure 5 at full size" data-fig="4" href="assets/figures/fig05-sim-restoration.webp" target="_blank" rel="noopener">
           <img src="assets/figures/fig05-sim-restoration.webp" alt="Figure 5: Proposed Full SIM comparisons separating post-load initialization from pre-load costed restoration under identical target-store writing rules." loading="lazy" width="1600" height="819">
         </a>
@@ -215,11 +219,13 @@
         <div class="meta"><span class="pill solid red">Redirect</span><span class="who">Self-Improvement Memory · §5.3 · yu2026sim</span></div>
         <h3>Imported records, active writes, and <em>restoration cost</em></h3>
         <p>Across 10 independently evolved coding harnesses evaluated over 10 target optimization rounds, Full SIM imports structured source records and continues updating them during target search, whereas No SIM omits the structured store throughout (both retain ordinary run history). Full SIM outperforms No SIM by +2.36 held-out TB4 points, but two causal questions remain bundled.</p>
-        <dl class="record">
-          <div><dt>Published program gain</dt><dd>+2.36 held-out TB4 points (95% CI [1.05, 3.68] · 9/10 pairs favor Full SIM)</dd></div>
-          <div><dt>Bundled mechanisms</dt><dd>Initial imported source records + ongoing target-run structured writes</dd></div>
-          <div><dt>Unobserved in literature</dt><dd>Empty store with active target writes (Y<sub>R</sub>) &amp; pre-load failed transfers</dd></div>
-        </dl>
+      </div>
+      <dl class="record">
+        <div><dt>Published program gain</dt><dd>+2.36 held-out TB4 points (95% CI [1.05, 3.68] · 9/10 pairs favor Full SIM)</dd></div>
+        <div><dt>Bundled mechanisms</dt><dd>Initial imported source records + ongoing target-run structured writes</dd></div>
+        <div><dt>Unobserved in literature</dt><dd>Empty store with active target writes (Y<sub>R</sub>) &amp; pre-load failed transfers</dd></div>
+      </dl>
+      <div class="stage-foot">
         <p class="divergence"><b>Point of First Divergence</b>Because No SIM disables target-run structured writes, it cannot separate the value of imported source records from the value of maintaining a structured store during target search. Pricing net recovery requires starting both clocks before loading and retaining failed migrations.</p>
         <div class="stage-links">
           <a class="btn" data-fig="4" href="assets/figures/fig05-sim-restoration.webp" target="_blank" rel="noopener">Inspect Figure 5 ↗</a>
