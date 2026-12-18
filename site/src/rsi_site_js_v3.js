@@ -246,6 +246,7 @@
   function applyMatrixFilter() {
     const rows = mxRows();
     const cur = t();
+    const rawQuery = mxSearch ? mxSearch.value.trim() : '';
     let shown = 0, cells = 0, matched = 0;
     rows.forEach((row) => {
       const textOk = !mxState.query || row.dataset.name.indexOf(mxState.query) !== -1;
@@ -267,9 +268,18 @@
     const empty = $('#mx-empty');
     if (empty) empty.classList.toggle('hidden', shown > 0);
     if (mxStatus) {
-      if (mxState.code) mxStatus.innerHTML = cur.statusCode(matched, esc(mxState.code), shown, rows.length, mxState.query ? esc(mxState.query) : '');
-      else mxStatus.innerHTML = cur.statusAll(shown, rows.length, cells, mxState.query ? esc(mxState.query) : '');
+      if (mxState.code) mxStatus.innerHTML = cur.statusCode(matched, esc(mxState.code), shown, rows.length, rawQuery ? esc(rawQuery) : '');
+      else mxStatus.innerHTML = cur.statusAll(shown, rows.length, cells, rawQuery ? esc(rawQuery) : '');
     }
+    if (mxReset) mxReset.hidden = !(mxState.code || mxState.query);
+    if (mxClear) mxClear.hidden = !mxState.query;
+  }
+  function resetMatrix() {
+    mxState.code = '';
+    mxState.query = '';
+    if (mxSearch) mxSearch.value = '';
+    $$('.fchip').forEach((c) => c.setAttribute('aria-pressed', (c.dataset.code || '') === '' ? 'true' : 'false'));
+    applyMatrixFilter();
   }
   $$('.fchip').forEach((chip) => {
     chip.addEventListener('click', () => {
@@ -280,20 +290,27 @@
     });
   });
   const mxSearch = $('#mx-search');
+  const mxClear = $('#mx-search-clear');
+  const mxReset = $('#mx-reset');
   if (mxSearch) {
     mxSearch.addEventListener('input', () => {
       mxState.query = mxSearch.value.trim().toLowerCase();
       applyMatrixFilter();
     });
   }
+  if (mxClear) {
+    mxClear.addEventListener('click', () => {
+      mxState.query = '';
+      if (mxSearch) { mxSearch.value = ''; mxSearch.focus(); }
+      applyMatrixFilter();
+    });
+  }
+  if (mxReset) mxReset.addEventListener('click', resetMatrix);
   if (tbody) {
     tbody.addEventListener('click', (e) => {
       const clearBtn = e.target.closest('#mxClear');
       if (clearBtn) {
-        mxState.code = ''; mxState.query = '';
-        if (mxSearch) mxSearch.value = '';
-        $$('.fchip').forEach((c) => c.setAttribute('aria-pressed', (c.dataset.code || '') === '' ? 'true' : 'false'));
-        applyMatrixFilter();
+        resetMatrix();
         if (mxSearch) mxSearch.focus();
         return;
       }

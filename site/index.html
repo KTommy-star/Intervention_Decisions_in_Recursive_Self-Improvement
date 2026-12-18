@@ -623,6 +623,26 @@ table.mx th[scope=row],table.mx thead th:first-child{border-right:1.4px solid va
 /* v0.9.2f — on narrow screens the COPY pill sat on top of the first BibTeX line */
 @media (max-width:640px){.codeblock{padding-top:48px}}
 
+/* ============ v0.9.3: the matrix could not be un-filtered ============ */
+/* "Locate in matrix" leaves the table filtered to one row; "All" only cleared
+   the code filter, and the only Clear control lived in the empty state. */
+.mx-search input{padding-right:30px}
+.mx-search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.mx-clear{position:absolute;right:0;top:50%;transform:translateY(-50%);width:22px;height:22px;padding:0;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--white);color:var(--muted);font:700 14px/1 var(--sans);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:color .2s,border-color .2s}
+.mx-clear:hover{color:var(--ink);border-color:var(--ink)}
+.mx-clear[hidden]{display:none}
+.mx-reset{flex:none;border:1.6px solid var(--ink);background:var(--white);color:var(--ink);border-radius:999px;padding:7px 13px;font:700 11.5px/1 var(--mono);letter-spacing:.03em;cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.mx-reset:hover{background:var(--ink);color:var(--cream);transform:translateY(-1px)}
+.mx-reset[hidden]{display:none}
+
+/* ============ v0.9.3b: evidence strip alignment ============ */
+/* "122 / 133" wrapped onto two lines, which pushed its label below the other
+   three. The denominator is now subordinate and the whole figure sits on one line. */
+.st b i{font-size:.5em;letter-spacing:-.01em;white-space:nowrap}
+/* the code legend wrapped 6 + 2; a 4 x 2 grid reads as a table */
+.codebar-key{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 18px}
+@media (max-width:820px){.codebar-key{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -878,6 +898,7 @@ table.mx th[scope=row],table.mx thead th:first-child{border-right:1.4px solid va
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
       <label class="sr-only" for="mx-search">Search reports</label>
       <input id="mx-search" type="search" placeholder="Search reports…" autocomplete="off" spellcheck="false">
+      <button class="mx-clear" id="mx-search-clear" type="button" aria-label="Clear the search" hidden>×</button>
     </div>
     <div class="mx-codes" role="group" aria-label="Filter by authority code">
       <span class="lab">Highlight</span>
@@ -891,6 +912,7 @@ table.mx th[scope=row],table.mx thead th:first-child{border-right:1.4px solid va
       <button class="fchip" type="button" data-code="V" aria-pressed="false"><i class="c"></i>V<small>4</small></button>
       <button class="fchip" type="button" data-code="X" aria-pressed="false"><i class="c"></i>X<small>3</small></button>
     </div>
+    <button class="mx-reset" id="mx-reset" type="button" hidden>Reset filters</button>
     <div class="mx-status" id="mx-status" aria-live="polite"><b>19</b> reports · <b>122</b> cells</div>
   </div>
   <div class="wrap">
@@ -1414,6 +1436,7 @@ table.mx th[scope=row],table.mx thead th:first-child{border-right:1.4px solid va
   function applyMatrixFilter() {
     const rows = mxRows();
     const cur = t();
+    const rawQuery = mxSearch ? mxSearch.value.trim() : '';
     let shown = 0, cells = 0, matched = 0;
     rows.forEach((row) => {
       const textOk = !mxState.query || row.dataset.name.indexOf(mxState.query) !== -1;
@@ -1435,9 +1458,18 @@ table.mx th[scope=row],table.mx thead th:first-child{border-right:1.4px solid va
     const empty = $('#mx-empty');
     if (empty) empty.classList.toggle('hidden', shown > 0);
     if (mxStatus) {
-      if (mxState.code) mxStatus.innerHTML = cur.statusCode(matched, esc(mxState.code), shown, rows.length, mxState.query ? esc(mxState.query) : '');
-      else mxStatus.innerHTML = cur.statusAll(shown, rows.length, cells, mxState.query ? esc(mxState.query) : '');
+      if (mxState.code) mxStatus.innerHTML = cur.statusCode(matched, esc(mxState.code), shown, rows.length, rawQuery ? esc(rawQuery) : '');
+      else mxStatus.innerHTML = cur.statusAll(shown, rows.length, cells, rawQuery ? esc(rawQuery) : '');
     }
+    if (mxReset) mxReset.hidden = !(mxState.code || mxState.query);
+    if (mxClear) mxClear.hidden = !mxState.query;
+  }
+  function resetMatrix() {
+    mxState.code = '';
+    mxState.query = '';
+    if (mxSearch) mxSearch.value = '';
+    $$('.fchip').forEach((c) => c.setAttribute('aria-pressed', (c.dataset.code || '') === '' ? 'true' : 'false'));
+    applyMatrixFilter();
   }
   $$('.fchip').forEach((chip) => {
     chip.addEventListener('click', () => {
@@ -1448,20 +1480,27 @@ table.mx th[scope=row],table.mx thead th:first-child{border-right:1.4px solid va
     });
   });
   const mxSearch = $('#mx-search');
+  const mxClear = $('#mx-search-clear');
+  const mxReset = $('#mx-reset');
   if (mxSearch) {
     mxSearch.addEventListener('input', () => {
       mxState.query = mxSearch.value.trim().toLowerCase();
       applyMatrixFilter();
     });
   }
+  if (mxClear) {
+    mxClear.addEventListener('click', () => {
+      mxState.query = '';
+      if (mxSearch) { mxSearch.value = ''; mxSearch.focus(); }
+      applyMatrixFilter();
+    });
+  }
+  if (mxReset) mxReset.addEventListener('click', resetMatrix);
   if (tbody) {
     tbody.addEventListener('click', (e) => {
       const clearBtn = e.target.closest('#mxClear');
       if (clearBtn) {
-        mxState.code = ''; mxState.query = '';
-        if (mxSearch) mxSearch.value = '';
-        $$('.fchip').forEach((c) => c.setAttribute('aria-pressed', (c.dataset.code || '') === '' ? 'true' : 'false'));
-        applyMatrixFilter();
+        resetMatrix();
         if (mxSearch) mxSearch.focus();
         return;
       }

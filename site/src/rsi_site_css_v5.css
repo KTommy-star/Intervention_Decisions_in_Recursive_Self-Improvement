@@ -576,3 +576,23 @@ table.mx th[scope=row],table.mx thead th:first-child{border-right:1.4px solid va
 
 /* v0.9.2f — on narrow screens the COPY pill sat on top of the first BibTeX line */
 @media (max-width:640px){.codeblock{padding-top:48px}}
+
+/* ============ v0.9.3: the matrix could not be un-filtered ============ */
+/* "Locate in matrix" leaves the table filtered to one row; "All" only cleared
+   the code filter, and the only Clear control lived in the empty state. */
+.mx-search input{padding-right:30px}
+.mx-search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.mx-clear{position:absolute;right:0;top:50%;transform:translateY(-50%);width:22px;height:22px;padding:0;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--white);color:var(--muted);font:700 14px/1 var(--sans);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:color .2s,border-color .2s}
+.mx-clear:hover{color:var(--ink);border-color:var(--ink)}
+.mx-clear[hidden]{display:none}
+.mx-reset{flex:none;border:1.6px solid var(--ink);background:var(--white);color:var(--ink);border-radius:999px;padding:7px 13px;font:700 11.5px/1 var(--mono);letter-spacing:.03em;cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.mx-reset:hover{background:var(--ink);color:var(--cream);transform:translateY(-1px)}
+.mx-reset[hidden]{display:none}
+
+/* ============ v0.9.3b: evidence strip alignment ============ */
+/* "122 / 133" wrapped onto two lines, which pushed its label below the other
+   three. The denominator is now subordinate and the whole figure sits on one line. */
+.st b i{font-size:.5em;letter-spacing:-.01em;white-space:nowrap}
+/* the code legend wrapped 6 + 2; a 4 x 2 grid reads as a table */
+.codebar-key{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 18px}
+@media (max-width:820px){.codebar-key{grid-template-columns:repeat(2,minmax(0,1fr))}}
