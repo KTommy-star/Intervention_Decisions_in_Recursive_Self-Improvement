@@ -42,8 +42,26 @@ def main() -> int:
     out = assemble()
 
     if args.check:
-        current = site_index.read_text(encoding="utf-8")
-        if current == out:
+        # run the full assembly (assemble -> bind data -> inline assets) on a sibling
+        # temp file so the comparison is byte-exact against the shipped site/index.html
+        tmp = site_index.with_name(".check_index.html")
+        tmp.write_text(out, encoding="utf-8")
+        try:
+            for cmd in (
+                [sys.executable, str(REPO / "scripts" / "bind_site_data.py"),
+                 "--template", str(tmp),
+                 "--data", str(REPO / "site" / "data" / "authority-matrix.json"),
+                 "--out", str(tmp)],
+                [sys.executable, str(REPO / "scripts" / "inline_site_assets.py"), str(tmp)],
+            ):
+                r = subprocess.run(cmd, capture_output=True, text=True)
+                if r.returncode != 0:
+                    print(r.stdout.strip(), r.stderr.strip())
+                    return 1
+            built = tmp.read_text(encoding="utf-8")
+        finally:
+            tmp.unlink(missing_ok=True)
+        if built == site_index.read_text(encoding="utf-8"):
             print("up to date")
             return 0
         print("out of date: run python3 site/src/build_site.py")

@@ -34,7 +34,7 @@ Values mirror `docs/paper-brief.md` (auto-extracted macros). Regenerate that fil
 | Unit extracted / absent | 26 / 7 | `\UnitExtracted`, `\UnitAbsent` | data dictionary |
 | Precision extracted / absent | 15 / 18 | `\PrecisionExtracted`, `\PrecisionAbsent` | data dictionary |
 | Cited works · background in scope | 123 · 83 | `\CitedCount`, `\BackgroundCount` | README evidence table |
-| Figures | 7 | `\rsiart` calls in `main.tex` | README, site, `assets/figures/` |
+| Figures | **17** in the manuscript (`\rsiart` calls, 2026-12-18); **10** plates shipped here (Fig. 1, 2, 10–17) | `main.tex` | README, site gallery, `assets/figures/` |
 | EmbRSI positions | 1,080 assigned; 892 paid-fork later positions; 60 streams × 3 checkpoints = 180 pairs | §5.2, Table `tab:emb` | site examples, README |
 | EmbRSI costs | diagnosis 5,640 steps; saves 142; net +5,498; avg 30.54 per pair | §5.2 | site examples |
 | EmbRSI contrasts | C − A: −1.85 [−2.87, −1.02] at 0.75b; −0.09 [−0.28, 0.00] at b; 0.00 [0.00, 0.00] at 1.25b; B2 −0.11 [−0.34, 0.00] | §5.2, Table `tab:emb` | site examples |
@@ -55,7 +55,7 @@ Values mirror `docs/paper-brief.md` (auto-extracted macros). Regenerate that fil
 | --- | --- | --- | --- |
 | Code / scripts | original (skill templates adapted) | MIT | `LICENSE` |
 | README / site text | original | CC BY 4.0 | `LICENSE` / README |
-| Figures 01–07 | manuscript illustration set | as paper (CC BY 4.0 unless venue differs) | `docs/asset-provenance.md` |
+| Figures 01–17 (10 shipped: 01, 02, 10–17) | manuscript vector figures | as paper (CC BY 4.0 unless venue differs) | `docs/asset-provenance.md` |
 | Teaser / social preview | AI base illustration + manual typography | original | `docs/teaser-prompt.md` |
 | Fonts (rendered into PNG/JPG) | macOS system fonts (Avenir Next / Helvetica Neue) — not redistributed as font files | n/a | — |
 | Site fonts | system font stack (`Inter`, system-ui, Noto Sans SC fallbacks) — no webfont files | n/a | — |

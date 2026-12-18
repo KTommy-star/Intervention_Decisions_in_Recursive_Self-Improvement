@@ -34,13 +34,16 @@
   /* Strings (dynamic UI)                                               */
   /* ------------------------------------------------------------------ */
   const FIG_EN = [
-    { label: 'Figure 1 · Operation-Level Decision Commitments', cap: 'Three commitments at an improvement checkpoint (Continue, Investigate, Redirect). Classify each expenditure by the immediate opportunity it purchases at the declared system level.' },
-    { label: 'Figure 2 · Recursive Dependence Routes', cap: 'Two routes from an edit to a later improvement operation: Promptbreeder passes on a mutated mutation-prompt; in Skill∞, a revised tie-retention rule is subsequently invoked.' },
-    { label: 'Figure 3 · HGM Dispatch vs. Target Selection', cap: 'HGM separates outer dispatch from parent/node target selection. The proposed first-tie experiment overrides the gate once to compare expansion against evaluation at a common deadline.' },
-    { label: 'Figure 4 · EmbRSI Pre-Purchase vs. Paid-Snapshot Enrollment', cap: 'EmbRSI comparisons start before diagnostic purchase (1,080 assigned positions) or at a paid snapshot (892 reachable positions), separating net purchase return from conditional disclosure.' },
-    { label: 'Figure 5 · Full SIM Initialization vs. Costed Restoration', cap: 'Proposed Full SIM comparisons: matching post-load processing time under identical target write rules isolates initialization; starting before loading captures migration overhead and failed loads.' },
-    { label: 'Figure 6 · Evidence Base & Screening Funnel', cap: 'Units of discovery (446 channel entries, 377 labels), screening (142 candidate families), intensive authority coding (19 reports, 122 cells), and outcome synthesis (33 contrasts across 25 families).' },
-    { label: 'Figure 7 · Counterfactual Checkpoint Contrast Design', cap: 'At one saved checkpoint, compare affordable actions (Panel A) or immediate vs. delayed activation of a frozen revision under a declared incumbent fallback (Panel B).' }
+    { label: 'Figure 1 · Operation-Level Decision Commitments', cap: 'Three commitments at an improvement checkpoint. Classify each expenditure by the opportunity it purchases at the declared level.' },
+    { label: 'Figure 2 · Recursive Dependence Routes', cap: 'Two routes from an edit to a later improvement decision: Promptbreeder passes on a mutation prompt; in Skill∞, a revised condition for keeping a tied candidate is subsequently invoked.' },
+    { label: 'Figure 10 · HGM Dispatch vs. Target Selection', cap: 'HGM separates dispatch from target selection. The proposed first-tie experiment varies one expenditure while preserving the target rules and the subsequent controller.' },
+    { label: 'Figure 11 · EmbRSI Deployment at Budget b', cap: 'Precondition-and-Goal Repair deployment at budget b: route C spends 5,498 more pooled steps than direct repair while losing one pass in 1,080 positions.' },
+    { label: 'Figure 12 · EmbRSI Deployment Start', cap: 'Routes A, B and C share one enrollment boundary before purchase, so C − A measures net purchase return across all 1,080 assigned positions at three budgets.' },
+    { label: 'Figure 13 · EmbRSI Paid Snapshot', cap: 'After payment the route is fixed and only proposer access varies, leaving 892 later positions in which displaced work can still occur.' },
+    { label: 'Figure 14 · Published Full SIM vs. No SIM', cap: 'Published comparison of whole procedures: nine of ten independently evolved harness pairs favour Full SIM, with a mean paired gain of 2.36 held-out TB4 points.' },
+    { label: 'Figure 15 · Full SIM Initialization vs. Costed Restoration', cap: 'Proposed Full SIM comparisons. Matched post-load time tests initialization; starting before loading captures recovery costs and failures.' },
+    { label: 'Figure 16 · Evidence Base & Screening Funnel', cap: 'Units of retrieval, screening, authority coding and outcome synthesis. The collections overlap and their counts are not additive.' },
+    { label: 'Figure 17 · Counterfactual Checkpoint Contrast Design', cap: 'At one save, compare affordable actions (A) or activation now versus after one round (B). Retain lost activation opportunities; estimate effects across saves using independent eligible histories.' }
   ];
   const TEASER_EN = { label: 'Overview Plate · Checkpoint Commitments', cap: 'At an improvement checkpoint, a recursively self-improving system allocates its next unit of budget to Continue, Investigate, or Redirect.' };
   const SENS_EN = {

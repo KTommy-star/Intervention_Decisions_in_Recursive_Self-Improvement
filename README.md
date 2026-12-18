@@ -190,8 +190,8 @@ To identify the causal return of an intervention decision rather than an artifac
 | **`D4`** | **Checkpoint Action & Activation Timing**<br>*(Immediate vs. Delayed Use)* | At a reproducible saved checkpoint $(s, h, b)$ after a revision clears eligibility, fork into immediate activation vs. running the incumbent for one step before installing the **same frozen revision**. | Reserve budget or retain branches where delayed installation no longer fits in the delayed-arm denominator under a declared incumbent fallback. Use fresh post-checkpoint seeds for $\delta(s,h,b)$ and independent runs for $\Delta(D)$. | Local action contrast (`E3`, Panel A) or first-use timing contrast (`E4`, Panel B) without survival conditioning. |
 
 <p align="center">
-  <a href="assets/figures/fig07-checkpoint-design.png" title="Open full-size PNG" target="_blank" rel="noopener">
-    <img src="assets/figures/fig07-checkpoint-design.webp" width="100%" alt="Figure 7: Checkpoint contrast design — Panel A compares affordable actions at one save; Panel B compares immediate vs. delayed activation of a frozen revision">
+  <a href="assets/figures/fig17-checkpoint-design.png" title="Open full-size PNG" target="_blank" rel="noopener">
+    <img src="assets/figures/fig17-checkpoint-design.webp" width="100%" alt="Figure 17: Checkpoint contrast design — Panel A compares affordable actions at one save; Panel B compares immediate vs. delayed activation of a frozen revision">
   </a>
 </p>
 
