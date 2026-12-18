@@ -405,6 +405,8 @@ table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
 .plates-head h3{font:400 clamp(28px,3vw,40px)/1 var(--serif);letter-spacing:-.01em;color:var(--ink)}
 .plates-head span{font:600 11.5px/1.4 var(--mono);letter-spacing:.02em;color:var(--muted)}
 .plates{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.plates .plate-fill{grid-column:span 2}
+@media (max-width:860px){.plates .plate-fill{display:none}}
 .plate-btn{grid-column:span 2;display:flex;flex-direction:column;gap:0;text-align:left;background:var(--white);border:1.8px solid var(--ink);border-radius:18px;padding:8px;cursor:zoom-in;box-shadow:3px 4px 0 rgba(23,36,68,.09);transition:transform .3s ease,box-shadow .3s ease}
 .plate-btn.wide{grid-column:span 6}
 .plate-btn:hover{transform:translateY(-3px);box-shadow:var(--sh-lift)}
