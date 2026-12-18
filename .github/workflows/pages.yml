@@ -30,6 +30,7 @@ jobs:
           set -euo pipefail
           rm -rf /tmp/ghp && mkdir -p /tmp/ghp
           cp -R site/. /tmp/ghp/
+          rm -rf /tmp/ghp/src          # build sources stay in the repo, not on the published site
           touch /tmp/ghp/.nojekyll
           cd /tmp/ghp
           git init -q -b gh-pages

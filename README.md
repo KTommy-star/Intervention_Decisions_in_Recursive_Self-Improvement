@@ -16,13 +16,9 @@
   </picture>
   </a>
 
-  [![Status](https://img.shields.io/badge/status-manuscript%20under%20review-yellow?style=flat-square)](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/)
-  [![Website](https://img.shields.io/badge/companion%20site-live-2F7A63?style=flat-square&logo=githubpages&logoColor=white)](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/)
-  [![Dataset](https://img.shields.io/badge/evidence%20atlas-122%20coded%20cells-172444?style=flat-square)](site/data/authority-matrix.json)
-  [![License](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-lightgrey?style=flat-square)](#10--license)
-  [![PRs](https://img.shields.io/badge/issues%20%26%20PRs-welcome-2F7A63?style=flat-square)](#09--contributing)
+  [![Status](https://img.shields.io/badge/status-manuscript%20under%20review-yellow?style=flat-square)](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/) [![Website](https://img.shields.io/badge/companion%20site-live-2F7A63?style=flat-square&logo=githubpages&logoColor=white)](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/) [![Dataset](https://img.shields.io/badge/evidence%20atlas-122%20coded%20cells-172444?style=flat-square)](site/data/authority-matrix.json) [![License](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-lightgrey?style=flat-square)](#10--license) [![PRs](https://img.shields.io/badge/issues%20%26%20PRs-welcome-2F7A63?style=flat-square)](#09--contributing)
 
-  [**Interactive Companion Site ↗**](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/) · [Abstract](#overview) · [Decision Framework](#01--three-ways-to-spend-the-next-opportunity) · [Identification Boundaries](#02--where-the-alternatives-first-diverge) · [Authority Matrix](#03--the-authority-matrix) · [Evidence Synthesis](#04--what-the-evidence-establishes) · [Counterfactual Designs](#05--designing-the-missing-comparison) · [Citation](#08--citation)
+  [**Interactive Companion Site ↗**](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/) · [Abstract](#overview) · [01 Taxonomy](#01--three-ways-to-spend-the-next-opportunity) · [02 Identification Boundaries](#02--where-the-alternatives-first-diverge) · [03 Authority Matrix](#03--the-authority-matrix) · [04 Evidence Synthesis](#04--what-the-evidence-establishes) · [05 Counterfactual Designs](#05--designing-the-missing-comparison) · [06 Open Problems](#06--what-remains-unresolved) · [07 Catalog](#07--catalog) · [08 Citation](#08--citation) · [09 Contributing](#09--contributing) · [10 License](#10--license)
 </div>
 
 <p align="center">
@@ -68,7 +64,7 @@
 | **Manuscript Brief & Macro Ledger** | Automated extraction of manuscript sections, figure captions, and exact LaTeX count macros | [`docs/paper-brief.md`](docs/paper-brief.md) |
 | **Constraints & Claim Ceiling** | Anonymity protocol, single-source-of-truth fact ledger, and permitted methodological claims | [`docs/constraints.md`](docs/constraints.md) |
 | **Data Dictionary & Provenance** | JSON schema specifications (`site/data/*`) and provenance records for all vector figures and boards | [`docs/data-dictionary.md`](docs/data-dictionary.md) · [`docs/asset-provenance.md`](docs/asset-provenance.md) |
-| **Verification & Build Pipeline** | Deterministic scripts for matrix extraction, data binding, asset inlining, and repository hygiene auditing | [`scripts/`](scripts) |
+| **Verification & Build Pipeline** | Deterministic scripts for matrix extraction, data binding, asset inlining, and repository hygiene auditing; editable site sources (head / CSS / markup / behaviour) with a one-command rebuild | [`scripts/`](scripts) · [`site/src/`](site/src) |
 
 <p align="center">
   <picture>
@@ -280,7 +276,7 @@ Author names and publication details will be updated upon completion of double-b
 
 - **Cell or Passage Corrections:** Open an issue citing the section, table, figure, or matrix cell identifier (e.g., `#cell-rsi010-buy-S`) alongside the exact primary-source locator.
 - **Additional Primary Comparisons:** Propose one primary study per issue or pull request with a canonical link (`arXiv`, `DOI`, `OpenReview`, or proceedings URL) and specify which decision estimand (`E1`–`E5` or `D1`–`D4`) it informs.
-- **Rebuilding the Matrix & Companion Site:** Run `scripts/extract_matrix.py`, `scripts/bind_site_data.py`, `scripts/inline_site_assets.py`, and verify with `python3 scripts/repo_audit.py . --anonymous`.
+- **Rebuilding the Matrix & Companion Site:** Run `scripts/extract_matrix.py`, then rebuild the single-file site with `python3 site/src/build_site.py` (it runs `scripts/bind_site_data.py` and `scripts/inline_site_assets.py`), and verify with `python3 scripts/repo_audit.py . --anonymous`.
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for full guidelines. While the manuscript is under double-blind review, please submit feedback via GitHub Issues.
 

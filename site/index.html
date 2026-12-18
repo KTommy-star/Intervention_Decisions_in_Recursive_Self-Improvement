@@ -118,7 +118,7 @@ h1,h2,h3,h4,p{margin:0}
 
 /* ============ shared ============ */
 .wrap{max-width:calc(var(--wrap) + 2*var(--gutter));margin:0 auto;padding:0 var(--gutter)}
-section{scroll-margin-top:56px}
+section{scroll-margin-top:96px}
 .band{padding:clamp(76px,9vw,136px) 0}
 .paper{background:var(--bg);color:var(--text)}
 .kicker{display:inline-flex;align-items:center;gap:10px;font:700 11.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink);background:var(--white);border:1.6px solid var(--ink);border-radius:999px;padding:8px 14px}
@@ -304,7 +304,7 @@ h1.hero-title .c-clay{color:var(--clay)}
 .fchip[data-code="V"] .c{background:var(--code-V)} .fchip[data-code="X"] .c{background:var(--code-X)}
 .mx-status{margin-left:auto;font:600 12px/1.4 var(--mono);letter-spacing:.01em;color:var(--muted)}
 .mx-status b{color:var(--ink)}
-.mx-table-shell{margin-top:22px;border:2px solid var(--ink);border-radius:20px;overflow:auto;background:var(--white);max-height:76vh;box-shadow:var(--sh)}
+.mx-table-shell{margin-top:22px;border:2px solid var(--ink);border-radius:20px;overflow:auto;background:var(--white);max-height:min(82vh,1180px);box-shadow:var(--sh)}
 table.mx{border-collapse:separate;border-spacing:0;width:100%;min-width:840px;font-size:14px}
 table.mx thead th{position:sticky;top:0;z-index:5;background:var(--white);text-align:left;padding:14px 12px 12px;border-bottom:1.6px solid var(--line-strong);font:700 12px/1.3 var(--mono);letter-spacing:.02em;color:var(--muted)}
 table.mx thead th .cnt{display:block;margin-top:6px;font-weight:500;letter-spacing:.02em;color:var(--muted-2);font-size:11.5px}
@@ -524,15 +524,54 @@ table.mx td{padding:10px 10px}
 .cc .mini{font-size:11px;padding:5px 7px}
 @media (max-width:960px){.stage-fig::after,.imgbtn::after{top:14px;right:14px;width:32px;height:32px;font-size:14px}}
 
-/* --- catalog item as div wrapper (valid nesting: button + source link) --- */
-.cat-item{cursor:default}
-.cat-item .cat-pick{flex:1;display:flex;gap:16px;align-items:flex-start;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;color:inherit;min-width:0;font:inherit}
-.cat-item .cmain{display:block;min-width:0}
-.cat-item .cn{display:block}
-/* --- flash row after locate --- */
-table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
-@keyframes flashRow{0%,38%{background:rgba(168,118,42,.22)}100%{background:transparent}}
-.mx-empty .link-quiet{border-bottom:1px solid var(--line-strong)}
+/* ============ v0.9.1: reading refinements ============ */
+/* 1 — figure plate: the caption column was ~30ch wide; give it a readable measure */
+.figure-plate{grid-template-columns:minmax(0,1.38fr) minmax(0,.62fr)}
+.figure-plate .cap p{max-width:36ch}
+@media (max-width:860px){.figure-plate .cap p{max-width:none}}
+
+/* 2 — matrix: a hairline rule separates the sticky report column from the coded cells */
+table.mx th[scope=row],table.mx thead th:first-child{border-right:1.4px solid var(--line-strong)}
+
+/* 3 — sensitivity card: question on the left, selector + verdict on the right */
+.sens{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(22px,3.2vw,52px);align-items:start}
+.sens .sens-l,.sens .sens-r{min-width:0;position:relative}
+.sens .sens-r{display:flex;flex-direction:column;gap:16px}
+.sens-btns{margin-top:0}
+.sens-out{margin-top:0;padding:20px 22px 18px;background:var(--white);border:1.8px solid var(--ink);border-radius:16px;box-shadow:3px 4px 0 rgba(23,36,68,.1);max-width:none;min-height:6.4em;font-size:clamp(18px,1.7vw,22.5px);line-height:1.45;border-top:1.8px solid var(--ink)}
+.sens-out small{margin-top:12px;padding-top:10px;border-top:1.4px dashed var(--line-strong)}
+@media (max-width:980px){
+  .sens{grid-template-columns:1fr}
+  .sens-btns{margin-top:20px}
+}
+
+/* 4 — small screens: tidy the wrapping kicker and the hero plate caption */
+@media (max-width:560px){
+  .kicker{text-align:center}
+  .plate figcaption{justify-content:flex-start}
+  .plate figcaption span:last-child{display:none}
+}
+
+/* 5 — print: drop the interface chrome, expand the atlas, keep cards whole */
+@media print{
+  .site-head,.mnav,#progress,.marquee,.hero-cta,.hero .wires,.hero .glow,.mx-tools,.sens-btns,
+  .drawer,.drawer-veil,.lightbox,.skip{display:none!important}
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .band{padding:22px 0}
+  .hero{min-height:0;padding-top:24px}
+  .mx-table-shell{max-height:none;overflow:visible;box-shadow:none}
+  .dec,.design,.finding,.open-item,.cat-item,.sens{break-inside:avoid}
+  body{font-size:11pt;background:#fff}
+  a{text-decoration:none;color:#000}
+}
+
+/* subscripts inside the mono meta pills must not stretch the pill */
+.design .dright .dmeta sub{font-size:.86em;line-height:0;vertical-align:-.18em}
+
+/* 6 — stage record: the value column was ~25ch and wrapped every value to three lines */
+.record div{grid-template-columns:minmax(112px,.62fr) minmax(0,1.38fr);gap:18px}
+.record dd{font-size:18px;line-height:1.36}
+@media (max-width:560px){.record div{grid-template-columns:1fr;gap:4px}.record dd{font-size:17px}}
 
 </style>
 </head>
@@ -882,17 +921,21 @@ table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
     </div>
 
     <div class="sens reveal" id="sens">
-      <div class="kicker"><span class="n">§4.5</span><span class="rule"></span><span>Leave-one-family-out sensitivity analysis</span></div>
-      <h3>Which conclusions depend on a <em>single research family?</em></h3>
-      <p class="sub">Across five narrow synthesis questions (probation gates, diagnostic displacement/disclosure, costed recovery, judge-population drift, and cross-host schedule replay), direct evidence rests on six contrasts from three families. Select a family below to inspect what disappears upon its removal.</p>
-      <div class="sens-btns" role="group" aria-label="Remove a source family">
-        <button class="sens-btn" type="button" data-fam="all" aria-pressed="true">All families retained</button>
-        <button class="sens-btn" type="button" data-fam="coevo" aria-pressed="false">Exclude CoEvo-RSI</button>
-        <button class="sens-btn" type="button" data-fam="embrsi" aria-pressed="false">Exclude EmbRSI</button>
-        <button class="sens-btn" type="button" data-fam="sim" aria-pressed="false">Exclude Full SIM</button>
-        <button class="sens-btn" type="button" data-fam="cheng" aria-pressed="false">Exclude Cheng et al.</button>
+      <div class="sens-l">
+        <div class="kicker"><span class="n">§4.5</span><span class="rule"></span><span>Leave-one-family-out sensitivity analysis</span></div>
+        <h3>Which conclusions depend on a <em>single research family?</em></h3>
+        <p class="sub">Across five narrow synthesis questions (probation gates, diagnostic displacement/disclosure, costed recovery, judge-population drift, and cross-host schedule replay), direct evidence rests on six contrasts from three families. Select a family to inspect what disappears upon its removal.</p>
       </div>
-      <div class="sens-out" id="sens-out" aria-live="polite">Six contrasts from three families (MedRSI, EmbRSI, CoEvo-RSI) directly inform four of the five narrow questions; costed pre-load recovery has zero direct families.</div>
+      <div class="sens-r">
+        <div class="sens-btns" role="group" aria-label="Remove a source family">
+          <button class="sens-btn" type="button" data-fam="all" aria-pressed="true">All families retained</button>
+          <button class="sens-btn" type="button" data-fam="coevo" aria-pressed="false">Exclude CoEvo-RSI</button>
+          <button class="sens-btn" type="button" data-fam="embrsi" aria-pressed="false">Exclude EmbRSI</button>
+          <button class="sens-btn" type="button" data-fam="sim" aria-pressed="false">Exclude Full SIM</button>
+          <button class="sens-btn" type="button" data-fam="cheng" aria-pressed="false">Exclude Cheng et al.</button>
+        </div>
+        <div class="sens-out" id="sens-out" aria-live="polite">Six contrasts from three families (MedRSI, EmbRSI, CoEvo-RSI) directly inform four of the five narrow questions; costed pre-load recovery has zero direct families.</div>
+      </div>
     </div>
   </div>
 </section>
@@ -913,11 +956,11 @@ table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
       </article>
       <article class="design">
         <div class="dleft"><div class="did">Design D2 · §5.2</div><h3>Diagnostic purchase vs. disclosure</h3><div class="tagline t-amber">Investigate · E3 / E5</div></div>
-        <div class="dright"><p>For net purchase return, enroll before payment and compare direct action (A) against paid diagnosis with masked (B) and informed (C) proposers across budgets spanning the cost of one feasible repair—retaining unstarted tasks in the denominator. For conditional disclosure, fork from a paid snapshot, match all automatic cache/memory/training writes, and record whether the stopping rule and terminal selector can read the observation.</p><div class="dmeta"><span>EmbRSI pre-purchase vs. paid fork</span><span>bills displaced repair steps</span><span>estimand: Δ_probe(d | h, b) vs. disclosure</span></div></div>
+        <div class="dright"><p>For net purchase return, enroll before payment and compare direct action (A) against paid diagnosis with masked (B) and informed (C) proposers across budgets spanning the cost of one feasible repair—retaining unstarted tasks in the denominator. For conditional disclosure, fork from a paid snapshot, match all automatic cache/memory/training writes, and record whether the stopping rule and terminal selector can read the observation.</p><div class="dmeta"><span>EmbRSI pre-purchase vs. paid fork</span><span>bills displaced repair steps</span><span>estimand: Δ<sub>probe</sub>(d | h, b) vs. disclosure</span></div></div>
       </article>
       <article class="design">
         <div class="dleft"><div class="did">Design D3 · §5.3</div><h3>State initialization vs. costed restoration</h3><div class="tagline t-clay">Redirect · E3 / E5</div></div>
-        <div class="dright"><p>At a common checkpoint, compare keeping the incumbent (O), switching to a target with inherited state (K), and switching to the same target with an empty store (R) on paired exogenous task sequences under identical target retrieval and writing rules. Match post-load time to isolate initialization (Y<sub>K</sub> − Y<sub>R</sub>); start the clock before loading, bill migration/validation overhead, and retain failed loads under a declared fallback to identify net recovery.</p><div class="dmeta"><span>Full SIM 3-arm decomposition</span><span>identical target write rules</span><span>estimand: Y_K − Y_O, Y_K − Y_R, Y_R − Y_O</span></div></div>
+        <div class="dright"><p>At a common checkpoint, compare keeping the incumbent (O), switching to a target with inherited state (K), and switching to the same target with an empty store (R) on paired exogenous task sequences under identical target retrieval and writing rules. Match post-load time to isolate initialization (Y<sub>K</sub> − Y<sub>R</sub>); start the clock before loading, bill migration/validation overhead, and retain failed loads under a declared fallback to identify net recovery.</p><div class="dmeta"><span>Full SIM 3-arm decomposition</span><span>identical target write rules</span><span>estimand: Y<sub>K</sub> − Y<sub>O</sub>, Y<sub>K</sub> − Y<sub>R</sub>, Y<sub>R</sub> − Y<sub>O</sub></span></div></div>
       </article>
       <article class="design">
         <div class="dleft"><div class="did">Design D4 · App. C</div><h3>Checkpoint action &amp; activation timing</h3><div class="tagline">Checkpoint · E3 / E4</div></div>
