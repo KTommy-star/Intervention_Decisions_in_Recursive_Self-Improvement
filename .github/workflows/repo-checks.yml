@@ -43,7 +43,7 @@ jobs:
       - name: Repo audit (first screen, links, metadata, placeholders)
         run: |
           if [ -f scripts/repo_audit.py ]; then
-            python3 scripts/repo_audit.py . --anonymous
+            python3 scripts/repo_audit.py .
           else
             echo "skip: scripts/repo_audit.py not present"
           fi

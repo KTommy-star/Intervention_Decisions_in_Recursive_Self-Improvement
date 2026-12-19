@@ -20,9 +20,9 @@ Thank you for contributing to the companion repository and evidence atlas for **
 - [ ] Every claim or coding change is backed by a verbatim primary-source locator and remains within the survey's methodological claim ceiling (`docs/constraints.md`).
 - [ ] If `main.tex` or the authority matrix changes, `site/data/authority-matrix.json` and `site/index.html` are regenerated (`scripts/extract_matrix.py`, `scripts/bind_site_data.py`, `scripts/inline_site_assets.py`).
 - [ ] Generated blocks in `README.md` are synchronized (`python3 scripts/generate_readme.py README.md site/data/blocks.json --check`).
-- [ ] Repository hygiene and anonymity checks pass (`python3 scripts/repo_audit.py . --anonymous`).
-- [ ] No author-identifying metadata is introduced while the manuscript remains under double-blind review.
+- [ ] Repository hygiene checks pass (`python3 scripts/repo_audit.py .`).
+- [ ] Author metadata (`CITATION.cff`, README citation, site meta tags) stays in sync with `main.tex`.
 
 ## Review Protocol
 
-While the manuscript is under anonymous review, please submit corrections and nominations via **GitHub Issues**. By contributing, you agree that your contribution is licensed under the repository terms (code under **MIT**; text and structured data under **CC BY 4.0**).
+Please submit corrections and nominations via **GitHub Issues**. By contributing, you agree that your contribution is licensed under the repository terms (code under **MIT**; text and structured data under **CC BY 4.0**).

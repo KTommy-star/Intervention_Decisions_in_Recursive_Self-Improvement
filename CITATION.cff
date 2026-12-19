@@ -4,7 +4,15 @@ type: software
 title: "Intervention Decisions in Recursive Self-Improvement: A Critical Survey of Evidence and Evaluation Designs"
 abstract: "Should a recursively self-improving system generate another candidate, buy diagnostic evidence, or change direction? We examine 19 primary reports in depth (122 coded authority cells with verbatim witnesses) and synthesize 33 experimental outcome contrasts across 25 research families, formulating counterfactual evaluation designs that intervene where admissible alternatives first diverge."
 authors:
-  - name: "Anonymous Author(s)"
+  - family-names: Huo
+    given-names: Guohao
+    affiliation: "HKUST(GZ)"
+  - family-names: Kong
+    given-names: Junxin
+    affiliation: "University of Electronic Science and Technology of China"
+  - family-names: Tang
+    given-names: Hao
+    affiliation: "School of Computer Science, Peking University"
 version: 0.9.0
 date-released: "2026-12-17"
 license: MIT
@@ -20,7 +28,15 @@ preferred-citation:
   type: article
   title: "Intervention Decisions in Recursive Self-Improvement: A Critical Survey of Evidence and Evaluation Designs"
   authors:
-    - name: "Anonymous Author(s)"
+    - family-names: Huo
+      given-names: Guohao
+      affiliation: "HKUST(GZ)"
+    - family-names: Kong
+      given-names: Junxin
+      affiliation: "University of Electronic Science and Technology of China"
+    - family-names: Tang
+      given-names: Hao
+      affiliation: "School of Computer Science, Peking University"
   year: 2026
   # journal: "ACM Computing Surveys"   # uncomment upon completion of review
   # doi: "10.xxxx/xxxxx"

@@ -260,25 +260,25 @@ To identify the causal return of an intervention decision rather than an artifac
 ## 08 — Citation
 
 ```bibtex
-@misc{anonymous2026intervention,
+@misc{huo2026intervention,
   title  = {Intervention Decisions in Recursive Self-Improvement:
             A Critical Survey of Evidence and Evaluation Designs},
-  author = {Anonymous Author(s)},
+  author = {Huo, Guohao and Kong, Junxin and Tang, Hao},
   year   = {2026},
   note   = {Manuscript under review}
 }
 ```
 
-Author names and publication details will be updated upon completion of double-blind review. Machine-readable citation metadata is available in [`CITATION.cff`](CITATION.cff).
+Guohao Huo and Junxin Kong contributed equally; Guohao Huo is the project lead; Hao Tang is the corresponding author. Machine-readable citation metadata is available in [`CITATION.cff`](CITATION.cff).
 
 <a id="09--contributing"></a><a id="contributing"></a>
 ## 09 — Contributing & Audit Protocol
 
 - **Cell or Passage Corrections:** Open an issue citing the section, table, figure, or matrix cell identifier (e.g., `#cell-rsi010-buy-S`) alongside the exact primary-source locator.
 - **Additional Primary Comparisons:** Propose one primary study per issue or pull request with a canonical link (`arXiv`, `DOI`, `OpenReview`, or proceedings URL) and specify which decision estimand (`E1`–`E5` or `D1`–`D4`) it informs.
-- **Rebuilding the Matrix & Companion Site:** Run `scripts/extract_matrix.py`, then rebuild the single-file site with `python3 site/src/build_site.py` (it runs `scripts/bind_site_data.py` and `scripts/inline_site_assets.py`), and verify with `python3 scripts/repo_audit.py . --anonymous`.
+- **Rebuilding the Matrix & Companion Site:** Run `scripts/extract_matrix.py`, then rebuild the single-file site with `python3 site/src/build_site.py` (it runs `scripts/bind_site_data.py` and `scripts/inline_site_assets.py`), and verify with `python3 scripts/repo_audit.py .`.
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) for full guidelines. While the manuscript is under double-blind review, please submit feedback via GitHub Issues.
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for full guidelines. Please submit corrections and nominations via GitHub Issues.
 
 <a id="10--license"></a><a id="license"></a>
 ## 10 — License

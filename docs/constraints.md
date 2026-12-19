@@ -4,17 +4,17 @@
 
 ## 1. Review status
 
-- Manuscript status: **manuscript under review** (ACM Computing Surveys format; `Anonymous Author(s)`).
-- Anonymous review: **yes**.
-- May the PDF be public? **not while under anonymous review** — the manuscript PDF is not included in this repository; its button and citation placeholders are updated after acceptance.
-- May code/data be public? **data & companion site: yes** (no author-identifying content); GitHub repository remains **private** until the authors decide to publish it. GitHub Pages is live (public static site) at https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/ — note the URL contains the maintainer's GitHub handle, so do not paste it into the anonymous submission; use it only after de-anonymisation or behind a custom domain.
+- Manuscript status: **manuscript under review** (ACM Computing Surveys format).
+- Authors: **Guohao Huo** (HKUST(GZ)) and **Junxin Kong** (University of Electronic Science and Technology of China) contributed equally; Guohao Huo is the project lead; **Hao Tang** (School of Computer Science, Peking University) is the corresponding author.
+- May the PDF be public? **not while under review** — the manuscript PDF is not included in this repository; its button and citation placeholders are updated after acceptance.
+- May code/data be public? **yes** — data & companion site are public, at https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/.
 
-## 2. Anonymity rules (currently active)
+## 2. Author metadata rules
 
-- [x] No names, affiliations, emails, personal homepages, ORCID, acknowledgements, funding IDs in README, site, docs, issues, workflows.
-- [x] No author-identifying self-citation, and no publication-status or venue claim.
-- [x] `CITATION.cff` uses `Anonymous Author(s)`; commits use a neutral author identity (`Survey Authors`).
-- [x] No author metadata in generated figures/PNGs; `paper-brief.md` is generated from the anonymous manuscript.
+- [x] Author names, order, and affiliations mirror the manuscript author block: Huo (HKUST(GZ)), Kong (UESTC), Tang (School of Computer Science, Peking University).
+- [x] `CITATION.cff`, README citation, site meta tags, and `LICENSE` use the same names.
+- [x] No publication-status or venue claim.
+- [x] No author metadata in generated figures/PNGs; `paper-brief.md` mirrors the manuscript.
 - [x] Site has no analytics/identifying links; issues are the only feedback channel.
 
 ## 3. Fact ledger (single source of truth)
@@ -64,7 +64,7 @@ Values mirror `docs/paper-brief.md` (auto-extracted macros). Regenerate that fil
 
 | Role | Who | Scope |
 | --- | --- | --- |
-| Maintainer / merge | Anonymous authors (maintainers) | README, site, releases, issues |
-| Data / matrix | Anonymous authors | `site/data/*`, `scripts/extract_matrix.py` |
-| Visual | Anonymous authors | teaser, logo, social preview, site styling |
-| Issue triage | Anonymous authors | first response within 72h |
+| Maintainer / merge | Guohao Huo (project lead) | README, site, releases, issues |
+| Data / matrix | Junxin Kong | `site/data/*`, `scripts/extract_matrix.py` |
+| Visual | Guohao Huo | teaser, logo, social preview, site styling |
+| Issue triage | Hao Tang (corresponding) | first response within 72h |

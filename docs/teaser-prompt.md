@@ -22,7 +22,7 @@
 Re-set in the identity type system (Fraunces / Inter / JetBrains Mono, same scale family as the README boards and the site):
 
 - Eyebrow (JetBrains Mono 600 15, tracking .08em, sea green): `A CRITICAL SURVEY · MANUSCRIPT UNDER REVIEW`
-- Top right (JetBrains Mono 600 15, tracking .07em, muted): `ANONYMOUS AUTHOR(S) · 2026`
+- Top right (JetBrains Mono 600 15, tracking .07em, muted): `HUO, KONG & TANG · 2026`
 - Title (Fraunces Display 56/57, tracking −0.016em; three words in the three commitment colours, last word italic):
   `Should a system ` **continue,** (sea green) / `investigate,` (ochre) ` or ` *redirect?* (clay, italic)
 - Sub-line (Inter 600 17, mixed case, muted): `Intervention Decisions in Recursive Self-Improvement`
@@ -33,7 +33,7 @@ Re-set in the identity type system (Fraunces / Inter / JetBrains Mono, same scal
 
 ## Social card (1280 × 640 — v4)
 
-Same illustration (base shifted right, paper veil over the robot), same type system: Fraunces 58 three-line question (`When should a system` / `generate, investigate,` / `or redirect?`, coloured per commitment, *redirect?* italic), three pill labels (Inter 700 14.5), Inter 600 16 mixed-case sub-line, Inter 600 14.5 counts, JetBrains Mono 600 13 footer `Anonymous author(s) · 2026 · companion repository & interactive authority matrix`. Small labels were enlarged and set in mixed case on 2026-12-17 (v2.1) for legibility.
+Same illustration (base shifted right, paper veil over the robot), same type system: Fraunces 58 three-line question (`When should a system` / `generate, investigate,` / `or redirect?`, coloured per commitment, *redirect?* italic), three pill labels (Inter 700 14.5), Inter 600 16 mixed-case sub-line, Inter 600 14.5 counts, JetBrains Mono 600 13 footer `Huo, Kong & Tang · 2026 · companion repository & interactive authority matrix`. Small labels were enlarged and set in mixed case on 2026-12-17 (v2.1) for legibility.
 
 ## Export
 
