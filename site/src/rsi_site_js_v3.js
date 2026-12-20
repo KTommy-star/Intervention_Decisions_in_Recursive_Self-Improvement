@@ -84,34 +84,51 @@
   /* ------------------------------------------------------------------ */
   const head = $('#siteHead');
   const progress = $('#progress');
-  let ticking = false;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(() => {
-      const y = window.scrollY || window.pageYOffset || 0;
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      if (progress) progress.style.width = Math.min(100, Math.max(0, (y / max) * 100)) + '%';
-      if (head) head.classList.toggle('scrolled', y > 40);
-      ticking = false;
-    });
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
   const navLinks = $$('.nav a[data-nav], .mnav a[data-nav]');
   const sectionIds = ['decisions', 'stage', 'matrix', 'evidence', 'designs', 'open', 'catalog', 'cite'];
   const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
-  if ('IntersectionObserver' in window && sections.length) {
-    const navObs = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        const id = en.target.id;
-        navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('data-nav') === id));
-      });
-    }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
-    sections.forEach((s) => navObs.observe(s));
+  const mnavBar = $('.mnav');
+  let activeNavId = '';
+
+  // Light the chip of the section crossing a reading line in the upper half of
+  // the viewport. This is scroll-driven rather than IntersectionObserver so a
+  // fast momentum fling on a phone can never jump over a section boundary and
+  // leave the previous chip lit.
+  function syncNav() {
+    if (!sections.length) return;
+    const line = window.innerHeight * 0.42;
+    let current = '';
+    for (let i = 0; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= line) current = sections[i].id;
+    }
+    const y = window.scrollY || window.pageYOffset || 0;
+    if (window.innerHeight + y >= document.documentElement.scrollHeight - 2) {
+      current = sections[sections.length - 1].id;
+    }
+    if (current === activeNavId) return;
+    activeNavId = current;
+    navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('data-nav') === current));
+    // keep the active chip centred in the scrollable mobile nav bar
+    if (!current || !mnavBar || getComputedStyle(mnavBar).display === 'none' || typeof mnavBar.scrollTo !== 'function') return;
+    const chip = mnavBar.querySelector('a.active');
+    if (!chip) return;
+    const maxLeft = Math.max(0, mnavBar.scrollWidth - mnavBar.clientWidth);
+    const target = Math.max(0, Math.min(maxLeft, chip.offsetLeft - (mnavBar.clientWidth - chip.offsetWidth) / 2));
+    if (Math.abs(mnavBar.scrollLeft - target) > 8) {
+      mnavBar.scrollTo({ left: target, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
   }
+
+  function onScroll() {
+    const y = window.scrollY || window.pageYOffset || 0;
+    syncNav();
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    if (progress) progress.style.width = Math.min(100, Math.max(0, (y / max) * 100)) + '%';
+    if (head) head.classList.toggle('scrolled', y > 40);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  onScroll();
 
   /* ------------------------------------------------------------------ */
   /* Scroll reveal                                                      */

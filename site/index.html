@@ -72,6 +72,9 @@
   --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --wrap:1180px; --gutter:clamp(20px,4vw,48px);
+  /* sticky clearance: --stick = anchor offset for sections, --stick-ui = top offset for
+     sticky toolbars (below the fixed header, and below the mobile chip bar when shown) */
+  --stick:96px; --stick-ui:64px; --mnav-h:0px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -110,21 +113,23 @@ h1,h2,h3,h4,p{margin:0}
 .nav a.active{color:var(--cream);background:var(--ink)}
 .nav .cta{margin-left:8px;color:var(--cream);background:var(--ink);padding:9px 15px;border:1.5px solid var(--ink)}
 .nav .cta:hover{background:var(--ink-2);color:var(--cream)}
+.nav .cta.active{background:var(--teal-strong);border-color:var(--teal-strong);color:var(--cream)}
 .mnav{display:none}
 @media (max-width:1000px){.nav a:not(.cta){display:none}}
 @media (max-width:560px){.brand b{display:none}}
 @media (max-width:960px){
-  .mnav{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding:8px var(--gutter);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1.5px solid var(--line-strong);position:fixed;top:64px;left:0;right:0;z-index:96;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  /* 65px header + 49px chip bar + 1px gap: both anchor jumps and sticky toolbars clear the bar */
+  :root{--mnav-h:49px;--stick:calc(66px + var(--mnav-h));--stick-ui:calc(66px + var(--mnav-h))}
+  .mnav{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding:6px var(--gutter);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1.5px solid var(--line-strong);position:fixed;top:64px;left:0;right:0;z-index:96;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
   .mnav::-webkit-scrollbar{display:none}
-  .mnav a{flex:none;font:600 11.5px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:8px 12px;border:1.5px solid var(--line-strong);border-radius:999px;background:var(--white)}
+  .mnav a{position:relative;flex:none;font:600 12px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:10px 13px;border:1.5px solid var(--line-strong);border-radius:999px;background:var(--white)}
+  .mnav a::after{content:"";position:absolute;left:0;right:0;top:-5px;bottom:-5px}  /* 34px chip, 44px touch target */
   .mnav a.active{background:var(--ink);color:var(--cream);border-color:var(--ink)}
-  section{scroll-margin-top:112px}
-  .mx-tools{top:108px!important}
 }
 
 /* ============ shared ============ */
 .wrap{max-width:calc(var(--wrap) + 2*var(--gutter));margin:0 auto;padding:0 var(--gutter)}
-section{scroll-margin-top:96px}
+section{scroll-margin-top:var(--stick)}
 .band{padding:clamp(76px,9vw,136px) 0}
 .paper{background:var(--bg);color:var(--text)}
 .kicker{display:inline-flex;align-items:center;gap:10px;font:700 11.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink);background:var(--white);border:1.6px solid var(--ink);border-radius:999px;padding:8px 14px}
@@ -290,7 +295,7 @@ h1.hero-title .c-clay{color:var(--clay)}
 /* ============ MATRIX ============ */
 #matrix{background:var(--bg)}
 .mx-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.mx-tools{position:sticky;top:64px;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin:0;padding:14px max(var(--gutter), calc(50% - var(--wrap)/2));border-top:1.6px solid var(--line-strong);border-bottom:1.6px solid var(--line-strong);display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.mx-tools{position:sticky;top:var(--stick-ui);z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin:0;padding:14px max(var(--gutter), calc(50% - var(--wrap)/2));border-top:1.6px solid var(--line-strong);border-bottom:1.6px solid var(--line-strong);display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
 .mx-search{flex:1 1 220px;max-width:300px;position:relative}
 .mx-search input{width:100%;background:transparent;border:0;border-bottom:1.8px solid var(--line-strong);padding:8px 0 8px 26px;font:500 14px/1.2 var(--sans);color:var(--ink);border-radius:0}
 .mx-search input::placeholder{color:var(--muted-2)}
@@ -341,7 +346,7 @@ table.mx tr.flash th,table.mx tr.flash td{animation:flashRow 1.7s ease}
 .lg[data-code="E"]{--c:var(--code-E)} .lg[data-code="H"]{--c:var(--code-H)} .lg[data-code="V"]{--c:var(--code-V)} .lg[data-code="X"]{--c:var(--code-X)}
 .mx-foot{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;margin-top:26px;font:500 12.5px/1.5 var(--mono);letter-spacing:.01em;color:var(--muted)}
 .mx-foot a{color:var(--ink);text-decoration:none;border-bottom:1.6px solid var(--ink)}
-@media (max-width:860px){.mx-legend{grid-template-columns:repeat(2,1fr)}.mx-tools{top:56px}.mx-status{margin-left:0;width:100%}}
+@media (max-width:860px){.mx-legend{grid-template-columns:repeat(2,1fr)}.mx-status{margin-left:0;width:100%}}
 
 /* drawer */
 .drawer-veil{position:fixed;inset:0;background:rgba(23,36,68,.38);backdrop-filter:blur(3px);z-index:140;opacity:0;pointer-events:none;transition:opacity .3s ease}
@@ -523,7 +528,7 @@ table.mx td{padding:10px 10px}
 .mx-legend .lg span{font-size:15px}
 .lg b{width:28px;height:28px;font-size:12.5px;border-radius:7px}
 .lg{padding-top:12px;gap:11px;align-items:center}
-.mx-search input{font-size:15px}
+.mx-search input{font-size:16px}  /* 16px keeps iOS Safari from zooming the page when the field is focused */
 .fchip{font-size:12.5px;padding:7px 11px}
 .fchip small{font-size:11.5px}
 .mx-status{font-size:12px}
@@ -651,6 +656,44 @@ table.mx th[scope=row],table.mx thead th:first-child{border-right:1.4px solid va
 .codebar-key{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 18px}
 @media (max-width:820px){.codebar-key{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* ============ v0.9.4: mobile reading & navigation fixes (2026-12-21) ============ */
+/* 1 — the wide figure-plate (Fig. 1 / Fig. 17) must drop to one column below 860px.
+   The later .figure-plate{1.38fr .62fr} override had silently beaten the earlier media query,
+   squeezing the caption into a ~100px column next to a sliver of image. */
+@media (max-width:860px){ .figure-plate{grid-template-columns:minmax(0,1fr)} }
+/* 2 — plate gallery: 2 columns squeeze captions into ~12-character columns on phones (cards grew to
+   400px tall with empty space). 2 columns up to 600px with minmax(0,1fr) so captions cannot
+   blow out the track; single column below 600px. */
+@media (max-width:860px){ .plates{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:600px){
+  .plates{grid-template-columns:minmax(0,1fr)}
+  .plates .plate-btn,.plates .plate-btn.wide{grid-column:span 1}
+}
+/* 3 — sticky offsets (matrix toolbar, anchor jumps) now come from --stick-ui / --stick,
+   declared once in the ≤960px block, so they cannot drift apart from the chip bar height */
+/* 4 — the corner cell of the sticky matrix header stays put when swiping the table sideways */
+table.mx thead th:first-child{left:0;z-index:6}
+/* 5 — swipe hint for the horizontally scrolling matrix, shown on narrow screens only */
+.mx-swipe{display:none}
+@media (max-width:860px){ .mx-swipe{display:inline} }
+
+/* 6 — touch targets: lift the small controls to ~40px on phones without moving the layout */
+@media (max-width:640px){
+  .nav .cta{padding:11px 17px}
+  .dec .go{padding:26px 0 8px}
+  .sens-btn{padding:12px 16px}
+  .cat-item .arr{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;padding:0}
+  .codeblock .cp{padding:9px 14px}
+  .chip{min-width:38px;height:38px}
+}
+
+/* 7 — phones held sideways: a 47px chip bar would eat a third of a ~390px-tall screen,
+   so it steps aside and the sticky offsets shrink to the header alone */
+@media (max-width:960px) and (max-height:520px){
+  .mnav{display:none}
+  :root{--stick:72px;--stick-ui:72px}
+}
+
 </style>
 </head>
 <body>
@@ -671,7 +714,7 @@ table.mx th[scope=row],table.mx thead th:first-child{border-right:1.4px solid va
       <a href="#designs" data-nav="designs">Designs</a>
       <a href="#open" data-nav="open">Open Problems</a>
       <a href="#catalog" data-nav="catalog">Catalog</a>
-      <a class="cta" href="#cite">Cite</a>
+      <a class="cta" href="#cite" data-nav="cite">Cite</a>
     </nav>
   </div>
 </header>
@@ -953,7 +996,7 @@ table.mx th[scope=row],table.mx thead th:first-child{border-right:1.4px solid va
       <div class="lg" data-code="X"><b>X</b><span>task-level operation (inside project)</span></div>
     </div>
     <div class="mx-foot">
-      <span>A dash <span style="opacity:.6">—</span> indicates no located witness at the improvement level · 122 of 133 cells coded · 13 of 19 reports combine a schedule (T/C) with a choice rule (S/A)</span>
+      <span>A dash <span style="opacity:.6">—</span> indicates no located witness at the improvement level · 122 of 133 cells coded · 13 of 19 reports combine a schedule (T/C) with a choice rule (S/A)<span class="mx-swipe"> · swipe sideways for all seven columns →</span></span>
       <a href="data/authority-matrix.json">Download authority-matrix.json ↗</a>
     </div>
   </div>
@@ -1284,34 +1327,51 @@ table.mx th[scope=row],table.mx thead th:first-child{border-right:1.4px solid va
   /* ------------------------------------------------------------------ */
   const head = $('#siteHead');
   const progress = $('#progress');
-  let ticking = false;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(() => {
-      const y = window.scrollY || window.pageYOffset || 0;
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      if (progress) progress.style.width = Math.min(100, Math.max(0, (y / max) * 100)) + '%';
-      if (head) head.classList.toggle('scrolled', y > 40);
-      ticking = false;
-    });
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
   const navLinks = $$('.nav a[data-nav], .mnav a[data-nav]');
   const sectionIds = ['decisions', 'stage', 'matrix', 'evidence', 'designs', 'open', 'catalog', 'cite'];
   const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
-  if ('IntersectionObserver' in window && sections.length) {
-    const navObs = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        const id = en.target.id;
-        navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('data-nav') === id));
-      });
-    }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
-    sections.forEach((s) => navObs.observe(s));
+  const mnavBar = $('.mnav');
+  let activeNavId = '';
+
+  // Light the chip of the section crossing a reading line in the upper half of
+  // the viewport. This is scroll-driven rather than IntersectionObserver so a
+  // fast momentum fling on a phone can never jump over a section boundary and
+  // leave the previous chip lit.
+  function syncNav() {
+    if (!sections.length) return;
+    const line = window.innerHeight * 0.42;
+    let current = '';
+    for (let i = 0; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= line) current = sections[i].id;
+    }
+    const y = window.scrollY || window.pageYOffset || 0;
+    if (window.innerHeight + y >= document.documentElement.scrollHeight - 2) {
+      current = sections[sections.length - 1].id;
+    }
+    if (current === activeNavId) return;
+    activeNavId = current;
+    navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('data-nav') === current));
+    // keep the active chip centred in the scrollable mobile nav bar
+    if (!current || !mnavBar || getComputedStyle(mnavBar).display === 'none' || typeof mnavBar.scrollTo !== 'function') return;
+    const chip = mnavBar.querySelector('a.active');
+    if (!chip) return;
+    const maxLeft = Math.max(0, mnavBar.scrollWidth - mnavBar.clientWidth);
+    const target = Math.max(0, Math.min(maxLeft, chip.offsetLeft - (mnavBar.clientWidth - chip.offsetWidth) / 2));
+    if (Math.abs(mnavBar.scrollLeft - target) > 8) {
+      mnavBar.scrollTo({ left: target, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
   }
+
+  function onScroll() {
+    const y = window.scrollY || window.pageYOffset || 0;
+    syncNav();
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    if (progress) progress.style.width = Math.min(100, Math.max(0, (y / max) * 100)) + '%';
+    if (head) head.classList.toggle('scrolled', y > 40);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  onScroll();
 
   /* ------------------------------------------------------------------ */
   /* Scroll reveal                                                      */
