@@ -6,10 +6,16 @@ abstract: "Should a recursively self-improving system generate another candidate
 authors:
   - family-names: Huo
     given-names: Guohao
-    affiliation: "HKUST(GZ)"
+    affiliation: "School of Computer Science, Peking University; HKUST(GZ)"
   - family-names: Kong
     given-names: Junxin
     affiliation: "University of Electronic Science and Technology of China"
+  - family-names: Zhong
+    given-names: Yimeng
+    affiliation: "HKUST(GZ)"
+  - family-names: Yue
+    given-names: Yutao
+    affiliation: "HKUST(GZ)"
   - family-names: Tang
     given-names: Hao
     affiliation: "School of Computer Science, Peking University"
@@ -30,10 +36,16 @@ preferred-citation:
   authors:
     - family-names: Huo
       given-names: Guohao
-      affiliation: "HKUST(GZ)"
+      affiliation: "School of Computer Science, Peking University; HKUST(GZ)"
     - family-names: Kong
       given-names: Junxin
       affiliation: "University of Electronic Science and Technology of China"
+    - family-names: Zhong
+      given-names: Yimeng
+      affiliation: "HKUST(GZ)"
+    - family-names: Yue
+      given-names: Yutao
+      affiliation: "HKUST(GZ)"
     - family-names: Tang
       given-names: Hao
       affiliation: "School of Computer Science, Peking University"

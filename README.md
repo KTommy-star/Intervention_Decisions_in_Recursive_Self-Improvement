@@ -94,8 +94,14 @@ To establish **recursive dependence**, a run must modify an improvement mechanis
 | ![Redirect](https://img.shields.io/badge/Redirect-AC594C?style=flat-square) | Transfers the active budget to an alternative branch, variation operator, target distribution, or restored archive/memory state. | **What state transfers, and when is recovery billed?** Gains from imported memory can reflect initial contents, continued target writes, or selective retrieval; post-load clocks censor failed restorations. | **Full SIM** (structured memory import + updates) · **MemEvolve** (architecture evolution with store reset) · **ProcStream-RSI** (scoped vs. global skill slots) |
 
 <p align="center">
-  <a href="assets/figures/fig01-decision-commitments.png" title="Open full-size PNG" target="_blank" rel="noopener">
-    <img src="assets/figures/fig01-decision-commitments.webp" width="100%" alt="Figure 1: Three commitments at an improvement checkpoint">
+  <a href="assets/figures/fig01-entry-boundaries.png" title="Open full-size PNG" target="_blank" rel="noopener">
+    <img src="assets/figures/fig01-entry-boundaries.webp" width="100%" alt="Figure 1: Three entry boundaries — where a comparison begins (HGM gate, EmbRSI payment, Full SIM loading)">
+  </a>
+</p>
+
+<p align="center">
+  <a href="assets/figures/fig02-decision-commitments.png" title="Open full-size PNG" target="_blank" rel="noopener">
+    <img src="assets/figures/fig02-decision-commitments.webp" width="100%" alt="Figure 2: Three commitments at an improvement checkpoint">
   </a>
 </p>
 
@@ -190,8 +196,8 @@ To identify the causal return of an intervention decision rather than an artifac
 | **`D4`** | **Checkpoint Action & Activation Timing**<br>*(Immediate vs. Delayed Use)* | At a reproducible saved checkpoint $(s, h, b)$ after a revision clears eligibility, fork into immediate activation vs. running the incumbent for one step before installing the **same frozen revision**. | Reserve budget or retain branches where delayed installation no longer fits in the delayed-arm denominator under a declared incumbent fallback. Use fresh post-checkpoint seeds for $\delta(s,h,b)$ and independent runs for $\Delta(D)$. | Local action contrast (`E3`, Panel A) or first-use timing contrast (`E4`, Panel B) without survival conditioning. |
 
 <p align="center">
-  <a href="assets/figures/fig17-checkpoint-design.png" title="Open full-size PNG" target="_blank" rel="noopener">
-    <img src="assets/figures/fig17-checkpoint-design.webp" width="100%" alt="Figure 17: Checkpoint contrast design — Panel A compares affordable actions at one save; Panel B compares immediate vs. delayed activation of a frozen revision">
+  <a href="assets/figures/fig21-checkpoint-design.png" title="Open full-size PNG" target="_blank" rel="noopener">
+    <img src="assets/figures/fig21-checkpoint-design.webp" width="100%" alt="Figure 21: Checkpoint contrast design — Panel A compares affordable actions at one save; Panel B compares immediate vs. delayed activation of a frozen revision">
   </a>
 </p>
 
@@ -263,7 +269,7 @@ To identify the causal return of an intervention decision rather than an artifac
 @misc{huo2026intervention,
   title  = {Intervention Decisions in Recursive Self-Improvement:
             A Critical Survey of Evidence and Evaluation Designs},
-  author = {Huo, Guohao and Kong, Junxin and Tang, Hao},
+  author = {Huo, Guohao and Kong, Junxin and Zhong, Yimeng and Yue, Yutao and Tang, Hao},
   year   = {2026},
   note   = {Manuscript under review}
 }

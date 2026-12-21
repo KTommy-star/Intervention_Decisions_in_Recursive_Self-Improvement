@@ -5,7 +5,7 @@
 ## 1. Review status
 
 - Manuscript status: **manuscript under review** (ACM Computing Surveys format).
-- Authors: **Guohao Huo** (HKUST(GZ)) and **Junxin Kong** (University of Electronic Science and Technology of China) contributed equally; Guohao Huo is the project lead; **Hao Tang** (School of Computer Science, Peking University) is the corresponding author.
+- Authors: **Guohao Huo** (School of Computer Science, Peking University; HKUST(GZ)) and **Junxin Kong** (University of Electronic Science and Technology of China) contributed equally; Guohao Huo is the project lead; **Yimeng Zhong** and **Yutao Yue** (HKUST(GZ)); **Hao Tang** (School of Computer Science, Peking University), corresponding author.
 - May the PDF be public? **not while under review** — the manuscript PDF is not included in this repository; its button and citation placeholders are updated after acceptance.
 - May code/data be public? **yes** — data & companion site are public, at https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/.
 
@@ -34,7 +34,7 @@ Values mirror `docs/paper-brief.md` (auto-extracted macros). Regenerate that fil
 | Unit extracted / absent | 26 / 7 | `\UnitExtracted`, `\UnitAbsent` | data dictionary |
 | Precision extracted / absent | 15 / 18 | `\PrecisionExtracted`, `\PrecisionAbsent` | data dictionary |
 | Cited works · background in scope | 123 · 83 | `\CitedCount`, `\BackgroundCount` | README evidence table |
-| Figures | **17** in the manuscript (`\rsiart` calls, 2026-12-18); **8** plates shipped here (Fig. 1, 2, 10, 12, 13, 15–17) | `main.tex` | README, site gallery, `assets/figures/` |
+| Figures | **21** in the manuscript (`\rsiart` calls, 2026-12-21); **9** plates shipped here (Fig. 1–3, 11, 13, 14, 16, 18, 21) | `main.tex` | README, site gallery, `assets/figures/` |
 | EmbRSI positions | 1,080 assigned; 892 paid-fork later positions; 60 streams × 3 checkpoints = 180 pairs | §5.2, Table `tab:emb` | site examples, README |
 | EmbRSI costs | diagnosis 5,640 steps; saves 142; net +5,498; avg 30.54 per pair | §5.2 | site examples |
 | EmbRSI contrasts | C − A: −1.85 [−2.87, −1.02] at 0.75b; −0.09 [−0.28, 0.00] at b; 0.00 [0.00, 0.00] at 1.25b; B2 −0.11 [−0.34, 0.00] | §5.2, Table `tab:emb` | site examples |
