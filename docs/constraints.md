@@ -34,7 +34,7 @@ Values mirror `docs/paper-brief.md` (auto-extracted macros). Regenerate that fil
 | Unit extracted / absent | 26 / 7 | `\UnitExtracted`, `\UnitAbsent` | data dictionary |
 | Precision extracted / absent | 15 / 18 | `\PrecisionExtracted`, `\PrecisionAbsent` | data dictionary |
 | Cited works · background in scope | 123 · 83 | `\CitedCount`, `\BackgroundCount` | README evidence table |
-| Figures | **23** in the manuscript (`\rsiart` calls, 2026-12-21); **11** plates shipped here (Fig. 1–5, 13, 15, 16, 18, 20, 23) | `main.tex` | README, site gallery, `assets/figures/` |
+| Figures | **23** in the manuscript (`\rsiart` calls, 2026-12-21); **19** plates shipped here (Fig. 1–5, 7, 8, 10, 13–23) | `main.tex` | README, site gallery, `assets/figures/` |
 | EmbRSI positions | 1,080 assigned; 892 paid-fork later positions; 60 streams × 3 checkpoints = 180 pairs | §5.2, Table `tab:emb` | site examples, README |
 | EmbRSI costs | diagnosis 5,640 steps; saves 142; net +5,498; avg 30.54 per pair | §5.2 | site examples |
 | EmbRSI contrasts | C − A: −1.85 [−2.87, −1.02] at 0.75b; −0.09 [−0.28, 0.00] at b; 0.00 [0.00, 0.00] at 1.25b; B2 −0.11 [−0.34, 0.00] | §5.2, Table `tab:emb` | site examples |
