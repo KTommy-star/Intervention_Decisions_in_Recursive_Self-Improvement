@@ -16,6 +16,9 @@ authors:
   - family-names: Yue
     given-names: Yutao
     affiliation: "HKUST(GZ)"
+  - family-names: Chen
+    given-names: Jintai
+    affiliation: "HKUST(GZ)"
   - family-names: Tang
     given-names: Hao
     affiliation: "School of Computer Science, Peking University"
@@ -45,6 +48,9 @@ preferred-citation:
       affiliation: "HKUST(GZ)"
     - family-names: Yue
       given-names: Yutao
+      affiliation: "HKUST(GZ)"
+    - family-names: Chen
+      given-names: Jintai
       affiliation: "HKUST(GZ)"
     - family-names: Tang
       given-names: Hao

@@ -281,7 +281,7 @@ To identify the causal return of an intervention decision rather than an artifac
 @misc{huo2026intervention,
   title  = {Intervention Decisions in Recursive Self-Improvement:
             A Critical Survey of Evidence and Evaluation Designs},
-  author = {Huo, Guohao and Kong, Junxin and Zhong, Yimeng and Yue, Yutao and Tang, Hao},
+  author = {Huo, Guohao and Kong, Junxin and Zhong, Yimeng and Yue, Yutao and Chen, Jintai and Tang, Hao},
   year   = {2026},
   note   = {Manuscript under review}
 }

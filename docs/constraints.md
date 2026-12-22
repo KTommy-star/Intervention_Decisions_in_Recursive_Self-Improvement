@@ -5,13 +5,13 @@
 ## 1. Review status
 
 - Manuscript status: **manuscript under review** (ACM Computing Surveys format).
-- Authors: **Guohao Huo** (School of Computer Science, Peking University; HKUST(GZ)) and **Junxin Kong** (University of Electronic Science and Technology of China) contributed equally; Guohao Huo is the project lead; **Yimeng Zhong** and **Yutao Yue** (HKUST(GZ)); **Hao Tang** (School of Computer Science, Peking University), corresponding author.
+- Authors: **Guohao Huo** (School of Computer Science, Peking University; HKUST(GZ)) and **Junxin Kong** (University of Electronic Science and Technology of China) contributed equally; Guohao Huo is the project lead; **Yimeng Zhong**, **Yutao Yue** and **Jintai Chen** (HKUST(GZ)); **Hao Tang** (School of Computer Science, Peking University), corresponding author.
 - May the PDF be public? **not while under review** — the manuscript PDF is not included in this repository; its button and citation placeholders are updated after acceptance.
 - May code/data be public? **yes** — data & companion site are public, at https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/.
 
 ## 2. Author metadata rules
 
-- [x] Author names, order, and affiliations mirror the manuscript author block: Huo (HKUST(GZ)), Kong (UESTC), Tang (School of Computer Science, Peking University).
+- [x] Author names, order, and affiliations mirror the manuscript author block: Huo (PKU; HKUST(GZ)), Kong (UESTC), Zhong (HKUST(GZ)), Yue (HKUST(GZ)), Chen (HKUST(GZ)), Tang (School of Computer Science, Peking University).
 - [x] `CITATION.cff`, README citation, site meta tags, and `LICENSE` use the same names.
 - [x] No publication-status or venue claim.
 - [x] No author metadata in generated figures/PNGs; `paper-brief.md` mirrors the manuscript.

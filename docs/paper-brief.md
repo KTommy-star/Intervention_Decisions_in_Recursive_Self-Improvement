@@ -5,7 +5,7 @@
 ## Story atoms
 
 - **Title**: Intervention Decisions in Recursive Self-Improvement: A Critical Survey of Evidence and Evaluation Designs
-- **Author line**: Guohao Huo (School of Computer Science, Peking University; HKUST(GZ)) and Junxin Kong (University of Electronic Science and Technology of China), equal contribution; Guohao Huo is the project lead; Yimeng Zhong (HKUST(GZ)); Yutao Yue (HKUST(GZ)); Hao Tang (School of Computer Science, Peking University), corresponding author · anonymous = **False**
+- **Author line**: Guohao Huo (School of Computer Science, Peking University; HKUST(GZ)) and Junxin Kong (University of Electronic Science and Technology of China), equal contribution; Guohao Huo is the project lead; Yimeng Zhong (HKUST(GZ)); Yutao Yue (HKUST(GZ)); Jintai Chen (HKUST(GZ)); Hao Tang (School of Computer Science, Peking University), corresponding author · anonymous = **False**
 - **Keywords**: recursive self-improvement, metareasoning, adaptive operator selection, value of information, intervention timing
 
 ## Abstract (verbatim, cleaned)
