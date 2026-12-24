@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this companion repository, the operation-level authority matrix, or the survey it accompanies, please cite it as below."
 type: software
-title: "Intervention Decisions in Recursive Self-Improvement: A Critical Survey of Evidence and Evaluation Designs"
-abstract: "Should a recursively self-improving system generate another candidate, buy diagnostic evidence, or change direction? We examine 19 primary reports in depth (122 coded authority cells with verbatim witnesses) and synthesize 33 experimental outcome contrasts across 25 research families, formulating counterfactual evaluation designs that intervene where admissible alternatives first diverge."
+title: "Intervention Decisions in Recursive Self-Improvement: A Critical Survey of Evidence and Evaluation"
+abstract: "When should a self-improving system try another candidate, pay for evidence, or change direction? A critical review examines 19 reports in depth and synthesizes 33 outcome contrasts across 25 research families. Choosing a parent for expansion leaves open whether to fund that expansion. A diagnostic can displace training or leave too little time for repairs. Memory transfer can combine inherited records with later writes. Three evaluation designs separate these effects by intervening when alternatives first diverge. The net benefit of restoration remains unresolved when failed loads count against a common deadline."
 authors:
   - family-names: Huo
     given-names: Guohao
@@ -35,7 +35,7 @@ keywords:
   - intervention timing
 preferred-citation:
   type: article
-  title: "Intervention Decisions in Recursive Self-Improvement: A Critical Survey of Evidence and Evaluation Designs"
+  title: "Intervention Decisions in Recursive Self-Improvement: A Critical Survey of Evidence and Evaluation"
   authors:
     - family-names: Huo
       given-names: Guohao

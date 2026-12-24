@@ -1,22 +1,22 @@
-# Paper brief — Intervention Decisions in Recursive Self-Improvement: A Critical Survey of Evidence and Evaluation Designs
+# Paper brief — Intervention Decisions in Recursive Self-Improvement: A Critical Survey of Evidence and Evaluation
 
 > Auto-extracted from `main.tex` by `paper_brief.py`. Treat as a draft; verify every line against the manuscript before publishing.
 
 ## Story atoms
 
-- **Title**: Intervention Decisions in Recursive Self-Improvement: A Critical Survey of Evidence and Evaluation Designs
-- **Author line**: Guohao Huo (School of Computer Science, Peking University; HKUST(GZ)) and Junxin Kong (University of Electronic Science and Technology of China), equal contribution; Guohao Huo is the project lead; Yimeng Zhong (HKUST(GZ)); Yutao Yue (HKUST(GZ)); Jintai Chen (HKUST(GZ)); Hao Tang (School of Computer Science, Peking University), corresponding author · anonymous = **False**
+- **Title**: Intervention Decisions in Recursive Self-Improvement: A Critical Survey of Evidence and Evaluation
+- **Author line**: `Guohao Huo (School of Computer Science, Peking University, Beijing; The Hong Kong University of Science and Technology (Guangzhou), Guangzhou), Junxin Kong (University of Electronic Science and Technology of China, Chengdu), Yimeng Zhong, Yutao Yue, Jintai Chen (The Hong Kong University of Science and Technology (Guangzhou), Guangzhou), Hao Tang (School of Computer Science, Peking University, Beijing) · Guohao Huo and Junxin Kong contributed equally. Guohao Huo led the project. Current address: The Hong Kong University of Science and Technology (Guangzhou), 1 Duxue Road, Nansha District, Guangzhou 511458, China. Corresponding author. School of Computer Science, Peking University, Beijing, China. Email bjdxtanghao@gmail.com.` · anonymous = **False**
 - **Keywords**: recursive self-improvement, metareasoning, adaptive operator selection, value of information, intervention timing
 
 ## Abstract (verbatim, cleaned)
 
-> Should a recursively improving system generate another candidate, buy evidence or change direction? We examine 19 reports in depth and synthesize 33 outcome contrasts from 25 research families. In HGM, a parent sampler allocates an authorized expansion. Comparing samplers leaves the funding decision open. In MedRSI, admission thresholds affect both the set of tools and when they qualify. Diagnosis can displace training or prevent repairs from starting. Disclosure at a paid snapshot captures only the responses still possible there. A memory program can improve continuation while combining imported records with later writes. On a templated repair benchmark, changing which tasks retrieve a skill also changed subsequent admissions. We show how to compare a single dispatch, an information purchase and an initialization by intervening where the alternatives first diverge. Net recovery with failed loads under a common pre-load deadline remains unresolved in the evidence reviewed. Source checks were editorial. Independent readings and reader evaluation remain outstanding. https://github.com/KTommy-star/Intervention_Decisions_in_Recursive_Self-ImprovementCode & https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/Website.
+> When should a self-improving system try another candidate, pay for evidence, or change direction? A critical review examines 19 reports in depth and synthesizes 33 outcome contrasts across 25 research families. Choosing a parent for expansion leaves open whether to fund that expansion. A diagnostic can displace training or leave too little time for repairs. Memory transfer can combine inherited records with later writes. Three evaluation designs separate these effects by intervening when alternatives first diverge. The net benefit of restoration remains unresolved when failed loads count against a common deadline. Code & Website.
 
 ## Contributions (from the Contributions subsection)
 
-1. Authorization and adoption. In HGM, the parent sampler acts after the gate approves expansion. Changing a gate can alter the type of work funded or the set of tools admitted. The operation map locates each decision.
-2. Purchase and response. The value of diagnosis depends on the work it displaces and who can still use the result. We distinguish purchasing evidence, disclosing it throughout a paid route and disclosing it at an already paid state.
-3. Inheritance and use. A program gain can combine imported records, continued writing and selective retrieval. We show how to separate these contributions and when recovery must be timed from before loading.
+1. Authorization and adoption. We map who can authorize an operation, choose its target and admit its output for later use. SpecRSI can generate successors while checks are pending. MedRSI can test a tool before admitting it to a shared registry. These cases distinguish the timing of exploration from the timing of lasting adoption.
+2. Purchase and response. We distinguish buying evidence, sharing it throughout a paid route and revealing it at a specific point after payment. We show how to identify the work a purchase displaces and trace who can still use the result, including the component that selects the final output.
+3. Inheritance and use. We identify which gains can be attributed to a complete memory program and what further comparison would isolate its initial contents. Equal processing time after loading tests the contribution of those contents under common update rules. A decision about whether to restore them also requires counting loading time and failed transfers.
 
 ## Outline
 
@@ -47,6 +47,7 @@
   - What the evidence leaves open
   - Three comparisons that could change a decision
   - Conclusion
+  - LLM Usage Statement
 - Discovery and Claim-Level Sensitivity
   - Removing individual source families
   - Deployment in archive-based search
@@ -70,6 +71,21 @@
   - Which candidate should remain available for later use?
   - Did the evaluator improve, or did its inputs change?
   - What can be learned when only one action ran?
+- Extended Review of Related Work
+  - What changes across rounds?
+  - Who chooses the next computation?
+  - When does more training change the next training problem?
+  - Does the update rule travel to a new task?
+  - Which parts of a search can an agent rewrite?
+  - When should a proposed change take effect?
+  - Which decisions can feedback still change?
+  - What does the next agent inherit?
+  - Who sets the next task?
+  - Which part of a robot's practice loop improves?
+  - What does a benchmark score establish?
+- Evaluation and Schedule Transfer
+  - When the trigger signal changes meaning
+  - When a schedule travels
 
 ## Figures
 
@@ -85,19 +101,19 @@
 | 8 | `medrsi-threshold` | MedRSI tool admission threshold across one, three and five qualifying cohorts. Raising the requirement from one to three cohorts lifts round-30 balanced accuracy from 84.7 to 94.4\\% and cuts registrations from 39 to 18. | A line chart shows round-30 balanced accuracy by qualifying cohorts, with a gate illustration and registration counts below. |
 | 9 | `scoped-vs-global` | Scoped versus global skill use in three distinct comparisons. SC1 and SC3 favour scoped use and the SC2 interval includes zero. The populations differ, so the effects cannot be subtracted. | Three intervals show scoped minus global utility for SC1, SC2 and SC3. |
 | 10 | `felix-intervals` | FELIX-C3 evidence-based adoption against freezing and coin-flip adoption. Both round-32 solve-rate differences are positive, but their descriptive 95\\% intervals include zero. | Two intervals show round-32 solve-rate differences against freezing and against coin-flip adoption. |
-| 11 | `coevo-attribution` | CoEvo-RSI attribution accuracy against constant predictors across rounds. The judge trails the always-harness constant early and exceeds both constants late, so the compared population changes with the rounds. | Three panels compare judge, always-harness and always-model accuracy in early, middle and late rounds. |
-| 12 | `coevo-schedule-transfer` | CoEvo-RSI schedule transfer across hosts at round 40 on Terminal-Bench 2. Live feedback leads on both hosts, but the 35B live-minus-replay interval includes zero and the hosts differ in capacity and judge reliability. | Two rows compare constant, preset cosine, strong-host replay and live feedback scores on 35B and 9B hosts. |
-| 13 | `hgm-dispatch` | HGM separates dispatch from target selection. The proposed first-tie experiment varies one expenditure while preserving the target rules and subsequent controller. | The upper panel traces dispatch to the parent or evaluation sampler. The lower panel compares one expansion with one evaluation at the same deadline. |
-| 14 | `embrsi-passes-steps` | EmbRSI Precondition-and-Goal Repair deployment at budget $b$. Route C spends 5,498 more pooled steps than direct repair while losing one pass in 1,080 positions. | A table and bar chart compare passes and total pooled steps for routes A, B and C. |
-| 15 | `embrsi-deployment-start` | EmbRSI deployment-start comparison. Routes A, B and C share one enrollment boundary before purchase, so $C-A$ measures net purchase return across all 1,080 assigned positions at three budgets. | Three routes from a common deployment start: direct repair, paid diagnosis with the proposer masked, and paid diagnosis with the proposer informed. |
-| 16 | `embrsi-paid-snapshot` | EmbRSI paid-snapshot comparison. After payment the route is fixed and only proposer access varies, leaving 892 later positions in which displaced work can still occur. | Two access conditions at a paid snapshot: the proposer is masked or revealed, with the same fixed route afterwards. |
-| 17 | `sim-paired` | Published Full SIM versus No SIM comparison of whole procedures. Nine of ten independently evolved harness pairs favour Full SIM, with a mean paired gain of 2.36 held-out TB4 points. | Two trays labelled Full SIM and No SIM feed a held-out scoring clipboard, above a paired difference interval. |
-| 18 | `sim-restoration` | Proposed Full SIM comparisons. Matched post-load time tests initialization. Starting before loading captures recovery costs and failures. | One arm restores structured records and one starts empty. Both use the same destination and target-store rules. |
-| 19 | `first-use-timing` | First-use timing for one frozen version. The clock starts when the version clears eligibility and stops at the first improvement operation it governs; the two orders differ only in when the version is first activated. | Two timelines compare activating the frozen version immediately with activating it after one incumbent round. |
-| 20 | `evidence-collections` | Original screening and coding counts. Citation roles refer to the core register before the contextual expansion. These overlapping counts cannot be added. | Separate cards distinguish discovery records, provisional family labels, coded reports and outcome contrasts. |
-| 21 | `estimand-levels` | The three levels of averaging in a checkpoint comparison. The first fork from one saved state gives a paired difference; averaging over the distinct states behind one observed history gives the second level; averaging over the checkpoints the trigger enrolls gives the third. | Three panels show one fork, several states sharing one history, and the enrolled checkpoints, each ending in an average. |
-| 22 | `checkpoint-clone-state` | What a checkpoint comparison must clone. The executor, improver, evaluator, archive, caches, controller version, visible history and remaining budget all enter both arms identically; only the policy under test differs. | A saved checkpoint with eight components forks into two arms that receive the same cloned state and produce separate outcomes. |
-| 23 | `checkpoint-design` | At one save, compare affordable actions (A) or activation now versus after one round (B). Retain lost activation opportunities. Estimate effects across saves using independent eligible histories. | Panel A compares continuation, a paid probe with a prespecified response, and switching. Panel B compares immediate use of the same frozen candidate with use after one incumbent round, with a declared fallback. |
+| 11 | `hgm-dispatch` | HGM separates dispatch from target selection. The proposed first-tie experiment varies one expenditure while preserving the target rules and subsequent controller. | The upper panel traces dispatch to the parent or evaluation sampler. The lower panel compares one expansion with one evaluation at the same deadline. |
+| 12 | `embrsi-passes-steps` | EmbRSI Precondition-and-Goal Repair deployment at budget $b$. Route C spends 5,498 more pooled steps than direct repair while losing one pass in 1,080 positions. | A table and bar chart compare passes and total pooled steps for routes A, B and C. |
+| 13 | `embrsi-deployment-start` | EmbRSI deployment-start comparison. Routes A, B and C share one enrollment boundary before purchase, so $C-A$ measures net purchase return across all 1,080 assigned positions at three budgets. | Three routes from a common deployment start: direct repair, paid diagnosis with the proposer masked, and paid diagnosis with the proposer informed. |
+| 14 | `embrsi-paid-snapshot` | EmbRSI paid-snapshot comparison. After payment the route is fixed and only proposer access varies, leaving 892 later positions in which displaced work can still occur. | Two access conditions at a paid snapshot: the proposer is masked or revealed, with the same fixed route afterwards. |
+| 15 | `sim-paired` | Published Full SIM versus No SIM comparison of whole procedures. Nine of ten independently evolved harness pairs favour Full SIM, with a mean paired gain of 2.36 held-out TB4 points. | Two trays labelled Full SIM and No SIM feed a held-out scoring clipboard, above a paired difference interval. |
+| 16 | `sim-restoration` | Proposed Full SIM comparisons. Matched post-load time tests initialization. Starting before loading captures recovery costs and failures. | One arm restores structured records and one starts empty. Both use the same destination and target-store rules. |
+| 17 | `first-use-timing` | First-use timing for one frozen version. The clock starts when the version clears eligibility and stops at the first improvement operation it governs; the two orders differ only in when the version is first activated. | Two timelines compare activating the frozen version immediately with activating it after one incumbent round. |
+| 18 | `evidence-collections` | Original screening and coding counts. Citation roles refer to the core register before the contextual expansion. These overlapping counts cannot be added. | Separate cards distinguish discovery records, provisional family labels, coded reports and outcome contrasts. |
+| 19 | `estimand-levels` | The three levels of averaging in a checkpoint comparison. The first fork from one saved state gives a paired difference; averaging over the distinct states behind one observed history gives the second level; averaging over the checkpoints the trigger enrolls gives the third. | Three panels show one fork, several states sharing one history, and the enrolled checkpoints, each ending in an average. |
+| 20 | `checkpoint-clone-state` | What a checkpoint comparison must clone. The executor, improver, evaluator, archive, caches, controller version, visible history and remaining budget all enter both arms identically; only the policy under test differs. | A saved checkpoint with eight components forks into two arms that receive the same cloned state and produce separate outcomes. |
+| 21 | `checkpoint-design` | At one save, compare affordable actions (A) or activation now versus after one round (B). Retain lost activation opportunities. Estimate effects across saves using independent eligible histories. | Panel A compares continuation, a paid probe with a prespecified response, and switching. Panel B compares immediate use of the same frozen candidate with use after one incumbent round, with a declared fallback. |
+| 22 | `coevo-attribution` | CoEvo-RSI attribution accuracy against constant predictors across rounds. The judge trails the always-harness constant early and exceeds both constants late, so the compared population changes with the rounds. | Three panels compare judge, always-harness and always-model accuracy in early, middle and late rounds. |
+| 23 | `coevo-schedule-transfer` | CoEvo-RSI schedule transfer across hosts at round 40 on Terminal-Bench 2. Live feedback leads on both hosts, but the 35B live-minus-replay interval includes zero and the hosts differ in capacity and judge reliability. | Two rows compare constant, preset cosine, strong-host replay and live feedback scores on 35B and 9B hosts. |
 
 ## Numeric / short-string macros (fact ledger)
 
@@ -126,8 +142,8 @@
 | `\FollowEntries` | 12 |
 | `\FollowIDs` | 10 |
 | `\CitedCount` | 123 |
-| `\ContextCount` | 215 |
-| `\BibliographyCount` | 338 |
+| `\ContextCount` | 225 |
+| `\BibliographyCount` | 348 |
 | `\BackgroundCount` | 83 |
 | `\UpdateEntries` | 30 |
 | `\UpdateIDs` | 26 |

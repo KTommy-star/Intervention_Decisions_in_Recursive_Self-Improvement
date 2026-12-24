@@ -1,6 +1,6 @@
 # Contributing to Intervention Decisions in Recursive Self-Improvement
 
-Thank you for contributing to the companion repository and evidence atlas for ***Intervention Decisions in Recursive Self-Improvement: A Critical Survey of Evidence and Evaluation Designs***.
+Thank you for contributing to the companion repository and evidence atlas for ***Intervention Decisions in Recursive Self-Improvement: A Critical Survey of Evidence and Evaluation***.
 
 ## Scope of Contributions
 

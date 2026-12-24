@@ -58,6 +58,7 @@ def clean(s: str) -> str:
     s = re.sub(r"\\textit\{([^{}]*)\}", r"\1", s)
     s = re.sub(r"\\texttt\{([^{}]*)\}", r"\1", s)
     s = re.sub(r"\\cite(?:\[[^\]]*\])?\{[^}]*\}", "", s)
+    s = re.sub(r"\\href\{[^{}]*\}\{([^{}]*)\}", r"\1", s)
     # drop refs together with the empty parenthetical they leave behind: "(Table~\ref{..})" -> ""
     s = re.sub(r"\(\s*(?:Table|Appendix|App\.|Figure|Fig\.|Section|Sec\.|Equation|Eq\.)\s*~?\\ref\{[^}]*\}\s*\)", "", s)
     s = re.sub(r"\\ref\{[^}]*\}|\\eqref\{[^}]*\}|\\label\{[^}]*\}", "", s)
@@ -78,7 +79,63 @@ def find_title(tex: str) -> str:
     return clean(arg)
 
 
+def _acmart_affiliation(arg: str) -> str:
+    """Affiliation group (``\\institution{..}\\city{..}\\country{..}``) -> readable label."""
+    parts = []
+    for key in ("institution", "city"):
+        m = re.search(r"\\" + key + r"\{([^{}]*)\}", arg)
+        if m and m.group(1).strip():
+            parts.append(clean(m.group(1)))
+    return ", ".join(parts)
+
+
 def find_author(tex: str) -> str:
+    # Native acmart author block: several \author{Name} followed by \affiliation{..},
+    # \authornote{..}, \authornotemark[..] and \email{..}.  Falls back to the legacy
+    # single \author{Name \\ affiliation} block used before Edition 47.
+    abs_at = tex.find("\\begin{abstract}")
+    pre = tex[:abs_at] if abs_at != -1 else tex
+    if pre.count("\\author{") > 1:
+        authors: list[dict] = []
+        notes: list[str] = []
+        pos = pre.find("\\author{")
+        token = re.compile(r"\\(author|authornote|authornotemark|affiliation|email)\b")
+        while True:
+            m = token.search(pre, pos)
+            if not m:
+                break
+            kind = m.group(1)
+            i = m.end()
+            if kind == "authornotemark":
+                tail = re.match(r"\[[^\]]*\]", pre[i:])
+                pos = i + (tail.end() if tail else 0)
+                continue
+            if i >= len(pre) or pre[i] != "{":
+                pos = i
+                continue
+            arg, end = brace_arg(pre, i)
+            if kind == "author":
+                authors.append({"name": clean(arg), "aff": [], "email": ""})
+            elif kind == "authornote":
+                notes.append(clean(arg))
+            elif kind == "email":
+                if authors and not authors[-1]["email"]:
+                    authors[-1]["email"] = clean(arg)  # usually already inside \authornote
+            elif kind == "affiliation":
+                aff = _acmart_affiliation(arg)
+                if authors and aff:
+                    authors[-1]["aff"].append(aff)
+            pos = end
+        chunks = []
+        for a in authors:
+            label = a["name"]
+            if a["aff"]:
+                label += " (" + "; ".join(a["aff"]) + ")"
+            chunks.append(label)
+        line = ", ".join(chunks)
+        if notes:
+            line += " · " + " ".join(notes)
+        return line
     m = re.search(r"\\author\{", tex)
     if not m:
         return ""
@@ -132,6 +189,8 @@ def find_figures(tex: str) -> list[dict]:
         if not cm:
             continue
         cap, _ = brace_arg(env, cm.end() - 1)
+        if re.search(r"#\d", cap) or re.search(r"#\d", env[:40]):
+            continue  # macro-definition placeholder (\caption{#5}), not a real figure
         lab = re.search(r"\\label\{([^}]+)\}", env)
         name = lab.group(1) if lab else f"figure-{len(figs) + 1}"
         if name in seen:
