@@ -36,6 +36,7 @@ Values mirror `docs/paper-brief.md` (auto-extracted macros). Regenerate that fil
 | Cited works · background in scope | 123 · 83 | `\CitedCount`, `\BackgroundCount` | README evidence table |
 | Distinct works cited (article + supplement) · contextual sources | 348 · 225 | `\BibliographyCount`, `\ContextCount` (Edition 47) | `docs/paper-brief.md` |
 | Figures | **23** in the manuscript (`\rsiart` calls, Edition 47, 2026-12-22); **19** plates shipped here (Fig. 1–5, 7, 8, 10, 11–21) | `main.tex` | README, site gallery, `assets/figures/` |
+| Overview film | 2 min 30 s · 960×544 · H.264 Main + AAC · 18.4 MB · poster frame at 0.6 s | `assets/video/promo.mp4` (site copy `site/assets/video/promo.mp4`) | README, site `#film` band |
 | EmbRSI positions | 1,080 assigned; 892 paid-fork later positions; 60 streams × 3 checkpoints = 180 pairs | §5.2, Table `tab:emb` | site examples, README |
 | EmbRSI costs | diagnosis 5,640 steps; saves 142; net +5,498; avg 30.54 per pair | §5.2 | site examples |
 | EmbRSI contrasts | C − A: −1.85 [−2.87, −1.02] at 0.75b; −0.09 [−0.28, 0.00] at b; 0.00 [0.00, 0.00] at 1.25b; B2 −0.11 [−0.34, 0.00] | §5.2, Table `tab:emb` | site examples |

@@ -16,7 +16,7 @@
   </picture>
   </a>
 
-  [![Status](https://img.shields.io/badge/status-manuscript%20under%20review-yellow?style=flat-square)](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/) [![Website](https://img.shields.io/badge/companion%20site-live-2F7A63?style=flat-square&logo=githubpages&logoColor=white)](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/) [![Dataset](https://img.shields.io/badge/evidence%20atlas-122%20coded%20cells-172444?style=flat-square)](site/data/authority-matrix.json) [![License](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-lightgrey?style=flat-square)](#10--license) [![PRs](https://img.shields.io/badge/issues%20%26%20PRs-welcome-2F7A63?style=flat-square)](#09--contributing)
+  [![Status](https://img.shields.io/badge/status-manuscript%20under%20review-yellow?style=flat-square)](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/) [![Film](https://img.shields.io/badge/overview%20film-2%3A30-AC594C?style=flat-square)](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/#film) [![Website](https://img.shields.io/badge/companion%20site-live-2F7A63?style=flat-square&logo=githubpages&logoColor=white)](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/) [![Dataset](https://img.shields.io/badge/evidence%20atlas-122%20coded%20cells-172444?style=flat-square)](site/data/authority-matrix.json) [![License](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-lightgrey?style=flat-square)](#10--license) [![PRs](https://img.shields.io/badge/issues%20%26%20PRs-welcome-2F7A63?style=flat-square)](#09--contributing)
 
   [**Interactive Companion Site ↗**](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/) · [Abstract](#overview) · [01 Taxonomy](#01--three-ways-to-spend-the-next-opportunity) · [02 Identification Boundaries](#02--where-the-alternatives-first-diverge) · [03 Authority Matrix](#03--the-authority-matrix) · [04 Evidence Synthesis](#04--what-the-evidence-establishes) · [05 Counterfactual Designs](#05--designing-the-missing-comparison) · [06 Open Problems](#06--what-remains-unresolved) · [07 Catalog](#07--catalog) · [08 Citation](#08--citation) · [09 Contributing](#09--contributing) · [10 License](#10--license)
 </div>
@@ -25,6 +25,15 @@
   <a href="https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/" title="Open the interactive companion site">
     <img src="assets/teaser/teaser-web.webp" width="100%" alt="Teaser: an improvement checkpoint branching into three resource commitments — Continue, Investigate, and Redirect">
   </a>
+</p>
+
+<p align="center">
+  <a href="https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/#film" title="Play the 2 min 30 s overview film on the companion site">
+    <img src="assets/video/promo-poster-play.webp" width="100%" alt="Overview film: the RSI robot beside the manuscript title — Intervention Decisions in Recursive Self-Improvement: A Critical Survey of Evidence and Evaluation">
+  </a>
+</p>
+<p align="center">
+  <a href="https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/#film"><b>▶ Watch the 2 min 30 s overview film</b></a> · <a href="assets/video/promo.mp4">Download the MP4 (18 MB)</a>
 </p>
 
 <a id="overview"></a>
@@ -59,6 +68,7 @@
 | Artifact | Description | Access |
 | --- | --- | --- |
 | **Interactive Companion Site** | Filterable $19 \times 7$ authority matrix with verbatim witness drawer, side-by-side counterfactual stage, single-family sensitivity explorer, and high-resolution plates | [Launch Site ↗](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/) |
+| **Overview Film (2:30)** | Animated walkthrough of the three commitments — Continue, Investigate, Redirect — with the manuscript plates and headline numbers; MP4 and poster frame included | [Watch ↗](https://ktommy-star.github.io/Intervention_Decisions_in_Recursive_Self-Improvement/#film) · [`promo.mp4`](assets/video/promo.mp4) |
 | **Authority Matrix Dataset** | Machine-readable evidence atlas: 19 reports $\times$ 7 decision columns, 122 coded cells with witness passages, primary-source locators, URLs, and mechanism IDs | [`authority-matrix.json`](site/data/authority-matrix.json) |
 | **Report Summary Index** | Per-report aggregation of coded columns, authority histograms, and canonical publication links | [`reports.json`](site/data/reports.json) |
 | **Manuscript Brief & Macro Ledger** | Automated extraction of manuscript sections, figure captions, and exact LaTeX count macros | [`docs/paper-brief.md`](docs/paper-brief.md) |

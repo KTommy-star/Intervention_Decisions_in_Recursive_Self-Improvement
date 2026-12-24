@@ -641,3 +641,19 @@ table.mx thead th:first-child{left:0;z-index:6}
   .mnav{display:none}
   :root{--stick:72px;--stick-ui:72px}
 }
+
+/* ============ overview film ============ */
+.film-band{background:var(--panel);border-bottom:1.8px solid var(--ink);color:var(--ink);padding:clamp(56px,6.5vw,92px) 0}
+#film .sec-head{margin-bottom:clamp(26px,3.2vw,42px)}
+.film-frame{margin:0;max-width:1040px}
+.film-screen{border:2.4px solid var(--ink);background:var(--ink);border-radius:24px;padding:10px;box-shadow:8px 10px 0 rgba(23,36,68,.12)}
+.film-screen video{display:block;width:100%;height:auto;aspect-ratio:960/544;border-radius:14px;background:#0B1222}
+.film-cap{display:flex;align-items:center;justify-content:space-between;gap:14px 22px;flex-wrap:wrap;margin-top:18px}
+.film-cap div{display:flex;flex-direction:column;gap:4px}
+.film-cap b{font:700 15px/1.3 var(--sans);color:var(--ink)}
+.film-cap span{font:600 11.5px/1.4 var(--mono);letter-spacing:.02em;color:var(--muted)}
+.film-cap .btn{padding:11px 17px}
+@media (max-width:600px){
+  .film-screen{padding:6px;border-radius:18px}
+  .film-screen video{border-radius:10px}
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """inline_site_assets.py — make site/index.html self-contained by embedding local images.
 
-Replaces every `<img src="assets/...">` (and the favicon link) with a base64 data URI so the
+Replaces every `<img src="assets/...">`, `<source src>`/`<video poster>` and the favicon link with a base64 data URI so the
 single-file site renders everywhere: file://, GitHub Pages, or sandboxed preview panels that
 inject the HTML without serving sibling files. Anchor links `<a href="assets/...">` are kept
 as relative paths (they open the raw file when hosted normally; the JS lightbox uses the
@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 MIME = {'.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.svg': 'image/svg+xml'}
-ATTR_RE = re.compile(r'\b(src|href)="(assets/[^"]+)"')
+ATTR_RE = re.compile(r'\b(src|href|poster)="(assets/[^"]+)"')
 
 
 def main() -> int:
