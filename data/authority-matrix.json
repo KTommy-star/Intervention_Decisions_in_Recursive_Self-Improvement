@@ -1,0 +1,1390 @@
+{
+ "schema_version": 1,
+ "generated_from": "main.tex",
+ "columns": [
+  "round",
+  "branch",
+  "operation",
+  "buy",
+  "content",
+  "adopt",
+  "rule"
+ ],
+ "reports": [
+  {
+   "key": "rsi010",
+   "name": "Red Queen GM",
+   "cite_keys": [
+    "rsi010"
+   ],
+   "cells": {
+    "round": [
+     {
+      "code": "T",
+      "label": "Round T.",
+      "desc": "Open evaluator challenges at predetermined epoch boundaries. Experiment schedule (archive search driver) — Evaluator review due at an epoch boundary.",
+      "locator": "App. B.4 Alg. 1 ll. 5–7, 24–35",
+      "url": "https://arxiv.org/abs/2606.26294v3",
+      "mech": "epoch-checkpoint"
+     },
+     {
+      "code": "C",
+      "label": "Round C.",
+      "desc": "Limit the search by a validation budget. Archive search driver — Exhausted validation allowance.",
+      "locator": "App. B.4 Alg. 1 ll. 4–7",
+      "url": "https://arxiv.org/abs/2606.26294v3",
+      "mech": "validation-budget"
+     }
+    ],
+    "branch": [
+     {
+      "code": "S",
+      "label": "Branch S.",
+      "desc": "Select the expansion parent using estimated clade productivity. Archive search driver — expand one eligible clade / expand another.",
+      "locator": "App. B.4 Alg. 1 ll. 8–13",
+      "url": "https://arxiv.org/abs/2606.26294v3",
+      "mech": "expand-clade"
+     }
+    ],
+    "operation": [],
+    "buy": [
+     {
+      "code": "S",
+      "label": "Buy S.",
+      "desc": "Choose expansion versus buying an additional validation observation. Archive search driver — buy a validation observation / spend on expansion.",
+      "locator": "App. B.4 Alg. 1 ll. 8–21",
+      "url": "https://arxiv.org/abs/2606.26294v3",
+      "mech": "expand-or-evaluate"
+     }
+    ],
+    "content": [
+     {
+      "code": "S",
+      "label": "Content S.",
+      "desc": "Select which archived node receives the next validation measurement. Archive search driver — measure one archived node / another.",
+      "locator": "App. B.4 Alg. 1 l. 18",
+      "url": "https://arxiv.org/abs/2606.26294v3",
+      "mech": "measurement-node"
+     }
+    ],
+    "adopt": [
+     {
+      "code": "S",
+      "label": "Adopt S.",
+      "desc": "Retain a valid child in the archive. Archive search driver — admit valid child / discard invalid child.",
+      "locator": "App. B.4 Alg. 1 ll. 14–16",
+      "url": "https://arxiv.org/abs/2606.26294v3",
+      "mech": "valid-child"
+     }
+    ],
+    "rule": []
+   }
+  },
+  {
+   "key": "rsi013",
+   "name": "SEAL",
+   "cite_keys": [
+    "rsi013"
+   ],
+   "cells": {
+    "round": [
+     {
+      "code": "T",
+      "label": "Round T.",
+      "desc": "Schedule the outer reinforcement iterations. Experiment schedule (self-edit generator) — Outer reinforcement update after each training iteration.",
+      "locator": "Alg. 1 l. 2",
+      "url": "https://arxiv.org/abs/2506.10943v2",
+      "mech": "training-iterations"
+     },
+     {
+      "code": "A",
+      "label": "Round A.",
+      "desc": "Let an ARC edit specify its inner training duration. Self-edit generator (ARC adaptation) — shorter inner training / longer inner training.",
+      "locator": "§3.2; Fig. 3",
+      "url": "https://arxiv.org/abs/2506.10943v2",
+      "mech": "inner-epochs"
+     }
+    ],
+    "branch": [
+     {
+      "code": "C",
+      "label": "Branch C.",
+      "desc": "Fix the number of self-edits sampled per task. Self-edit generator — Number of self-edits sampled per task is fixed.",
+      "locator": "§4.1; Alg. 1",
+      "url": "https://arxiv.org/abs/2506.10943v2",
+      "mech": "outer-width"
+     }
+    ],
+    "operation": [],
+    "buy": [
+     {
+      "code": "C",
+      "label": "Buy C.",
+      "desc": "Evaluate each adapted model on its assigned query. Self-edit generator — A query test is required for each adapted model.",
+      "locator": "Alg. 1 ll. 4–7; §4.1",
+      "url": "https://arxiv.org/abs/2506.10943v2",
+      "mech": "adaptation-test"
+     }
+    ],
+    "content": [],
+    "adopt": [
+     {
+      "code": "S",
+      "label": "Adopt S.",
+      "desc": "Reinforce self-edits selected by observed reward, including domain-specific reward variants. Trainer — reinforce observed self-edit / withhold reinforcement.",
+      "locator": "§3.1 Eq. 2 and n. 2; §4.1",
+      "url": "https://arxiv.org/abs/2506.10943v2",
+      "mech": "reinforcement-filter"
+     }
+    ],
+    "rule": []
+   }
+  },
+  {
+   "key": "rsi015",
+   "name": "Self-Rewarding LM",
+   "cite_keys": [
+    "rsi015"
+   ],
+   "cells": {
+    "round": [
+     {
+      "code": "T",
+      "label": "Round T.",
+      "desc": "Train through the supplied M1–M3 sequence. Experiment schedule (training pipeline) — Successive models generate data for the prescribed next stage.",
+      "locator": "§2.4; §3.1.3",
+      "url": "https://arxiv.org/abs/2401.10020v1",
+      "mech": "outer-stages"
+     },
+     {
+      "code": "S",
+      "label": "Round S.",
+      "desc": "Use scheduled Claude comparisons with earlier checkpoints for early stopping. Checkpoint evaluation protocol (checkpoint comparisons during training) — end training at checkpoint / continue training.",
+      "locator": "§3.1.3 Training Details",
+      "url": "https://arxiv.org/abs/2401.10020v1",
+      "mech": "checkpoint-stop"
+     }
+    ],
+    "branch": [
+     {
+      "code": "C",
+      "label": "Branch C.",
+      "desc": "Use a fixed number of sampled responses from the current model. Training pipeline — Number of sampled responses is fixed.",
+      "locator": "§§2.2, 3.1.3",
+      "url": "https://arxiv.org/abs/2401.10020v1",
+      "mech": "response-width"
+     }
+    ],
+    "operation": [],
+    "buy": [
+     {
+      "code": "C",
+      "label": "Buy C.",
+      "desc": "Obtain a self-judgment for each candidate response. Training pipeline — Self-judgment required for sampled responses.",
+      "locator": "§§2.2, 3.1.3",
+      "url": "https://arxiv.org/abs/2401.10020v1",
+      "mech": "judge-responses"
+     }
+    ],
+    "content": [],
+    "adopt": [
+     {
+      "code": "S",
+      "label": "Adopt S.",
+      "desc": "Use score extremes for a DPO pair and discard ties. Training pipeline — include ordered pair / discard tie.",
+      "locator": "§2.3",
+      "url": "https://arxiv.org/abs/2401.10020v1",
+      "mech": "preference-pair"
+     }
+    ],
+    "rule": []
+   }
+  },
+  {
+   "key": "rsi045",
+   "name": "Promptbreeder",
+   "cite_keys": [
+    "rsi045"
+   ],
+   "cells": {
+    "round": [
+     {
+      "code": "T",
+      "label": "Round T.",
+      "desc": "Each tournament supplies an opportunity for variation and replacement. Experiment schedule (tournament driver) — One variation and replacement opportunity per outer tournament.",
+      "locator": "Sec. 3, binary tournament genetic algorithm",
+      "url": "https://arxiv.org/abs/2309.16797",
+      "mech": "tournament-cycle"
+     },
+     {
+      "code": "H",
+      "label": "Round H.",
+      "desc": "Experiment ends when training fitness appears to plateau. Experimenters (mathematics experiment) — stop after apparent plateau / continue generations.",
+      "locator": "App. J.2",
+      "url": "https://arxiv.org/abs/2309.16797",
+      "mech": "plateau-stop"
+     }
+    ],
+    "branch": [
+     {
+      "code": "S",
+      "label": "Branch S.",
+      "desc": "Use the fitter member of a random tournament pair as parent. Tournament driver — use first tournament member / use second.",
+      "locator": "§3",
+      "url": "https://arxiv.org/abs/2309.16797",
+      "mech": "tournament-parent"
+     }
+    ],
+    "operation": [
+     {
+      "code": "S",
+      "label": "Operator S.",
+      "desc": "Choose a mutation operator by sampling. Tournament driver — apply one mutation operator / another available operator.",
+      "locator": "§3.2",
+      "url": "https://arxiv.org/abs/2309.16797",
+      "mech": "operator-draw"
+     }
+    ],
+    "buy": [
+     {
+      "code": "C",
+      "label": "Buy C.",
+      "desc": "Evaluate tournament fitness on a random training batch. Tournament driver — Tournament fitness is evaluated on the training batch.",
+      "locator": "§3; App. J.2",
+      "url": "https://arxiv.org/abs/2309.16797",
+      "mech": "fitness-batch"
+     }
+    ],
+    "content": [],
+    "adopt": [
+     {
+      "code": "C",
+      "label": "Adopt C.",
+      "desc": "Overwrite the loser with a mutated copy of the winner. Tournament driver — Overwrite tournament loser with changed winner.",
+      "locator": "§3",
+      "url": "https://arxiv.org/abs/2309.16797",
+      "mech": "replace-loser"
+     }
+    ],
+    "rule": []
+   }
+  },
+  {
+   "key": "rsi063",
+   "name": "Darwin GM",
+   "cite_keys": [
+    "rsi063"
+   ],
+   "cells": {
+    "round": [
+     {
+      "code": "T",
+      "label": "Round T.",
+      "desc": "Generate child editors at each outer iteration under the preset width. Experiment schedule (archive driver) — One scheduled child construction cycle with a preset number of parents per iteration.",
+      "locator": "App. C.2 and C.4, Algorithm 1",
+      "url": "https://arxiv.org/abs/2505.22954v3",
+      "mech": "outer-edit-cycle"
+     },
+     {
+      "code": "C",
+      "label": "Round C.",
+      "desc": "Limit search to T iterations. Archive driver — Fixed outer iteration limit.",
+      "locator": "App. C.4 Alg. 1",
+      "url": "https://arxiv.org/abs/2505.22954v3",
+      "mech": "run-limit"
+     }
+    ],
+    "branch": [
+     {
+      "code": "C",
+      "label": "Branch C.",
+      "desc": "Preset a benchmark-specific width for parent draws. Archive driver — Width is set by benchmark configuration.",
+      "locator": "App. C.2",
+      "url": "https://arxiv.org/abs/2505.22954v3",
+      "mech": "parent-width"
+     },
+     {
+      "code": "S",
+      "label": "Branch S.",
+      "desc": "Select parents by performance and fertility of prior children. Archive driver — extend one archived editor / extend another.",
+      "locator": "§3; App. C.2",
+      "url": "https://arxiv.org/abs/2505.22954v3",
+      "mech": "parent-sampler"
+     }
+    ],
+    "operation": [],
+    "buy": [
+     {
+      "code": "C",
+      "label": "Buy C.",
+      "desc": "Benchmark every new child before other decisions. Archive driver — Initial assessment required for every child.",
+      "locator": "§4.2; App. C.4 Alg. 1",
+      "url": "https://arxiv.org/abs/2505.22954v3",
+      "mech": "initial-benchmark"
+     },
+     {
+      "code": "S",
+      "label": "Buy S.",
+      "desc": "Apply functionality and score/rank gates to buy larger benchmark evaluations. Archive driver — extend benchmark coverage / stop after current fidelity.",
+      "locator": "§4.2, staged evaluation",
+      "url": "https://arxiv.org/abs/2505.22954v3",
+      "mech": "extended-benchmark"
+     },
+     {
+      "code": "A",
+      "label": "Buy A.",
+      "desc": "A coding agent can inspect files and run tests during an edit. Editing agent — inspect or test a chosen file / skip this check.",
+      "locator": "§3; App. C.3",
+      "url": "https://arxiv.org/abs/2505.22954v3",
+      "mech": "editor-inspection"
+     }
+    ],
+    "content": [
+     {
+      "code": "A",
+      "label": "Content A.",
+      "desc": "A coding agent can inspect files and run tests during an edit. Editing agent — inspect or test a chosen file / skip this check.",
+      "locator": "§3; App. C.3",
+      "url": "https://arxiv.org/abs/2505.22954v3",
+      "mech": "editor-inspection"
+     }
+    ],
+    "adopt": [
+     {
+      "code": "S",
+      "label": "Adopt S.",
+      "desc": "Admit child agents retaining code-editing functionality, even after score regressions. Archive driver — retain functional editor / exclude nonfunctional child.",
+      "locator": "§3; App. C.4 Alg. 1",
+      "url": "https://arxiv.org/abs/2505.22954v3",
+      "mech": "archive-validity"
+     }
+    ],
+    "rule": []
+   }
+  },
+  {
+   "key": "rsi064",
+   "name": "Huxley GM",
+   "cite_keys": [
+    "rsi064"
+   ],
+   "cells": {
+    "round": [
+     {
+      "code": "C",
+      "label": "Round C.",
+      "desc": "End the outer search when its compute budget is exhausted. Tree-search driver — Global computation exhausted.",
+      "locator": "App. B Alg. 1 l. 4",
+      "url": "https://arxiv.org/abs/2510.21614v1",
+      "mech": "budget-limit"
+     }
+    ],
+    "branch": [
+     {
+      "code": "S",
+      "label": "Branch S.",
+      "desc": "Select an expansion parent using a clade Thompson sample. Tree-search driver — expand one sampled clade / another clade.",
+      "locator": "App. B Alg. 1 ll. 7–11",
+      "url": "https://arxiv.org/abs/2510.21614v1",
+      "mech": "clade-parent"
+     }
+    ],
+    "operation": [],
+    "buy": [
+     {
+      "code": "S",
+      "label": "Buy S.",
+      "desc": "Progressive widening chooses between expanding and evaluating. Tree-search driver — obtain another estimate / expand a child.",
+      "locator": "Sec. 3 Selection Policy and App. B Alg. 1 lines 5, 15–19",
+      "url": "https://arxiv.org/abs/2510.21614v1",
+      "mech": "widening"
+     }
+    ],
+    "content": [
+     {
+      "code": "S",
+      "label": "Content S.",
+      "desc": "Use a separate node Thompson sample to select an evaluation target. Tree-search driver — evaluate one node / another node.",
+      "locator": "App. B Alg. 1 ll. 15–19",
+      "url": "https://arxiv.org/abs/2510.21614v1",
+      "mech": "evaluation-node"
+     }
+    ],
+    "adopt": [
+     {
+      "code": "S",
+      "label": "Adopt S.",
+      "desc": "Return an agent by a posterior score based on its own successes and failures. Tree-search driver (terminal return) — return one archive member / another.",
+      "locator": "App. B Alg. 1 l. 24",
+      "url": "https://arxiv.org/abs/2510.21614v1",
+      "mech": "final-best-belief"
+     }
+    ],
+    "rule": []
+   }
+  },
+  {
+   "key": "rsi067",
+   "name": "Hyperagents",
+   "cite_keys": [
+    "rsi067"
+   ],
+   "cells": {
+    "round": [
+     {
+      "code": "T",
+      "label": "Round T.",
+      "desc": "Schedule a hyperagent generation and evaluation cycle at each iteration. Experiment schedule (hyperagent) (main archive search) — One scheduled opportunity to generate a new hyperagent per outer iteration.",
+      "locator": "App. A.3, Algorithm 1",
+      "url": "https://arxiv.org/abs/2603.19461v2",
+      "mech": "outer-edit-cycle"
+     },
+     {
+      "code": "C",
+      "label": "Round C.",
+      "desc": "Enforce an outer iteration limit. Hyperagent — Global iteration ceiling.",
+      "locator": "App. A.5",
+      "url": "https://arxiv.org/abs/2603.19461v2",
+      "mech": "outer-limit"
+     }
+    ],
+    "branch": [
+     {
+      "code": "S",
+      "label": "Branch S.",
+      "desc": "In main runs select a parent using score and functioning offspring. Hand-crafted archive selector (main experiments) — expand one parent / another.",
+      "locator": "App. A.2",
+      "url": "https://arxiv.org/abs/2603.19461v2",
+      "mech": "default-parent"
+     },
+     {
+      "code": "E",
+      "label": "Branch E.",
+      "desc": "Use a later hyperagent's revised parent selector in the E.5 variant. Latest hyperagent selector (editable-selector variant, Appendix E.5) — expand one parent / another under revised scoring.",
+      "locator": "App. E.5 Figs. 11–12 and Alg. 5",
+      "url": "https://arxiv.org/abs/2603.19461v2",
+      "mech": "parent-rewrite"
+     }
+    ],
+    "operation": [],
+    "buy": [
+     {
+      "code": "C",
+      "label": "Buy C.",
+      "desc": "Benchmark each generated child. Hyperagent — Each new child is benchmarked.",
+      "locator": "App. A.3 Alg. 1",
+      "url": "https://arxiv.org/abs/2603.19461v2",
+      "mech": "child-benchmark"
+     },
+     {
+      "code": "A",
+      "label": "Buy A.",
+      "desc": "Use the meta-agent to consult archive evaluation evidence. Meta-agent — consult past evaluation records / rely on current context.",
+      "locator": "Apps. A.4–A.5, E.3",
+      "url": "https://arxiv.org/abs/2603.19461v2",
+      "mech": "archive-inspection"
+     }
+    ],
+    "content": [
+     {
+      "code": "A",
+      "label": "Content A.",
+      "desc": "Use the meta-agent to consult archive evaluation evidence. Meta-agent — consult past evaluation records / rely on current context.",
+      "locator": "Apps. A.4–A.5, E.3",
+      "url": "https://arxiv.org/abs/2603.19461v2",
+      "mech": "archive-inspection"
+     }
+    ],
+    "adopt": [
+     {
+      "code": "S",
+      "label": "Adopt S.",
+      "desc": "Archive valid child agents without a mandatory parent-score gain. Archive admission rule — admit a functional child / exclude invalid child.",
+      "locator": "App. A.3 Alg. 1; E.5 Alg. 5",
+      "url": "https://arxiv.org/abs/2603.19461v2",
+      "mech": "child-validity"
+     }
+    ],
+    "rule": [
+     {
+      "code": "V",
+      "label": "Rewrite V.",
+      "desc": "Use a later hyperagent's revised parent selector in the E.5 variant. Latest hyperagent selector (editable-selector variant, Appendix E.5) — expand one parent / another under revised scoring.",
+      "locator": "App. E.5 Figs. 11–12 and Alg. 5",
+      "url": "https://arxiv.org/abs/2603.19461v2",
+      "mech": "parent-rewrite"
+     }
+    ]
+   }
+  },
+  {
+   "key": "rsi068",
+   "name": "Mendel GM",
+   "cite_keys": [
+    "rsi068"
+   ],
+   "cells": {
+    "round": [
+     {
+      "code": "C",
+      "label": "Round C.",
+      "desc": "Honor the supplied search iteration/evaluation budget. Archive search driver — Fixed iteration or evaluation limit.",
+      "locator": "§4; App. A.1 Alg. 1",
+      "url": "https://arxiv.org/abs/2608.07645",
+      "mech": "search-limit"
+     }
+    ],
+    "branch": [
+     {
+      "code": "S",
+      "label": "Branch S.",
+      "desc": "Select an archive anchor for expansion. Archive search driver — expand one eligible anchor / another.",
+      "locator": "App. A.1 Alg. 1 l. 7",
+      "url": "https://arxiv.org/abs/2608.07645",
+      "mech": "archive-anchor"
+     }
+    ],
+    "operation": [
+     {
+      "code": "S",
+      "label": "Operator S.",
+      "desc": "Sample a comparison operator from evidence-eligible types. Archive search driver — choose one eligible variation operator / another.",
+      "locator": "App. A.1 Alg. 1 ll. 8–9",
+      "url": "https://arxiv.org/abs/2608.07645",
+      "mech": "operator-choice"
+     }
+    ],
+    "buy": [
+     {
+      "code": "S",
+      "label": "Buy S.",
+      "desc": "Choose expansion versus another evaluation. Archive search driver — expand / remeasure an existing candidate.",
+      "locator": "App. A.1 Alg. 1 l. 5",
+      "url": "https://arxiv.org/abs/2608.07645",
+      "mech": "expand-or-test"
+     }
+    ],
+    "content": [
+     {
+      "code": "S",
+      "label": "Content S.",
+      "desc": "Choose which archive node to evaluate. Archive search driver — remeasure one archive member / another.",
+      "locator": "App. A.1 Alg. 1 l. 15",
+      "url": "https://arxiv.org/abs/2608.07645",
+      "mech": "evaluation-agent"
+     }
+    ],
+    "adopt": [
+     {
+      "code": "S",
+      "label": "Adopt S.",
+      "desc": "Admit valid children with no initial child score. Archive admission rule — admit valid child / exclude invalid child.",
+      "locator": "App. A.1 Alg. 1 ll. 12–13",
+      "url": "https://arxiv.org/abs/2608.07645",
+      "mech": "child-validity"
+     }
+    ],
+    "rule": []
+   }
+  },
+  {
+   "key": "rsi073",
+   "name": "STOP",
+   "cite_keys": [
+    "rsi073"
+   ],
+   "cells": {
+    "round": [
+     {
+      "code": "T",
+      "label": "Round T.",
+      "desc": "Assign the improver returned by applying the previous improver to itself. Experiment schedule (inner improver) — Each outer recursion invokes the previous improver on itself.",
+      "locator": "Alg. 1",
+      "url": "https://arxiv.org/abs/2310.02304",
+      "mech": "outer-assignment"
+     },
+     {
+      "code": "E",
+      "label": "Round E.",
+      "desc": "Add an inner stop after enough consecutive unsuccessful improvements. Inner improver (illustrated evolved improver, Fig. 5) — exit a stalled search / continue while calls remain.",
+      "locator": "Fig. 5 ll. 20–25; App. B.9",
+      "url": "https://arxiv.org/abs/2310.02304",
+      "mech": "stagnation-stop"
+     }
+    ],
+    "branch": [
+     {
+      "code": "E",
+      "label": "Branch E.",
+      "desc": "Modify the number of messages requested per inner batch. Inner improver (illustrated evolved improver, Fig. 5) — attempt a smaller batch / a larger batch.",
+      "locator": "Fig. 5 ll. 25–27; App. B.9",
+      "url": "https://arxiv.org/abs/2310.02304",
+      "mech": "sampling-width"
+     }
+    ],
+    "operation": [
+     {
+      "code": "E",
+      "label": "Operator E.",
+      "desc": "Introduce dynamic exploration probability based on relative success. Inner improver (illustrated evolved improver, Fig. 5) — explore / exploit.",
+      "locator": "Fig. 5 ll. 28–32, 44–49; App. B.9",
+      "url": "https://arxiv.org/abs/2310.02304",
+      "mech": "exploration-probability"
+     }
+    ],
+    "buy": [
+     {
+      "code": "E",
+      "label": "Buy E.",
+      "desc": "Consult cached utilities in place of a fresh utility evaluation in the transfer improver. Inner improver (transferred improver, Appendix H) — use saved utility / acquire fresh utility.",
+      "locator": "App. H, transferred improver",
+      "url": "https://arxiv.org/abs/2310.02304",
+      "mech": "utility-cache"
+     }
+    ],
+    "content": [],
+    "adopt": [
+     {
+      "code": "S",
+      "label": "Adopt S.",
+      "desc": "The supplied seed returns the sampled program with maximum utility. Supplied seed improver (seed improver, Fig. 2) — return one sampled program / return another.",
+      "locator": "Fig. 2, lines 18–22",
+      "url": "https://arxiv.org/abs/2310.02304",
+      "mech": "seed-argmax"
+     },
+     {
+      "code": "E",
+      "label": "Adopt E.",
+      "desc": "Admit improved distinct candidates, retain a top-three shortlist and return its best solution. Inner improver (illustrated evolved improver, Fig. 5) — retain a distinct improvement / discard it.",
+      "locator": "Fig. 5 ll. 17–18, 35–42, 51",
+      "url": "https://arxiv.org/abs/2310.02304",
+      "mech": "inner-shortlist"
+     }
+    ],
+    "rule": [
+     {
+      "code": "V",
+      "label": "Rewrite V.",
+      "desc": "Add an inner stop after enough consecutive unsuccessful improvements. Inner improver (illustrated evolved improver, Fig. 5) — exit a stalled search / continue while calls remain.",
+      "locator": "Fig. 5 ll. 20–25; App. B.9",
+      "url": "https://arxiv.org/abs/2310.02304",
+      "mech": "stagnation-stop"
+     }
+    ]
+   }
+  },
+  {
+   "key": "rsi086",
+   "name": "SICA",
+   "cite_keys": [
+    "rsi086"
+   ],
+   "cells": {
+    "round": [
+     {
+      "code": "T",
+      "label": "Round T.",
+      "desc": "Generate exactly one outer successor per round. Experiment schedule (improvement agent) — One successor proposed per outer benchmark and improvement cycle.",
+      "locator": "Alg. 1 l. 4",
+      "url": "https://arxiv.org/abs/2504.15228v2",
+      "mech": "outer-width"
+     },
+     {
+      "code": "A",
+      "label": "Round A.",
+      "desc": "Enable a concurrent overseer to warn or cancel a stuck running agent. Overseer (inner overseer) — cancel a stalled improvement job / let the job run.",
+      "locator": "§3; App. A.2",
+      "url": "https://arxiv.org/abs/2504.15228v2",
+      "mech": "overseer-intervention"
+     }
+    ],
+    "branch": [
+     {
+      "code": "S",
+      "label": "Branch S.",
+      "desc": "Use the archive utility maximum to select the next meta-agent. Improvement agent — start next revision from one archive member / another.",
+      "locator": "Alg. 1 l. 4",
+      "url": "https://arxiv.org/abs/2504.15228v2",
+      "mech": "best-parent"
+     }
+    ],
+    "operation": [
+     {
+      "code": "A",
+      "label": "Operator A.",
+      "desc": "Allocate an implementation and analysis run to specialized subagents. Improvement agent — delegate an improvement subtask / handle it in the running agent.",
+      "locator": "App. B, example run pp. 16–17",
+      "url": "https://arxiv.org/abs/2504.15228v2",
+      "mech": "delegate-work"
+     }
+    ],
+    "buy": [
+     {
+      "code": "A",
+      "label": "Buy A.",
+      "desc": "Invoke an archive explorer and obtain supplementary reasoning about past results. Improvement agent — request an archive analysis / proceed with available evidence.",
+      "locator": "App. B pp. 16–17",
+      "url": "https://arxiv.org/abs/2504.15228v2",
+      "mech": "archive-consult"
+     }
+    ],
+    "content": [
+     {
+      "code": "A",
+      "label": "Content A.",
+      "desc": "Invoke an archive explorer and obtain supplementary reasoning about past results. Improvement agent — request an archive analysis / proceed with available evidence.",
+      "locator": "App. B pp. 16–17",
+      "url": "https://arxiv.org/abs/2504.15228v2",
+      "mech": "archive-consult"
+     }
+    ],
+    "adopt": [
+     {
+      "code": "C",
+      "label": "Adopt C.",
+      "desc": "Store iterations, including failed ones, in the archive. Improvement agent — All finished iterations enter the log.",
+      "locator": "Alg. 1; §5.1",
+      "url": "https://arxiv.org/abs/2504.15228v2",
+      "mech": "store-failures"
+     }
+    ],
+    "rule": []
+   }
+  },
+  {
+   "key": "rsi092",
+   "name": "Gödel Agent",
+   "cite_keys": [
+    "rsi092"
+   ],
+   "cells": {
+    "round": [
+     {
+      "code": "A",
+      "label": "Round A.",
+      "desc": "Choose whether to invoke another recursive improvement step. Live agent — launch another improvement call / return.",
+      "locator": "Alg. 1 ll. 28–30",
+      "url": "https://arxiv.org/abs/2410.04444v4",
+      "mech": "continue-action"
+     }
+    ],
+    "branch": [],
+    "operation": [
+     {
+      "code": "A",
+      "label": "Operator A.",
+      "desc": "Choose a sequence of operations for the current live agent. Live agent — order inspection, evaluation or modification / choose a different sequence.",
+      "locator": "Alg. 1 ll. 11–16",
+      "url": "https://arxiv.org/abs/2410.04444v4",
+      "mech": "sequence-actions"
+     }
+    ],
+    "buy": [
+     {
+      "code": "A",
+      "label": "Buy A.",
+      "desc": "Request inspection of current agent code or state. Live agent — inspect live code / proceed without inspection.",
+      "locator": "Alg. 1 ll. 22–23",
+      "url": "https://arxiv.org/abs/2410.04444v4",
+      "mech": "self-inspect"
+     }
+    ],
+    "content": [
+     {
+      "code": "A",
+      "label": "Content A.",
+      "desc": "Request inspection of current agent code or state. Live agent — inspect live code / proceed without inspection.",
+      "locator": "Alg. 1 ll. 22–23",
+      "url": "https://arxiv.org/abs/2410.04444v4",
+      "mech": "self-inspect"
+     }
+    ],
+    "adopt": [
+     {
+      "code": "A",
+      "label": "Adopt A.",
+      "desc": "Choose whether to patch the running agent logic. Live agent — apply change to live agent / leave current implementation.",
+      "locator": "Alg. 1 ll. 26–27; §4.1",
+      "url": "https://arxiv.org/abs/2410.04444v4",
+      "mech": "live-patch"
+     }
+    ],
+    "rule": []
+   }
+  },
+  {
+   "key": "rsi094",
+   "name": "Skill∞",
+   "cite_keys": [
+    "rsi094"
+   ],
+   "cells": {
+    "round": [
+     {
+      "code": "C",
+      "label": "Round C.",
+      "desc": "Terminate when the finite candidate budget is exhausted. Meta-agent — Remaining candidate allowance is zero.",
+      "locator": "§3.3 Alg. 1 until condition",
+      "url": "https://arxiv.org/abs/2610.35434v1",
+      "mech": "exhaustion"
+     },
+     {
+      "code": "A",
+      "label": "Round A.",
+      "desc": "Continue or stop the skill search while candidate budget remains. Meta-agent — stop voluntarily / spend remaining allowance.",
+      "locator": "§3.3 Alg. 1 l. 6; App. C",
+      "url": "https://arxiv.org/abs/2610.35434v1",
+      "mech": "discretionary-stop"
+     }
+    ],
+    "branch": [
+     {
+      "code": "A",
+      "label": "Branch A.",
+      "desc": "Generate one or two children within the remaining cap. Meta-agent — propose one child / propose two when feasible.",
+      "locator": "§3.3 Alg. 1 l. 3",
+      "url": "https://arxiv.org/abs/2610.35434v1",
+      "mech": "child-width"
+     }
+    ],
+    "operation": [],
+    "buy": [
+     {
+      "code": "C",
+      "label": "Buy C.",
+      "desc": "Obtain and diagnose a parent rollout before proposing edits. Meta-agent — A parent rollout is required before proposal.",
+      "locator": "§3.3 Alg. 1 l. 2",
+      "url": "https://arxiv.org/abs/2610.35434v1",
+      "mech": "parent-rollout"
+     },
+     {
+      "code": "A",
+      "label": "Buy A.",
+      "desc": "Read additional records when the current diagnostic evidence is insufficient. Meta-agent — inspect extra rollout records / decide using current record.",
+      "locator": "App. G, Analyze the rollout",
+      "url": "https://arxiv.org/abs/2610.35434v1",
+      "mech": "optional-reading"
+     }
+    ],
+    "content": [
+     {
+      "code": "A",
+      "label": "Content A.",
+      "desc": "Read additional records when the current diagnostic evidence is insufficient. Meta-agent — inspect extra rollout records / decide using current record.",
+      "locator": "App. G, Analyze the rollout",
+      "url": "https://arxiv.org/abs/2610.35434v1",
+      "mech": "optional-reading"
+     }
+    ],
+    "adopt": [
+     {
+      "code": "S",
+      "label": "Adopt S.",
+      "desc": "An independent reviewer excludes an ineligible candidate before discretionary parent choice. Independent reviewer and eligibility filter — make candidate eligible / bar it from selection.",
+      "locator": "§3.3 Independent Review; Alg. 1 l. 5",
+      "url": "https://arxiv.org/abs/2610.35434v1",
+      "mech": "review-veto"
+     },
+     {
+      "code": "E",
+      "label": "Adopt E.",
+      "desc": "Rewrite the condition for selecting a tied candidate and use the revised evidence requirement at a later tie. Meta-agent (meta-skill optimization, Appendix C) — retain tied candidate after targeted repair / keep parent.",
+      "locator": "§4.3; App. C, The Meta-Skill Rewrites Its Selection Rule",
+      "url": "https://arxiv.org/abs/2610.35434v1",
+      "mech": "tie-eligibility"
+     }
+    ],
+    "rule": [
+     {
+      "code": "V",
+      "label": "Rewrite V.",
+      "desc": "Rewrite the condition for selecting a tied candidate and use the revised evidence requirement at a later tie. Meta-agent (meta-skill optimization, Appendix C) — retain tied candidate after targeted repair / keep parent.",
+      "locator": "§4.3; App. C, The Meta-Skill Rewrites Its Selection Rule",
+      "url": "https://arxiv.org/abs/2610.35434v1",
+      "mech": "tie-eligibility"
+     }
+    ]
+   }
+  },
+  {
+   "key": "rsi144",
+   "name": "EvoAlloc",
+   "cite_keys": [
+    "rsi144"
+   ],
+   "cells": {
+    "round": [
+     {
+      "code": "T",
+      "label": "Round T.",
+      "desc": "Trigger strategy reflection after a prescribed count of fresh full outcomes. Experiment schedule (evaluation allocator) — Trigger reflection after the specified number of new full outcomes.",
+      "locator": "§4.2 Strategy evolution; App. A Alg. 1",
+      "url": "https://arxiv.org/abs/2610.12086v1",
+      "mech": "reflection-cadence"
+     }
+    ],
+    "branch": [
+     {
+      "code": "S",
+      "label": "Branch S.",
+      "desc": "The underlying program-search mechanism supplies a parent for a proposal. Evaluation allocator — supply one archived parent to the search / another.",
+      "locator": "App. A Alg. 1 ll. 4–5",
+      "url": "https://arxiv.org/abs/2610.12086v1",
+      "mech": "substrate-parent"
+     }
+    ],
+    "operation": [],
+    "buy": [
+     {
+      "code": "S",
+      "label": "Buy S.",
+      "desc": "A stochastic exploration override obtains otherwise censored full outcomes after a refusal. Exploration routine — override refusal and obtain full outcome / honor refusal.",
+      "locator": "§4.3; Fig. 2",
+      "url": "https://arxiv.org/abs/2610.12086v1",
+      "mech": "explore-override"
+     },
+     {
+      "code": "A",
+      "label": "Buy A.",
+      "desc": "Choose discard, partial observation when available, or full evaluation for a new proposal. Evaluation allocator — discard / request available partial or full evaluation.",
+      "locator": "§§3.1, 4.1; Fig. 2",
+      "url": "https://arxiv.org/abs/2610.12086v1",
+      "mech": "first-allocation"
+     },
+     {
+      "code": "E",
+      "label": "Buy E.",
+      "desc": "Revise the textual evaluation-allocation strategy and apply retained instructions to later proposals. Evaluation allocator (adopted strategies) — buy additional evidence under revised instructions / decline.",
+      "locator": "§4.2; Fig. 5; App. D.7",
+      "url": "https://arxiv.org/abs/2610.12086v1",
+      "mech": "allocation-strategy-rewrite"
+     }
+    ],
+    "content": [],
+    "adopt": [
+     {
+      "code": "S",
+      "label": "Adopt S.",
+      "desc": "Compare missed new bests, full evaluations and partial evaluations and retain the incumbent on ties. External validation gate — install challenger strategy / retain incumbent.",
+      "locator": "§4.2; App. D.7 Tab. 8",
+      "url": "https://arxiv.org/abs/2610.12086v1",
+      "mech": "strategy-promotion"
+     }
+    ],
+    "rule": [
+     {
+      "code": "V",
+      "label": "Rewrite V.",
+      "desc": "Revise the textual evaluation-allocation strategy and apply retained instructions to later proposals. Evaluation allocator (adopted strategies) — buy additional evidence under revised instructions / decline.",
+      "locator": "§4.2; Fig. 5; App. D.7",
+      "url": "https://arxiv.org/abs/2610.12086v1",
+      "mech": "allocation-strategy-rewrite"
+     }
+    ]
+   }
+  },
+  {
+   "key": "rsi195",
+   "name": "Self-referential matrix",
+   "cite_keys": [
+    "rsi195"
+   ],
+   "cells": {
+    "round": [
+     {
+      "code": "T",
+      "label": "Round T.",
+      "desc": "Run one matrix update per input within the experimental horizon. Experiment schedule (matrix recurrence) — Each supplied input invokes the matrix update.",
+      "locator": "§3 Eqs. 5–8; §§4.1–4.3",
+      "url": "https://proceedings.mlr.press/v162/irie22b.html",
+      "mech": "per-step-recurrence"
+     }
+    ],
+    "branch": [
+     {
+      "code": "C",
+      "label": "Branch C.",
+      "desc": "Use the previous weight matrix as the only predecessor. Matrix recurrence — Only the previous weight matrix is available.",
+      "locator": "§3 Eqs. 5–8",
+      "url": "https://proceedings.mlr.press/v162/irie22b.html",
+      "mech": "single-predecessor"
+     }
+    ],
+    "operation": [],
+    "buy": [
+     {
+      "code": "C",
+      "label": "Buy C.",
+      "desc": "Read queried internal memory values without an optional measurement purchase. Matrix recurrence — Internal values are read on the prescribed update path.",
+      "locator": "§3 Eqs. 5–7",
+      "url": "https://proceedings.mlr.press/v162/irie22b.html",
+      "mech": "internal-read"
+     }
+    ],
+    "content": [],
+    "adopt": [
+     {
+      "code": "C",
+      "label": "Adopt C.",
+      "desc": "Apply a continuous, self-scaled delta to the weight blocks. Matrix recurrence — The recurrence applies its generated delta.",
+      "locator": "§3 Eq. 8; App. A",
+      "url": "https://proceedings.mlr.press/v162/irie22b.html",
+      "mech": "apply-delta"
+     }
+    ],
+    "rule": []
+   }
+  },
+  {
+   "key": "rsi196",
+   "name": "Self-referential learner",
+   "cite_keys": [
+    "rsi196"
+   ],
+   "cells": {
+    "round": [
+     {
+      "code": "T",
+      "label": "Round T.",
+      "desc": "Execute each sampled solution for a prescribed L steps. Experiment schedule (population scheduler) — Each fixed-length rollout produces the next population insertion.",
+      "locator": "§3 Alg. 1",
+      "url": "https://openreview.net/pdf?id=WAcLlCixQP7",
+      "mech": "rollout-length"
+     }
+    ],
+    "branch": [
+     {
+      "code": "S",
+      "label": "Branch S.",
+      "desc": "Use the fitness-monotone population sampler, with exponentially weighted performance buckets. Population scheduler — allocate a rollout to one stored state / another.",
+      "locator": "§3 Alg. 1 and LRU buffer",
+      "url": "https://openreview.net/pdf?id=WAcLlCixQP7",
+      "mech": "fitness-sampling"
+     }
+    ],
+    "operation": [],
+    "buy": [
+     {
+      "code": "C",
+      "label": "Buy C.",
+      "desc": "Receive task observations and rewards during a scheduled rollout. Population scheduler — Observations arrive on the task schedule.",
+      "locator": "§§3–4",
+      "url": "https://openreview.net/pdf?id=WAcLlCixQP7",
+      "mech": "environment-stream"
+     }
+    ],
+    "content": [],
+    "adopt": [
+     {
+      "code": "S",
+      "label": "Adopt S.",
+      "desc": "Use an LRU buffer to limit retention of states. Population scheduler — retain one stored state / evict another when the buffer is full.",
+      "locator": "§3, Least-recently-used Buffer",
+      "url": "https://openreview.net/pdf?id=WAcLlCixQP7",
+      "mech": "bounded-retention"
+     }
+    ],
+    "rule": []
+   }
+  },
+  {
+   "key": "rsi232",
+   "name": "EPOCH",
+   "cite_keys": [
+    "rsi232"
+   ],
+   "cells": {
+    "round": [
+     {
+      "code": "T",
+      "label": "Round T.",
+      "desc": "Update generator parameters in DPO bursts at preset intervals. Experiment schedule (heuristic search driver) — Trigger preference training at fixed iteration intervals.",
+      "locator": "Alg. 1 ll. 17–19",
+      "url": "https://arxiv.org/abs/2610.17379v1",
+      "mech": "burst-period"
+     },
+     {
+      "code": "S",
+      "label": "Round S.",
+      "desc": "Rebuild the reproductive pool after stagnation while preserving experts. Heuristic search driver — rebuild at the supplied stagnation trigger / keep current pool.",
+      "locator": "Alg. 5",
+      "url": "https://arxiv.org/abs/2610.17379v1",
+      "mech": "population-recovery"
+     }
+    ],
+    "branch": [
+     {
+      "code": "S",
+      "label": "Branch S.",
+      "desc": "Sample parents using performance and expert coverage, with complementarity for crossover. Heuristic search driver — expand one eligible parent / another.",
+      "locator": "Alg. 2",
+      "url": "https://arxiv.org/abs/2610.17379v1",
+      "mech": "parent-mixture"
+     }
+    ],
+    "operation": [
+     {
+      "code": "S",
+      "label": "Operator S.",
+      "desc": "Allocate among eligible operators using a bandit with fixed update equations. Heuristic search driver — apply one permitted operator / another.",
+      "locator": "Algs. 3–4",
+      "url": "https://arxiv.org/abs/2610.17379v1",
+      "mech": "operator-bandit"
+     }
+    ],
+    "buy": [
+     {
+      "code": "C",
+      "label": "Buy C.",
+      "desc": "Request a critique every iteration, with content depending on candidate outcomes. Heuristic search driver — Each iteration requests the teacher critique.",
+      "locator": "§3.6; Alg. 1 ll. 7–9",
+      "url": "https://arxiv.org/abs/2610.17379v1",
+      "mech": "teacher-call"
+     }
+    ],
+    "content": [],
+    "adopt": [
+     {
+      "code": "S",
+      "label": "Adopt S.",
+      "desc": "Admit valid heuristic responses to the pool. Heuristic search driver — admit valid heuristic / exclude invalid output.",
+      "locator": "Alg. 1 ll. 11–12",
+      "url": "https://arxiv.org/abs/2610.17379v1",
+      "mech": "validity-pool"
+     }
+    ],
+    "rule": []
+   }
+  },
+  {
+   "key": "gao2026recurir",
+   "name": "RecurIR",
+   "cite_keys": [
+    "gao2026recurir"
+   ],
+   "cells": {
+    "round": [
+     {
+      "code": "C",
+      "label": "Round C.",
+      "desc": "Run the recursive training sequence through the reported round horizon. Restoration training pipeline — Reported training horizon only.",
+      "locator": "§3.1; §8.2 Fig. 5",
+      "url": "https://arxiv.org/abs/2611.18006v1",
+      "mech": "observed-round-horizon"
+     }
+    ],
+    "branch": [],
+    "operation": [],
+    "buy": [
+     {
+      "code": "C",
+      "label": "Buy C.",
+      "desc": "Obtain matched plan executions to construct preference evidence. Restoration training pipeline — Matched executions and subsequent validation are prescribed.",
+      "locator": "§3.2 Eqs. 2–4",
+      "url": "https://arxiv.org/abs/2611.18006v1",
+      "mech": "matched-executions"
+     }
+    ],
+    "content": [
+     {
+      "code": "A",
+      "label": "Content A.",
+      "desc": "Choose a degradation change to test a restoration hypothesis. Diagnostic task generator — generate one degradation change for a given hypothesis / generate a different change for that same hypothesis.",
+      "locator": "§3.3 Eq. 5 and Eqs. 6–9",
+      "url": "https://arxiv.org/abs/2611.18006v1",
+      "mech": "probe-content"
+     }
+    ],
+    "adopt": [
+     {
+      "code": "S",
+      "label": "Adopt S.",
+      "desc": "Accept an outer policy update only under transfer and retention tolerances. External verification gate — adopt candidate policy / retain current policy.",
+      "locator": "§3.4 after Eq. 15",
+      "url": "https://arxiv.org/abs/2611.18006v1",
+      "mech": "policy-promotion"
+     }
+    ],
+    "rule": []
+   }
+  },
+  {
+   "key": "rsi096",
+   "name": "MetaSkill-Evolve",
+   "cite_keys": [
+    "rsi096"
+   ],
+   "cells": {
+    "round": [
+     {
+      "code": "T",
+      "label": "Round T.",
+      "desc": "Initiate meta-skill refresh every H fast iterations. Experiment schedule (branch-local optimizer) — Every H fast iterations initiate meta-skill evolution.",
+      "locator": "§3.5; Alg. 1 l. 21",
+      "url": "https://arxiv.org/abs/2607.05297v1",
+      "mech": "slow-cadence"
+     },
+     {
+      "code": "C",
+      "label": "Round C.",
+      "desc": "Apply patience for lack of frontier improvement. Branch-local optimizer (default configuration, Appendix D) — Five stalled iterations exhaust the default five-iteration run. Extra affordable search under this branch is unverified.",
+      "locator": "App. D, hyperparameters",
+      "url": "https://arxiv.org/abs/2607.05297v1",
+      "mech": "stagnation-patience"
+     },
+     {
+      "code": "S",
+      "label": "Round S.",
+      "desc": "Return early if there are no failures in the sampling batch. Branch-local optimizer — return when the batch contains no failures / continue the update.",
+      "locator": "Alg. 1 ll. 5–7",
+      "url": "https://arxiv.org/abs/2607.05297v1",
+      "mech": "all-passed"
+     }
+    ],
+    "branch": [
+     {
+      "code": "S",
+      "label": "Branch S.",
+      "desc": "Rank parent candidates by utility, productivity and novelty. Branch-local optimizer — expand one eligible frontier node / another.",
+      "locator": "§3.3 Eq. 4",
+      "url": "https://arxiv.org/abs/2607.05297v1",
+      "mech": "frontier-scorer"
+     },
+     {
+      "code": "A",
+      "label": "Branch A.",
+      "desc": "Set the number of proposed task-skill children using the branch's allocator. Task-level allocator (fast loop) — allocate one task-skill child / multiple children.",
+      "locator": "§3.4 Alg. 1",
+      "url": "https://arxiv.org/abs/2607.05297v1",
+      "mech": "fast-width"
+     }
+    ],
+    "operation": [],
+    "buy": [
+     {
+      "code": "A",
+      "label": "Buy A.",
+      "desc": "Load complete skill files or resources on demand. Branch-local optimizer (progressive disclosure) — inspect an additional skill resource / use current context.",
+      "locator": "App. B, progressive disclosure",
+      "url": "https://arxiv.org/abs/2607.05297v1",
+      "mech": "open-resources"
+     }
+    ],
+    "content": [
+     {
+      "code": "S",
+      "label": "Content S.",
+      "desc": "Use a fixed probability to decide cross-branch sharing. Branch-local optimizer — share evidence from another branch / stay within branch.",
+      "locator": "App. D, hyperparameters",
+      "url": "https://arxiv.org/abs/2607.05297v1",
+      "mech": "cross-branch-draw"
+     },
+     {
+      "code": "A",
+      "label": "Content A.",
+      "desc": "Load complete skill files or resources on demand. Branch-local optimizer (progressive disclosure) — inspect an additional skill resource / use current context.",
+      "locator": "App. B, progressive disclosure",
+      "url": "https://arxiv.org/abs/2607.05297v1",
+      "mech": "open-resources"
+     }
+    ],
+    "adopt": [
+     {
+      "code": "S",
+      "label": "Adopt S.",
+      "desc": "Require positive utility gain for future parent eligibility. Branch-local optimizer — make child eligible to parent / keep as retrieval-only history.",
+      "locator": "§3.3",
+      "url": "https://arxiv.org/abs/2607.05297v1",
+      "mech": "archive-gain"
+     }
+    ],
+    "rule": []
+   }
+  },
+  {
+   "key": "boxbox2026",
+   "name": "BoxBox",
+   "cite_keys": [
+    "boxbox2026"
+   ],
+   "cells": {
+    "round": [
+     {
+      "code": "T",
+      "label": "Round T.",
+      "desc": "The full-edit comparator invokes a review every thirty minutes. Experiment schedule (harness controller) (timed full-edit comparator) — Require review every 30 minutes.",
+      "locator": "Sec. 5.3, Table 2",
+      "url": "https://arxiv.org/abs/2611.09218v3",
+      "mech": "timed-review"
+     },
+     {
+      "code": "S",
+      "label": "Round S.",
+      "desc": "Trigger a kernel review on runtime faults. Runtime kernel (kernel fault path) — enter fault review / continue ordinary execution.",
+      "locator": "§4.2; App. C.5",
+      "url": "https://arxiv.org/abs/2611.09218v3",
+      "mech": "fault-review"
+     },
+     {
+      "code": "A",
+      "label": "Round A.",
+      "desc": "Allow a task agent to initiate a harness review subject to cooldown and intervening activity. Task agent requesting harness review (agent-triggered review) — request harness review now / keep working until later.",
+      "locator": "§4.3; App. C.2",
+      "url": "https://arxiv.org/abs/2611.09218v3",
+      "mech": "agent-review"
+     }
+    ],
+    "branch": [
+     {
+      "code": "X",
+      "label": "Branch X.",
+      "desc": "Redirect a nested project-code experiment to another branch. Harness controller (project execution, Appendix A.4.2) — Switch experimental project-code branch / stay on project branch.",
+      "locator": "App. A.4.2, case 1",
+      "url": "https://arxiv.org/abs/2611.09218v3",
+      "mech": "next-experiment"
+     }
+    ],
+    "operation": [],
+    "buy": [
+     {
+      "code": "X",
+      "label": "Buy X.",
+      "desc": "Choose when to submit a snapshot for external Judge feedback. Harness controller (task execution) — Submit project snapshot / postpone task-level feedback.",
+      "locator": "§3.4; App. B.5",
+      "url": "https://arxiv.org/abs/2611.09218v3",
+      "mech": "submit-for-feedback"
+     }
+    ],
+    "content": [
+     {
+      "code": "X",
+      "label": "Content X.",
+      "desc": "Decide whether to run additional local measurements during project optimization. Harness controller (task execution) — Compare project patches / use prior timings.",
+      "locator": "App. A.4.1, CCC",
+      "url": "https://arxiv.org/abs/2611.09218v3",
+      "mech": "local-measurements"
+     }
+    ],
+    "adopt": [
+     {
+      "code": "S",
+      "label": "Adopt S.",
+      "desc": "Validate harness compatibility, then activate or preserve the previous runtime on failure. Runtime kernel — activate compatible harness / keep or restore confirmed runtime.",
+      "locator": "§4.2; App. C.4–C.5",
+      "url": "https://arxiv.org/abs/2611.09218v3",
+      "mech": "kernel-activation"
+     },
+     {
+      "code": "A",
+      "label": "Adopt A.",
+      "desc": "Decide whether to retain the current harness or commit a revised candidate. Harness reviewer — commit harness revision / keep current harness.",
+      "locator": "App. A.4.1, FluidSynth; App. C.2",
+      "url": "https://arxiv.org/abs/2611.09218v3",
+      "mech": "reviewer-commit"
+     }
+    ],
+    "rule": []
+   }
+  }
+ ]
+}
